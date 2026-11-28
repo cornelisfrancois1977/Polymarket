@@ -1154,7 +1154,7 @@ def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS):
             t_end = mk["closed_ts"] or mk["end_ts"]
             if not t_end:
                 continue
-            hist = fetch_history(mk["yes_token"], t_end - 35 * 86400, t_end)
+            hist = fetch_history(mk["yes_token"], t_end - 22 * 86400, t_end)
             got = 0
             for hd in (3, 7, 14):
                 snap = t_end - hd * 86400
