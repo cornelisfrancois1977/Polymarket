@@ -64,7 +64,12 @@ def _load_icao_db(http_get=None):
         "EGLC": [51.5053, 0.0553], "RJTT": [35.5533, 139.7811], "RKSI": [37.4691, 126.4505],
         "EHAM": [52.3105, 4.7683], "ZBAA": [40.0801, 116.5846], "WMKK": [2.7456, 101.7099],
         "DNMM": [6.5774, 3.3212], "ZUUU": [30.5785, 103.9471], "OEJN": [21.6796, 39.1565],
+        "VHHH": [22.3089, 113.9146], "KORD": [41.9742, -87.9073], "KMIA": [25.7959, -80.2870],
+        "KLAX": [33.9416, -118.4085], "KDFW": [32.8998, -97.0403], "KATL": [33.6407, -84.4277],
+        "KSEA": [47.4502, -122.3088], "LFPG": [49.0097, 2.5479], "ZSPD": [31.1443, 121.8083],
+        "WSSS": [1.3644, 103.9915], "RCTP": [25.0797, 121.2342], "YSSY": [-33.9399, 151.1753],
     }
+
     try:
         import requests
         r = requests.get(OURAIRPORTS_CSV, timeout=20)
@@ -118,11 +123,16 @@ _CITY_ICAO_FALLBACK = {
     "toronto": "CYYZ", "london": "EGLC", "paris": "LFPG",
     "tokyo": "RJTT", "seoul": "RKSI", "amsterdam": "EHAM",
     "beijing": "ZBAA", "shanghai": "ZSPD", "singapore": "WSSS",
+    "hong kong": "VHHH", "taipei": "RCTP", "sydney": "YSSY",
+    "melbourne": "YMML", "dubai": "OMDB", "mumbai": "VABB",
+    "delhi": "VIDP", "sao paulo": "SBGR", "buenos aires": "SAEZ",
+    "mexico city": "MMMX", "madrid": "LEMD", "rome": "LIRF",
+    "berlin": "EDDB", "frankfurt": "EDDF", "munich": "EDDM",
 }
 
 
 def parse_weather_question(q, desc="", now=None):
-    """Détecte automatiquement toute ville supportée par Wunderground via le code ICAO des règles."""
+    """Détecte automatiquement toute ville supportée par Wunderground ou observatoire local."""
     global _DBG_LOGGED
     ql = (q or "").lower()
     if "highest temperature" not in ql:
@@ -136,7 +146,7 @@ def parse_weather_question(q, desc="", now=None):
     ms = re.search(r"wunderground\.com/history/daily/[^\s\"')]*?/([A-Za-z]{4})\b", desc or "")
     if ms:
         icao = ms.group(1).upper()
-    elif not (desc or "").strip() and city in _CITY_ICAO_FALLBACK:
+    elif desc != "sans url" and city in _CITY_ICAO_FALLBACK:
         icao = _CITY_ICAO_FALLBACK[city]
     else:
         if not _DBG_LOGGED:
