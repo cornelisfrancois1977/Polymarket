@@ -1132,8 +1132,12 @@ def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS):
 # 10. SELFTEST (sans réseau)
 # ==========================================
 def selftest():
-    global DRY_RUN
+    global DRY_RUN, GEMINI_MODE, _gc, _ACTIVE_MODEL
     DRY_RUN = True
+    GEMINI_MODE = "off"
+    _gc = None
+    _ACTIVE_MODEL = None
+    
     # parsing Gamma (champs double-encodés)
     raw = {"id": 7, "question": "Q?", "outcomes": '["Yes","No"]', "outcomePrices": '["0.40","0.60"]', "clobTokenIds": '["a","b"]',
            "bestBid": 0.39, "bestAsk": 0.41, "endDate": "2099-01-01T00:00:00Z", "liquidityNum": 9000, "volumeNum": 50000,
@@ -1279,9 +1283,63 @@ def selftest():
 
     # --- Gemini audit / journal / rapport ---
     assert gemini_audit({"question": "x"})["verdict"] == "SKIP" and gemini_postmortem({}) is None   # sans clé: on laisse passer
+
+    # --- Test simulé (mock) : sélection de modèle et repli en cas d'erreur API ---
+    class _FakeModelInfo:
+        def __init__(self, name, methods=None):
+            self.name = f"models/{name}"
+            self.supported_generation_methods = methods if methods is not None else ["generateContent"]
+
+    class _FakeClient:
+        def __init__(self, names=None, fail_list=False, fail_gen=False):
+            self.models = self
+            self._names = names or []
+            self._fail_list = fail_list
+            self._fail_gen = fail_gen
+
+        def list(self):
+            if self._fail_list:
+                raise RuntimeError("Simulated list error")
+            return [_FakeModelInfo(n) for n in self._names]
+
+        def generate_content(self, **kwargs):
+            if self._fail_gen:
+                raise RuntimeError("Simulated API error")
+            return type("Resp", (), {"text": '{"verdict": "APPROVE", "comment": "ok"}'})()
+
+    old_env_model = os.environ.pop("GEMINI_MODEL", None)
+    try:
+        # 1. Priorité respectée (ignore les modèles image/tts et choisit gemini-4-hydrogen)
+        _ACTIVE_MODEL = None
+        c1 = _FakeClient(["gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-4-image"])
+        assert resolve_best_free_model(c1) == "gemini-4-hydrogen"
+
+        # 2. Détection dynamique si absent de la liste de priorité
+        _ACTIVE_MODEL = None
+        c2 = _FakeClient(["gemini-4.2-flash", "gemini-4.5-flash-preview", "gemini-4.1-flash-lite"])
+        assert resolve_best_free_model(c2) == "gemini-4.2-flash"
+
+        # 3. Repli par défaut si models.list() échoue
+        _ACTIVE_MODEL = None
+        c3 = _FakeClient(fail_list=True)
+        assert resolve_best_free_model(c3) == "gemini-3.8-flash"
+
+        # 4. Repli de gemini_audit et gemini_postmortem si generate_content() échoue
+        GEMINI_MODE = "shadow"
+        _gc = _FakeClient(fail_gen=True)
+        assert gemini_audit({"question": "x"})["verdict"] == "SKIP"
+        assert gemini_postmortem({"q": "x"}) is None
+    finally:
+        GEMINI_MODE = "off"
+        _gc = None
+        _ACTIVE_MODEL = None
+        if old_env_model is not None:
+            os.environ["GEMINI_MODEL"] = old_env_model
+
     sj = {"cash": 100.0, "positions": {}, "closed": []}
     open_position(sj, {**mk, "id": "9", "p": 0.4}, ("NO", 0.62, 0.7, 0.08), 20.0, 0.3,
                   extra={"why": "cohérent", "family": "weather", "srcs": {"weather": 0.3}})
+
     j = sj["journal"][-1]
     assert j["kind"] == "open" and j["comment"] == "cohérent" and abs(j["p_mkt_side"] - 0.6) < 1e-9 and j["family"] == "weather"
     close_position(sj, "9", 0, "settle", "NO")
