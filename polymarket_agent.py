@@ -879,15 +879,29 @@ def run_cycle():
     # --- Météo: tranches de température éligibles (parsing déterministe + contrôle de la station) ---
     wspec, wmks = {}, {}
     if WEATHER_ENABLED:
+        reasons = {"no_mk": 0, "no_spec": 0, "closed": 0, "liq": 0, "spread": 0}
         try:
             for m in wm.fetch_weather_raw(http_get, GAMMA, now_utc()):
                 mk = parse_market(m)
-                spec = wm.parse_weather_question(mk["q"], mk["desc"], now_utc()) if mk else None
-                if spec and mk["accepting"] and not mk["closed"] and mk["liq"] >= WEATHER_MIN_LIQ \
-                        and mk["spread"] <= WEATHER_MAX_SPREAD:
+                if not mk:
+                    reasons["no_mk"] += 1
+                    continue
+                spec = wm.parse_weather_question(mk["q"], mk["desc"], now_utc())
+                if not spec:
+                    reasons["no_spec"] += 1
+                    continue
+                if not mk["accepting"] or mk["closed"]:
+                    reasons["closed"] += 1
+                elif mk["liq"] < WEATHER_MIN_LIQ:
+                    reasons["liq"] += 1
+                elif mk["spread"] > WEATHER_MAX_SPREAD:
+                    reasons["spread"] += 1
+                else:
                     wmks[mk["id"]], wspec[mk["id"]] = mk, spec
         except Exception as e:
             print(f"[WEATHER] Scan échoué ({e}): ignoré.")
+        print(f"[WEATHER-WHY] Rejets sur 198: {reasons}", flush=True)
+   
     pool.update({k: v for k, v in wmks.items() if k not in held})
     w_weights = weather_weights(state)
     print(f"[WEATHER] {len(wmks)} tranches éligibles | poids {w_weights['weather']:.0%} | "
