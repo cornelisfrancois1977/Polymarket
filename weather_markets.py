@@ -108,9 +108,22 @@ def _parse_date(q, today):
             best = d
     return best.isoformat() if best else None
 
+_DBG_LOGGED = False
+
+_CITY_ICAO_FALLBACK = {
+    "nyc": "KLGA", "new york": "KLGA", "new york city": "KLGA",
+    "chicago": "KORD", "miami": "KMIA", "los angeles": "KLAX",
+    "dallas": "KDFW", "atlanta": "KATL", "seattle": "KSEA",
+    "denver": "KDEN", "phoenix": "KPHX", "boston": "KBOS",
+    "toronto": "CYYZ", "london": "EGLC", "paris": "LFPG",
+    "tokyo": "RJTT", "seoul": "RKSI", "amsterdam": "EHAM",
+    "beijing": "ZBAA", "shanghai": "ZSPD", "singapore": "WSSS",
+}
+
 
 def parse_weather_question(q, desc="", now=None):
     """Détecte automatiquement toute ville supportée par Wunderground via le code ICAO des règles."""
+    global _DBG_LOGGED
     ql = (q or "").lower()
     if "highest temperature" not in ql:
         return None
@@ -121,9 +134,15 @@ def parse_weather_question(q, desc="", now=None):
 
     # Extraction automatique du code ICAO depuis les règles de résolution Polymarket
     ms = re.search(r"wunderground\.com/history/daily/[^\s\"')]*?/([A-Za-z]{4})\b", desc or "")
-    if not ms:
+    if ms:
+        icao = ms.group(1).upper()
+    elif city in _CITY_ICAO_FALLBACK:
+        icao = _CITY_ICAO_FALLBACK[city]
+    else:
+        if not _DBG_LOGGED:
+            _DBG_LOGGED = True
+            print(f"[WEATHER-SAMPLE] Pas d'ICAO trouvé | Q: {q!r} | DESC: {(desc or '')[:250]!r}", flush=True)
         return None
-    icao = ms.group(1).upper()
 
     db = _load_icao_db()
     if icao not in db:
