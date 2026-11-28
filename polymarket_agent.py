@@ -1324,8 +1324,13 @@ def selftest():
     assert wm.band_mid_c({"unit": "C", "lo": None, "hi": 10}) is None
 
     # prévisions: moyenne multi-modèles + disjoncteur Open-Meteo (sans réseau)
-    _fc_ok = lambda u, q: {"daily": {"time": ["2026-08-14", "2026-08-15"], "temperature_2m_max_ecmwf_ifs025":,
-                                     "temperature_2m_max_gfs_seamless": [22, None]}}
+    _fc_ok = lambda u, q: {
+        "daily": {
+            "time": ["2026-08-14", "2026-08-15"],
+            "temperature_2m_max_ecmwf_ifs025": list((20, 22)),
+            "temperature_2m_max_gfs_seamless": [22, None]
+        }
+    }
     f_ = wm.fetch_forecast(_fc_ok, "KLGA")
     assert f_["mu"] == {"2026-08-14": 21.0, "2026-08-15": 22.0} and f_["today"] == "2026-08-14"
     _n = []
