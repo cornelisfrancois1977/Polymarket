@@ -31,10 +31,8 @@ import csv
 import json
 import math
 import time
-import smtplib
 import traceback
 from datetime import datetime, timedelta, timezone
-from email.mime.text import MIMEText
 
 import numpy as np
 import pandas as pd
@@ -172,15 +170,21 @@ def parse_ts(s):
 
 
 def http_get(url, params=None, retries=3, timeout=30):
-    last = None
+    last = RuntimeError(f"http_get: échec après {retries} tentatives ({url})")   # évite `raise None` si 3x 429
     for i in range(retries):
         try:
             r = requests.get(url, params=params, timeout=timeout, headers={"User-Agent": "pm-paper-agent/0.1"})
             if r.status_code == 429:
+                last = RuntimeError(f"HTTP 429 (rate limit) sur {url}")
                 time.sleep(2 ** (i + 1))
                 continue
             r.raise_for_status()
             return r.json()
+        except requests.HTTPError as e:
+            last = e
+            if e.response is not None and e.response.status_code < 500:
+                raise                      # 4xx hors 429: inutile de réessayer
+            time.sleep(1.5 * (i + 1))
         except Exception as e:
             last = e
             time.sleep(1.5 * (i + 1))
@@ -284,7 +288,7 @@ def fetch_history(token, start_ts, end_ts, fidelity=60):
         pts += [(int(x["t"]), float(x["p"])) for x in (d or {}).get("history", [])]
         cur = nxt
         time.sleep(0.15)
-    return sorted(set(pts))
+    return sorted(dict(sorted(pts)).items())   # un seul point par timestamp
 
 
 # ==========================================
@@ -451,12 +455,12 @@ def gemini_probs(state, mks, today):
     t = datetime.fromisoformat(today)
     for mk in mks:
         c = cache.get(mk["id"])
-        if c and (t - datetime.fromisoformat(c["date"])).days < GEMINI_TTL_DAYS:
+        if c and (t - datetime.fromisoformat(c["date"])).days < GEMINI_TTL_DAYS and c.get("q", mk["q"]) == mk["q"]:
             out[mk["id"]] = c["p"]
             continue
         try:
             p, conf = _ask_gemini(client, mk, today)
-            cache[mk["id"]] = {"date": today, "p": p, "conf": conf}
+            cache[mk["id"]] = {"date": today, "p": p, "conf": conf, "q": mk["q"]}
             out[mk["id"]] = p
         except Exception as e:
             print(f"[GEMINI] {mk['id']} ignoré ({e})")
@@ -620,15 +624,12 @@ def exposure(state, key=None, val=None):
 
 def stake_for(state, mk, side_info, equity):
     side, cost, q, edge = side_info
-    f = KELLY_FRACTION_CAP(kelly_fraction(q, cost) * KELLY_FRAC)
+    f = kelly_fraction(q, cost) * KELLY_FRAC          # <= KELLY_FRAC par construction; MAX_POS_FRAC borne ensuite
     stake = min(f * equity, MAX_POS_FRAC * equity, 0.02 * mk["liq"], state["cash"],
                 MAX_EVENT_FRAC * equity - exposure(state, "event", mk["event"]),
                 MAX_TOTAL_FRAC * equity - exposure(state))
+    stake = max(0.0, stake)                           # un plafond déjà dépassé ne doit jamais donner une mise négative
     return round(stake, 2) if stake >= MIN_BET else 0.0
-
-
-def KELLY_FRACTION_CAP(f):
-    return min(f, 0.25)
 
 
 # ==========================================
@@ -906,9 +907,12 @@ def run_cycle():
     # --- Sorties: on vend si la valeur estimée de la position est sous le prix de sortie moins une marge ---
     for mid in list(state["positions"]):
         pos, mk = state["positions"][mid], held.get(mid)
-        if mk is None or mid not in finals:
+        if mk is None:
             continue
         pos["mark"] = mark_price(pos, mk)
+        if mid not in finals:
+            print(f"[WARN] Pas d'estimation pour la position {mid} (historique insuffisant): mark mis à jour, sortie par le modèle impossible ce cycle.")
+            continue
         p_side = finals[mid] if pos["side"] == "YES" else 1.0 - finals[mid]
         if p_side < pos["mark"] - EXIT_MARGIN:
             close_position(state, mid, pos["mark"], "exit")
@@ -1069,20 +1073,6 @@ def build_report(state, equity, weights):
             lines.append(f"| {p['q'][:55]} | {p['side']} | ${p['cost']:.2f} | {p['entry_price']:.2f} | "
                          f"${p['shares'] * p.get('mark', p['entry_price']):.2f} | {end} |")
     return "\n".join(lines) + "\n"
-
-
-def send_email(subject, body):
-    s, pw, r = (os.environ.get(k) for k in ("EMAIL_SENDER", "EMAIL_PASSWORD", "EMAIL_RECIPIENT"))
-    if not (s and pw and r):
-        return
-    try:
-        msg = MIMEText(body, "plain")
-        msg["From"], msg["To"], msg["Subject"] = s, r, subject
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as srv:
-            srv.login(s, pw)
-            srv.sendmail(s, r, msg.as_string())
-    except Exception as e:
-        print(f"Échec email: {e}")
 
 
 # ==========================================
@@ -1288,7 +1278,10 @@ if __name__ == "__main__":
             bootstrap()
         elif "--report" in sys.argv:
             st = load_state()
-            print(build_report(st, st["cash"] + sum(p["cost"] for p in st["positions"].values()), source_weights(st, None)))
+            mi = st.get("model_info")
+            models = {"skill": mi["skill"], "ml_name": mi["ml"]} if mi and mi.get("skill") and mi.get("ml") in mi["skill"] else None
+            eq = st["cash"] + sum(p["shares"] * p.get("mark", p["entry_price"]) for p in st["positions"].values())
+            print(build_report(st, eq, source_weights(st, models)))
         else:
             run_cycle()
     except Exception:
