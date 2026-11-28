@@ -6,6 +6,14 @@ on:
     - cron: "17 5,11,17,23 * * *"
   workflow_dispatch:
     inputs:
+      weather_only:
+        description: "Météo seulement (ignore les marchés génériques)"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Test à blanc (calcule et affiche sans sauvegarder ni committer)"
+        type: boolean
+        default: false
       bootstrap:
         description: "Construire data/train.csv depuis des marchés résolus (à lancer une fois)"
         type: boolean
@@ -28,9 +36,11 @@ jobs:
     timeout-minutes: 50
     env:
       WEATHER: "1"                  # module météo (Open-Meteo, sans clé)
+      GENERIC: ${{ inputs.weather_only && '0' || '1' }}
       GEMINI_MODE: shadow           # Gemini mesuré mais ne décide pas (passer à blend après preuve)
       GEMINI_AUDIT: "1"             # veto des aberrations + commentaire de chaque pari et de chaque résultat
       EMAIL_HOUR_UTC: "23"
+      DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
       FORCE_EMAIL: ${{ inputs.force_email && '1' || '0' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
@@ -50,15 +60,16 @@ jobs:
         run: python polymarket_agent.py --selftest
 
       - name: Bootstrap historique
-        if: ${{ inputs.bootstrap }}
+        if: ${{ inputs.bootstrap && !inputs.dry_run }}
         run: python polymarket_agent.py --bootstrap
 
       - name: Cycle paper (météo + générique)
         run: python polymarket_agent.py
 
       - name: Commit état et données
+        if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "pm-paper-bot"
-          git config user.email "pm-paper-bot@users.noreply.github.com"
+          git config user.email "pm-paper-bot@://github.com"
           git add state data
           git diff --cached --quiet || (git commit -m "paper cycle $(date -u +'%F %H:%M')" && git pull --rebase && git push)
