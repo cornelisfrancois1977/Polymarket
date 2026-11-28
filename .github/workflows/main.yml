@@ -71,5 +71,5 @@ jobs:
         run: |
           git config user.name "pm-paper-bot"
           git config user.email "pm-paper-bot@users.noreply.github.com"
-          git add state data
+          git add -A state/ data/ 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "paper cycle $(date -u +'%F %H:%M')" && git pull --rebase && git push)
