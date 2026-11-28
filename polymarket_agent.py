@@ -37,6 +37,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 import requests
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import TimeSeriesSplit
@@ -1125,58 +1126,74 @@ def build_report(state, equity, weights):
 # ==========================================
 # 9. BOOTSTRAP: jeu d'entraînement depuis des marchés déjà résolus
 # ==========================================
-def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS):
-    """Pour chaque marché résolu, instantanés à J-3, J-7, J-14 AVANT la résolution (features = historique de prix seulement,
-    car volume / liquidité d'un marché clos contiendraient du futur). Étiquette = issue finale."""
+def _process_boot_market(m, done):
+    """Traite un seul marché en parallèle (téléchargement historique + extraction features)."""
+    mk = parse_market(m)
+    out = resolved_outcome(mk)
+    if not mk or not out or mk["id"] in done:
+        return []
+    t_end = mk["closed_ts"] or mk["end_ts"]
+    if not t_end:
+        return []
+    # 22 jours suffisent pour couvrir J-14 et le calcul chg_7d (2 appels API au lieu de 3)
+    hist = fetch_history(mk["yes_token"], t_end - 22 * 86400, t_end)
+    out_rows = []
+    for hd in (3, 7, 14):
+        snap = t_end - hd * 86400
+        h = [(t, p) for t, p in hist if t <= snap]
+        if len(h) < 12 or not (PRICE_MIN <= h[-1][1] <= PRICE_MAX):
+            continue
+        x = feature_vector(hist, snap, float(hd), h[-1][1])
+        if x:
+            out_rows.append({"market_id": mk["id"], "t_snap": snap, "t_end": t_end,
+                             "y": int(out == "YES"), "src": "boot", **x})
+    return out_rows
+
+
+def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=900, workers=8):
+    """Construction rapide et parallèle de data/train.csv."""
     done = set(pd.read_csv(TRAIN_FILE)["market_id"].astype(str)) if os.path.exists(TRAIN_FILE) else set()
     fmt = "%Y-%m-%dT%H:%M:%SZ"
     t0 = now_utc()
     t_start = time.time()
     rows, seen, off, n_ok = [], 0, 0, 0
-    while n_ok < n_markets and (time.time() - t_start) < 900:
-        params = {"closed": "true", "limit": 100, "offset": off, "volume_num_min": BOOT_MIN_VOL,
-                  "end_date_min": (t0 - timedelta(days=30 * months)).strftime(fmt), "end_date_max": t0.strftime(fmt),
-                  "order": "endDate", "ascending": "false"}
-        try:
-            batch = http_get(f"{GAMMA}/markets", params)
-        except Exception:
-            params.pop("order"), params.pop("ascending")
-            batch = http_get(f"{GAMMA}/markets", params)
-        if not batch:
-            break
-        off += 100
-        for m in batch:
-            seen += 1
-            mk = parse_market(m)
-            out = resolved_outcome(mk)
-            if not mk or not out or mk["id"] in done:
-                continue
-            t_end = mk["closed_ts"] or mk["end_ts"]
-            if not t_end:
-                continue
-            hist = fetch_history(mk["yes_token"], t_end - 22 * 86400, t_end)
-            got = 0
-            for hd in (3, 7, 14):
-                snap = t_end - hd * 86400
-                h = [(t, p) for t, p in hist if t <= snap]
-                if len(h) < 12 or not (PRICE_MIN <= h[-1][1] <= PRICE_MAX):
-                    continue
-                x = feature_vector(hist, snap, float(hd), h[-1][1])
-                if x:
-                    rows.append({"market_id": mk["id"], "t_snap": snap, "t_end": t_end, "y": int(out == "YES"),
-                                 "src": "boot", **x})
-                    got += 1
-            n_ok += got > 0
-            if len(rows) >= 150:
-                append_train_rows(rows)
-                rows = []
-            if n_ok >= n_markets or (time.time() - t_start) >= 900:
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while n_ok < n_markets and (time.time() - t_start) < max_sec:
+            params = {"closed": "true", "limit": 100, "offset": off, "volume_num_min": BOOT_MIN_VOL,
+                      "end_date_min": (t0 - timedelta(days=30 * months)).strftime(fmt), "end_date_max": t0.strftime(fmt),
+                      "order": "endDate", "ascending": "false"}
+            try:
+                batch = http_get(f"{GAMMA}/markets", params)
+            except Exception:
+                params.pop("order", None)
+                params.pop("ascending", None)
+                batch = http_get(f"{GAMMA}/markets", params)
+            if not batch:
                 break
-        print(f"[BOOT] {seen} marchés vus, {n_ok} utilisables, {len(rows)} lignes en attente")
-        if len(batch) < 100:
-            break
+            off += 100
+            seen += len(batch)
+
+            futures = [pool.submit(_process_boot_market, m, done) for m in batch]
+            for fut in as_completed(futures):
+                if n_ok >= n_markets or (time.time() - t_start) >= max_sec:
+                    break
+                res = fut.result()
+                if res:
+                    rows.extend(res)
+                    n_ok += 1
+                    done.add(res[0]["market_id"])
+                if len(rows) >= 150:
+                    append_train_rows(rows)
+                    rows = []
+
+            print(f"[BOOT] {seen} marchés vus, {n_ok} utilisables ({time.time() - t_start:.0f}s)", flush=True)
+            if len(batch) < 100:
+                break
+
     append_train_rows(rows)
-    print(f"[BOOT] Terminé ({n_ok} marchés utilisables ajoutés à {TRAIN_FILE})")
+    print(f"[BOOT] Terminé en {time.time() - t_start:.1f}s ({n_ok} marchés ajoutés à {TRAIN_FILE})", flush=True)
+
 
 # ==========================================
 # 10. SELFTEST (sans réseau)
