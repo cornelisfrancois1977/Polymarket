@@ -357,9 +357,59 @@ def predict(models, name, x):
 
 
 # ==========================================
-# 4. GEMINI (probabilité à l'aveugle: le prix du marché n'est PAS montré, pour mesurer un vrai signal indépendant)
+# 4. GEMINI (probabilité à l'aveugle + sélection automatique du modèle gratuit)
 # ==========================================
 _gc = None
+_ACTIVE_MODEL = None
+
+def resolve_best_free_model(client):
+    """Interroge l'API Google pour sélectionner le modèle récent gratuit et compatible."""
+    global _ACTIVE_MODEL
+    if _ACTIVE_MODEL:
+        return _ACTIVE_MODEL
+    if os.environ.get("GEMINI_MODEL"):
+        _ACTIVE_MODEL = os.environ["GEMINI_MODEL"]
+        return _ACTIVE_MODEL
+
+    # Liste de priorité (du plus performant au plus léger, incluant les modèles gratuits actifs)
+    preferred = [
+        "gemini-4-hydrogen",
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash-lite",
+    ]
+    try:
+        # Récupère tous les modèles accessibles avec votre clé API
+        available = []
+        for m in client.models.list():
+            name = m.name.replace("models/", "")
+            methods = getattr(m, "supported_generation_methods", []) or []
+            if "generateContent" in methods or not methods:
+                # Exclut les variantes spécialisées (audio, image, vidéo, live, tts)
+                if not any(x in name for x in ("image", "tts", "live", "transcribe", "omni", "embedding", "lyria", "robotics")):
+                    available.append(name)
+
+        # 1. Cherche le meilleur modèle de notre liste de priorité
+        for p in preferred:
+            if p in available:
+                _ACTIVE_MODEL = p
+                print(f"[GEMINI] Modèle sélectionné automatiquement : {_ACTIVE_MODEL}")
+                return _ACTIVE_MODEL
+
+        # 2. Sinon, prend le modèle 'hydrogen' ou 'flash' le plus récent disponible
+        dynamic = sorted(
+            [a for a in available if ("hydrogen" in a or "flash" in a) and "preview" not in a],
+            reverse=True
+        )
+        if dynamic:
+            _ACTIVE_MODEL = dynamic[0]
+            print(f"[GEMINI] Nouveau modèle détecté automatiquement : {_ACTIVE_MODEL}")
+            return _ACTIVE_MODEL
+    except Exception as e:
+        print(f"[GEMINI] Détection auto échouée ({e}), repli par défaut.")
+
+    _ACTIVE_MODEL = "gemini-3.8-flash"
+    return _ACTIVE_MODEL
 
 
 def get_gemini():
@@ -368,8 +418,8 @@ def get_gemini():
         return None
     if _gc is None:
         _gc = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+        resolve_best_free_model(_gc)
     return _gc
-
 
 def _ask_gemini(client, mk, today):
     prompt = (
