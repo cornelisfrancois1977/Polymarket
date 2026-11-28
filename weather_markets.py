@@ -136,7 +136,7 @@ def parse_weather_question(q, desc="", now=None):
     ms = re.search(r"wunderground\.com/history/daily/[^\s\"')]*?/([A-Za-z]{4})\b", desc or "")
     if ms:
         icao = ms.group(1).upper()
-    elif city in _CITY_ICAO_FALLBACK:
+    elif not (desc or "").strip() and city in _CITY_ICAO_FALLBACK:
         icao = _CITY_ICAO_FALLBACK[city]
     else:
         if not _DBG_LOGGED:
