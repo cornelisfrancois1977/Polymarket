@@ -418,13 +418,15 @@ def resolve_best_free_model(client):
     _ACTIVE_MODEL = "gemini-3.8-flash"
     return _ACTIVE_MODEL
 
-
 def get_gemini():
     global _gc
     if GEMINI_MODE == "off" or genai is None or not os.environ.get("GEMINI_API_KEY"):
         return None
     if _gc is None:
-        _gc = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+        _gc = genai.Client(
+            api_key=os.environ["GEMINI_API_KEY"],
+            http_options=types.HttpOptions(timeout=15000),  # 15 secondes max par requête
+        )
         resolve_best_free_model(_gc)
     return _gc
 
@@ -907,16 +909,41 @@ def run_cycle():
     print(f"[WEATHER] {len(wmks)} tranches éligibles | poids {w_weights['weather']:.0%} | "
           f"événements résolus: {state.get('weather_events', 0)}")
 
+    print(f"[SCORE] Début scoring de {len(pool)} marchés...", flush=True)
     scored, fc_cache = {}, {}
+    # 1. Pré-remplir wspec pour tous les marchés
     for mid, mk in pool.items():
-        spec = wspec.get(mid)
-        if spec is None and WEATHER_ENABLED:
+        if mid not in wspec and WEATHER_ENABLED:
             spec = wm.parse_weather_question(mk["q"], mk["desc"], now_utc())
             if spec:
                 wspec[mid] = spec
-        s = score_weather(mk, spec, state, fc_cache) if spec else score_market(mk, models, now_ts)
-        if s:
-            scored[mid] = s
+
+    # 2. Scorer la météo (très rapide, avec cache par station ICAO)
+    for mid, mk in pool.items():
+        if mid in wspec:
+            s = score_weather(mk, wspec[mid], state, fc_cache)
+            if s:
+                scored[mid] = s
+    print(f"[SCORE] Météo terminée ({len(scored)} scorés). Scoring générique en parallèle...", flush=True)
+
+    # 3. Scorer les marchés génériques en parallèle (8 threads au lieu de 80 appels séquentiels)
+    gen_items = [(mid, mk) for mid, mk in pool.items() if mid not in wspec]
+    ex = ThreadPoolExecutor(max_workers=8)
+    try:
+        futs = {ex.submit(score_market, mk, models, now_ts): mid for mid, mk in gen_items}
+        for fut in as_completed(futs, timeout=45):
+            mid = futs[fut]
+            try:
+                s = fut.result(timeout=1)
+                if s:
+                    scored[mid] = s
+            except Exception:
+                pass
+    except TimeoutError:
+        print("[SCORE] Timeout partiel sur le scoring générique, poursuite du cycle...", flush=True)
+    finally:
+        ex.shutdown(wait=False, cancel_futures=True)
+    print(f"[SCORE] Total scorés : {len(scored)}/{len(pool)}", flush=True)
 
     # Gemini: les marchés où le quant voit un edge + quelques marchés tirés au hasard (sinon la mesure de Gemini est biaisée).
     # Les marchés météo en sont exclus: un modèle de prévision numérique est la bonne source, pas un LLM.
