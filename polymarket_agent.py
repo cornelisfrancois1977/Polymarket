@@ -427,6 +427,26 @@ def get_gemini():
         resolve_best_free_model(_gc)
     return _gc
 
+_FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
+
+
+def _call_gemini(client, prompt, config_fn):
+    """Appelle _ACTIVE_MODEL, puis tente des modèles plus légers si l'API renvoie 503/429."""
+    candidates = [_ACTIVE_MODEL] + [m for m in _FALLBACK_MODELS if m != _ACTIVE_MODEL]
+    last_err = None
+    for idx, model_name in enumerate(candidates):
+        try:
+            return client.models.generate_content(model=model_name, contents=prompt, config=config_fn())
+        except Exception as e:
+            last_err = e
+            msg = str(e)
+            if any(code in msg for code in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED")) and idx + 1 < len(candidates):
+                time.sleep(0.5)
+                continue
+            raise
+    raise last_err
+
+
 def _ask_gemini(client, mk, today):
     prompt = (
         f"Today is {today}. Estimate the probability that this prediction market resolves YES.\n"
@@ -762,9 +782,9 @@ def evaluate_snapshot(state, mid, outcome):
         state["weather_events"] = state.get("weather_events", 0) + 1
         obs_c = wm.band_mid_c(ws)
         if obs_c is not None:
-            cal = state.setdefault("weather_cal", {}).setdefault(ws["city"], [])
+            cal = state.setdefault("weather_cal", {}).setdefault(ws["icao"], [])
             cal.append([round(obs_c - ws["mu_c"], 3), round(wm.prior_sigma_c(ws["lead"]), 3)])
-            state["weather_cal"][ws["city"]] = cal[-60:]
+            state["weather_cal"][ws["icao"]] = cal[-60:]
     if snap.get("x"):
         append_train_rows([{"market_id": mid, "t_snap": snap["ts"], "t_end": now_utc().timestamp(), "y": int(y),
                             "src": "live", **snap["x"]}])
@@ -814,10 +834,10 @@ def score_market(mk, models, now_ts):
 
 
 def score_weather(mk, spec, state, fc_cache):
-    city = spec["city"]
-    if city not in fc_cache:
-        fc_cache[city] = wm.fetch_forecast(http_get, city)
-    r = wm.weather_prob(spec, fc_cache[city], wm.calibration(state.get("weather_cal", {}).get(city, [])))
+    icao = spec["icao"]
+    if icao not in fc_cache:
+        fc_cache[icao] = wm.fetch_forecast(http_get, icao)
+    r = wm.weather_prob(spec, fc_cache[icao], wm.calibration(state.get("weather_cal", {}).get(icao, [])))
     if r is None:
         return None
     return {"x": None, "srcs": {"weather": r["p"]}, "wspec": {**spec, "mu_c": r["mu_c"], "lead": r["lead"], "sigma_c": r["sigma_c"]}}
@@ -1215,21 +1235,25 @@ def selftest():
 
     # --- Météo ---
     now_ = datetime(2026, 8, 14)
-    P = lambda q, d="": wm.parse_weather_question(q, d, now_)
+    wm._ICAO_DB = {"KLGA": [40.7772, -73.8726], "CYYZ": [43.6777, -79.6248],
+                   "EGLC": [51.5053, 0.0553], "RJTT": [35.5533, 139.7811]}
+    _u_nyc = "see https://wunderground.com."
+    _u_tor = "see https://wunderground.com."
+    P = lambda q, d=_u_nyc: wm.parse_weather_question(q, d, now_)
+
     assert P("Will the highest temperature in NYC be between 76-77°F on August 15?") == \
         {"city": "nyc", "icao": "KLGA", "unit": "F", "date": "2026-08-15", "lo": 76, "hi": 77}
-    t = P("Will the highest temperature in Toronto be 12°C on May 20?")
+    t = P("Will the highest temperature in Toronto be 12°C on May 20?", _u_tor)
     assert t["unit"] == "C" and t["lo"] == t["hi"] == 12 and t["date"] == "2026-05-20"
     assert (P("Will the highest temperature in NYC be 75°F or below on August 15?")["lo"],
             P("Will the highest temperature in NYC be 75°F or below on August 15?")["hi"]) == (None, 75)
     assert (P("Will the highest temperature in NYC be 90°F or higher on August 15?")["lo"],
             P("Will the highest temperature in NYC be 90°F or higher on August 15?")["hi"]) == (90, None)
-    assert P("Will the highest temperature in Atlantis be 12°C on May 20?") is None
+    assert P("Will the highest temperature in Atlantis be 12°C on May 20?",
+             "://wunderground.com") is None          # ICAO inconnu: rejeté
+    assert P("Will the highest temperature in NYC be 80°F on August 15?", "sans url") is None
     assert P("Will it rain in NYC on August 15?") is None
-    assert P("Will the highest temperature in NYC be 80°F on August 15?",
-             "see wunderground.com/history/daily/us/ny/new-york-city/KJFK") is None      # station différente: rejeté
-    assert P("Will the highest temperature in NYC be 80°F on August 15?",
-             "see https://www.wunderground.com/history/daily/us/ny/new-york-city/KLGA.") is not None
+
     # les tranches d'un événement forment une partition: somme = 1
     mu, sg = 80.0, 2.5
     bands = [(None, 75), (76, 77), (78, 79), (80, 81), (82, 83), (84, 85), (86, None)]
@@ -1244,44 +1268,39 @@ def selftest():
     b_, k_ = wm.calibration([[1.0, 1.5]] * 40)
     assert b_ > 0.7 and k_ == 0.6
     assert wm.calibration([[8.0, 1.5]] * 60)[0] == wm.BIAS_CLIP_C                       # biais borné
+
     # parsing: suffixe ordinal accepté, mois invalide rejeté, abréviations OK
     assert P("Will the highest temperature in NYC be between 76-77°F on August 15th?")["date"] == "2026-08-15"
     assert P("Will the highest temperature in NYC be 80°F on Aug 15?")["date"] == "2026-08-15"
     assert P("Will the highest temperature in NYC be 80°F on Mayx 15?") is None
-    # tranches ouvertes: borne observable seulement si la prévision est de l'autre côté
+
+    # tranches ouvertes
     assert abs(wm.band_mid_c({"unit": "F", "lo": 90, "hi": None, "mu_c": 26.0}) - (89.5 - 32) / 1.8) < 1e-9
     assert wm.band_mid_c({"unit": "F", "lo": 90, "hi": None, "mu_c": 33.0}) is None
     assert wm.band_mid_c({"unit": "C", "lo": None, "hi": 10, "mu_c": 14.0}) == 10.5
     assert wm.band_mid_c({"unit": "C", "lo": None, "hi": 10, "mu_c": 9.0}) is None
     assert wm.band_mid_c({"unit": "C", "lo": None, "hi": 10}) is None
+
     # prévisions: moyenne multi-modèles + disjoncteur Open-Meteo (sans réseau)
-    _fc_ok = lambda u, q: {"daily": {"time": ["2026-08-14", "2026-08-15"], "temperature_2m_max_ecmwf_ifs025": [20, 22],
+    _fc_ok = lambda u, q: {"daily": {"time": ["2026-08-14", "2026-08-15"], "temperature_2m_max_ecmwf_ifs025":,
                                      "temperature_2m_max_gfs_seamless": [22, None]}}
-    f_ = wm.fetch_forecast(_fc_ok, "nyc")
+    f_ = wm.fetch_forecast(_fc_ok, "KLGA")
     assert f_["mu"] == {"2026-08-14": 21.0, "2026-08-15": 22.0} and f_["today"] == "2026-08-14"
     _n = []
     def _fc_bad(u, q):
         _n.append(1)
         raise RuntimeError("down")
     wm._OM_FAIL_STREAK, wm._OM_DOWN_UNTIL = 0, 0.0
-    assert wm.fetch_forecast(_fc_bad, "nyc") is None and wm.fetch_forecast(_fc_bad, "london") is None
+    assert wm.fetch_forecast(_fc_bad, "KLGA") is None and wm.fetch_forecast(_fc_bad, "EGLC") is None
     _k = len(_n)
-    assert wm.fetch_forecast(_fc_bad, "tokyo") is None and len(_n) == _k               # suspendu: aucun appel
+    assert wm.fetch_forecast(_fc_bad, "RJTT") is None and len(_n) == _k               # suspendu: aucun appel
     wm._OM_FAIL_STREAK, wm._OM_DOWN_UNTIL = 0, 0.0
-    # slugs de repli: couvrent la veille et lead MAX_LEAD_DAYS
-    _sl = []
-    wm.fetch_weather_raw(lambda u, params=None: _sl.extend((params or {}).get("slug", [])) or [], "G", datetime(2026, 8, 14, 12))
-    assert "highest-temperature-in-nyc-on-august-18-2026" in _sl and "highest-temperature-in-nyc-on-august-13-2026" in _sl
-    # contrôle de station strict (désactivé par défaut)
-    _q80 = "Will the highest temperature in NYC be 80°F on August 15?"
-    wm.STRICT_STATION = True
-    assert P(_q80, "sans url") is None and P(_q80, "https://www.wunderground.com/history/daily/us/ny/new-york-city/KLGA") is not None
-    wm.STRICT_STATION = False
-    # apprentissage météo: la tranche gagnante calibre la ville, et les poids suivent le skill LIVE
+
+    # apprentissage météo: la tranche gagnante calibre la station ICAO, et les poids suivent le skill LIVE
     sw_ = {"eval": {}, "pending_eval": {"w1": {"p_mkt": 0.2, "weather": 0.5, "final": 0.3,
-           "wspec": {"city": "nyc", "unit": "F", "lo": 76, "hi": 77, "mu_c": 26.0, "lead": 1}}}}
+           "wspec": {"city": "nyc", "icao": "KLGA", "unit": "F", "lo": 76, "hi": 77, "mu_c": 26.0, "lead": 1}}}}
     evaluate_snapshot(sw_, "w1", "YES")
-    assert sw_["weather_events"] == 1 and len(sw_["eval"]["weather"]) == 1 and abs(sw_["weather_cal"]["nyc"][0][0] + 1.28) < 0.01
+    assert sw_["weather_events"] == 1 and len(sw_["eval"]["weather"]) == 1 and abs(sw_["weather_cal"]["KLGA"][0][0] + 1.28) < 0.01
     assert weather_weights({}) == {"weather": WEATHER_EXPLORE_W}
     assert weather_weights({"weather_events": 30, "eval": {"weather": [[0.0, 0.25]] * 40}})["weather"] == W_WEATHER_MAX
     assert weather_weights({"weather_events": 30, "eval": {"weather": [[0.25, 0.0]] * 40}})["weather"] == 0.0

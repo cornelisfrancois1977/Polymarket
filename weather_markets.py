@@ -23,6 +23,8 @@ Limites connues (à lire avant d'interpréter les résultats):
    passe, sauf si WEATHER_STRICT_STATION=1 (à activer une fois les règles réelles vérifiées).
  - Les stations ci-dessous viennent des règles de résolution observées; le contrôle ICAO rejette un marché qui en change.
 """
+import csv
+import io
 import math
 import os
 import re
@@ -31,30 +33,57 @@ from datetime import date, datetime, timedelta
 
 import numpy as np
 
-OPEN_METEO = "https://api.open-meteo.com/v1/forecast"
+OPEN_METEO = "https://open-meteo.com"
 MAX_LEAD_DAYS = 4
-BIAS_CLIP_C = 3.0              # un écart station/grille appris > 3 °C évoque plutôt une erreur de station qu'un biais
-STRICT_STATION = os.environ.get("WEATHER_STRICT_STATION", "0") == "1"   # exige une station vérifiable dans les règles
+BIAS_CLIP_C = 3.0
+STRICT_STATION = os.environ.get("WEATHER_STRICT_STATION", "1") == "1"  # activé par défaut en mode auto
 
-# nom normalisé -> (ICAO station de résolution, latitude, longitude, fuseau, slug Polymarket)
-_NYC = ("KLGA", 40.7772, -73.8726, "America/New_York", "nyc")
-STATIONS = {
-    "nyc": _NYC, "new york city": _NYC, "new york": _NYC,
-    "toronto": ("CYYZ", 43.6777, -79.6248, "America/Toronto", "toronto"),
-    "london": ("EGLC", 51.5053, 0.0553, "Europe/London", "london"),
-    "tokyo": ("RJTT", 35.5533, 139.7811, "Asia/Tokyo", "tokyo"),
-    "seoul": ("RKSI", 37.4691, 126.4505, "Asia/Seoul", "seoul"),
-    "amsterdam": ("EHAM", 52.3105, 4.7683, "Europe/Amsterdam", "amsterdam"),
-    "beijing": ("ZBAA", 40.0801, 116.5846, "Asia/Shanghai", "beijing"),
-    "kuala lumpur": ("WMKK", 2.7456, 101.7099, "Asia/Kuala_Lumpur", "kuala-lumpur"),
-    "lagos": ("DNMM", 6.5774, 3.3212, "Africa/Lagos", "lagos"),
-    "chengdu": ("ZUUU", 30.5785, 103.9471, "Asia/Shanghai", "chengdu"),
-    "jeddah": ("OEJN", 21.6796, 39.1565, "Asia/Riyadh", "jeddah"),
-}
+# Cache local des stations ICAO mondiales (téléchargé 1 fois depuis OurAirports)
+ICAO_CACHE_FILE = "data/icao_stations.json"
+OURAIRPORTS_CSV = "https://github.io"
+_ICAO_DB = None
 
 _MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
            "november", "december"]
 
+
+def _load_icao_db(http_get=None):
+    """Charge la base ICAO -> (lat, lon) depuis le cache local ou OurAirports."""
+    global _ICAO_DB
+    if _ICAO_DB is not None:
+        return _ICAO_DB
+    if os.path.exists(ICAO_CACHE_FILE):
+        import json
+        with open(ICAO_CACHE_FILE, encoding="utf-8") as f:
+            _ICAO_DB = json.load(f)
+        return _ICAO_DB
+
+    # Repli minimal intégré (permet aussi aux tests hors-ligne de fonctionner)
+    db = {
+        "KLGA": [40.7772, -73.8726], "KJFK": [40.6413, -73.7781], "CYYZ": [43.6777, -79.6248],
+        "EGLC": [51.5053, 0.0553], "RJTT": [35.5533, 139.7811], "RKSI": [37.4691, 126.4505],
+        "EHAM": [52.3105, 4.7683], "ZBAA": [40.0801, 116.5846], "WMKK": [2.7456, 101.7099],
+        "DNMM": [6.5774, 3.3212], "ZUUU": [30.5785, 103.9471], "OEJN": [21.6796, 39.1565],
+    }
+    try:
+        import requests
+        r = requests.get(OURAIRPORTS_CSV, timeout=20)
+        r.raise_for_status()
+        for row in csv.DictReader(io.StringIO(r.text)):
+            ident = (row.get("ident") or "").strip().upper()
+            if len(ident) == 4 and ident.isalpha():
+                try:
+                    db[ident] = [round(float(row["latitude_deg"]), 4), round(float(row["longitude_deg"]), 4)]
+                except (TypeError, ValueError):
+                    pass
+        os.makedirs("data", exist_ok=True)
+        import json
+        with open(ICAO_CACHE_FILE, "w", encoding="utf-8") as f:
+            json.dump(db, f)
+    except Exception as e:
+        print(f"[WEATHER] Téléchargement base ICAO échoué ({e}), utilisation du repli local.")
+    _ICAO_DB = db
+    return _ICAO_DB
 
 # ---------- parsing ----------
 _UNKNOWN_CITIES = set()
@@ -81,7 +110,7 @@ def _parse_date(q, today):
 
 
 def parse_weather_question(q, desc="", now=None):
-    """Retourne {city, icao, unit, lo, hi, date} ou None. lo/hi en degrés entiers de l'unité du marché; None = tranche ouverte."""
+    """Détecte automatiquement toute ville supportée par Wunderground via le code ICAO des règles."""
     ql = (q or "").lower()
     if "highest temperature" not in ql:
         return None
@@ -89,18 +118,18 @@ def parse_weather_question(q, desc="", now=None):
     if not mc:
         return None
     city = mc.group(1).strip()
-    if city not in STATIONS:
-        if city[:40] not in _UNKNOWN_CITIES:
-            _UNKNOWN_CITIES.add(city[:40])
-            print(f"[WEATHER] ville non supportée ignorée: '{city[:40]}' (à ajouter à STATIONS après vérification de la station)")
-        return None
-    icao = STATIONS[city][0]
-    # Contrôle de sécurité: si les règles citent une autre station, on n'y touche pas
+
+    # Extraction automatique du code ICAO depuis les règles de résolution Polymarket
     ms = re.search(r"wunderground\.com/history/daily/[^\s\"')]*?/([A-Za-z]{4})\b", desc or "")
-    if ms and ms.group(1).upper() != icao:
+    if not ms:
         return None
-    if STRICT_STATION and not ms:
-        return None        # station non vérifiable dans les règles
+    icao = ms.group(1).upper()
+
+    db = _load_icao_db()
+    if icao not in db:
+        print(f"[WEATHER] Station ICAO inconnue ignorée : {icao} ({city})")
+        return None
+
     today = (now or datetime.utcnow()).date()
     d = _parse_date(q, today)
     if not d:
@@ -198,15 +227,16 @@ _OM_FAIL_STREAK = 0
 _OM_DOWN_UNTIL = 0.0
 
 
-def fetch_forecast(http_get, city):
-    """Moyenne de plusieurs modèles (ECMWF, GFS, ICON) du maximum journalier, au fuseau de la station.
-    Disjoncteur: après 2 villes de suite où toutes les requêtes échouent (panne Open-Meteo), on arrête d'appeler 10 minutes
-    au lieu de bloquer le cycle ville par ville (retries x timeout)."""
+def fetch_forecast(http_get, icao):
+    """Moyenne de plusieurs modèles (ECMWF, GFS, ICON) pour n'importe quel code ICAO."""
     global _OM_FAIL_STREAK, _OM_DOWN_UNTIL
     if time.time() < _OM_DOWN_UNTIL:
         return None
-    _, lat, lon, tz, _ = STATIONS[city]
-    base = {"latitude": lat, "longitude": lon, "daily": "temperature_2m_max", "timezone": tz, "forecast_days": 7}
+    db = _load_icao_db()
+    if icao not in db:
+        return None
+    lat, lon = db[icao]
+    base = {"latitude": lat, "longitude": lon, "daily": "temperature_2m_max", "timezone": "auto", "forecast_days": 7}
     raised = 0
     for extra in ({"models": "ecmwf_ifs025,gfs_seamless,icon_seamless"}, {}):
         try:
@@ -233,42 +263,24 @@ def fetch_forecast(http_get, city):
     return None
 
 
+
 def fetch_weather_raw(http_get, gamma, now):
-    """Marchés bruts de température: scan du tag météo, puis repli par slugs déterministes pour les villes connues."""
+    """Scan automatique de tous les événements météo actifs sur Polymarket."""
     out = {}
-
-    def add(ev):
-        for m in ev.get("markets") or []:
-            if "highest temperature" in (m.get("question") or "").lower():
-                m = dict(m)
-                m["events"] = [{"id": ev.get("id")}]
-                out[str(m.get("id"))] = m
-
-    try:
-        off = 0
-        while off < 1000:
-            batch = http_get(f"{gamma}/events", {"active": "true", "closed": "false", "tag_slug": "weather",
-                                                 "limit": 100, "offset": off})
-            if not batch:
-                break
-            for ev in batch:
-                add(ev)
-            if len(batch) < 100:
-                break
-            off += 100
-    except Exception as e:
-        print(f"[WEATHER] Scan par tag échoué ({e}): repli par slugs.")
-
-    today = now.date()
-    # de la veille (stations en retard sur UTC) à lead MAX_LEAD_DAYS + 1 (stations en avance): l'ancien range(0, 4) ratait lead 4
-    slugs = sorted({(s[4], today + timedelta(days=k)) for s in STATIONS.values() for k in range(-1, MAX_LEAD_DAYS + 2)})
-    slugs = [f"highest-temperature-in-{c}-on-{_MONTHS[d.month - 1]}-{d.day}-{d.year}" for c, d in slugs]
-    for i in range(0, len(slugs), 20):
-        try:
-            for ev in http_get(f"{gamma}/events", {"slug": slugs[i:i + 20]}) or []:
-                if not ev.get("closed"):
-                    add(ev)
-        except Exception as e:
-            print(f"[WEATHER] Lecture par slugs échouée ({e})")
-            continue
+    off = 0
+    while off < 1000:
+        batch = http_get(f"{gamma}/events", {"active": "true", "closed": "false", "tag_slug": "weather",
+                                             "limit": 100, "offset": off})
+        if not batch:
+            break
+        for ev in batch:
+            for m in ev.get("markets") or []:
+                if "highest temperature" in (m.get("question") or "").lower():
+                    m = dict(m)
+                    m["events"] = [{"id": ev.get("id")}]
+                    out[str(m.get("id"))] = m
+        if len(batch) < 100:
+            break
+        off += 100
     return list(out.values())
+
