@@ -1084,8 +1084,9 @@ def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS):
     done = set(pd.read_csv(TRAIN_FILE)["market_id"].astype(str)) if os.path.exists(TRAIN_FILE) else set()
     fmt = "%Y-%m-%dT%H:%M:%SZ"
     t0 = now_utc()
+    t_start = time.time()
     rows, seen, off, n_ok = [], 0, 0, 0
-    while n_ok < n_markets:
+    while n_ok < n_markets and (time.time() - t_start) < 7200:
         params = {"closed": "true", "limit": 100, "offset": off, "volume_num_min": BOOT_MIN_VOL,
                   "end_date_min": (t0 - timedelta(days=30 * months)).strftime(fmt), "end_date_max": t0.strftime(fmt),
                   "order": "endDate", "ascending": "false"}
@@ -1119,14 +1120,16 @@ def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS):
                                  "src": "boot", **x})
                     got += 1
             n_ok += got > 0
-            if n_ok >= n_markets:
+            if len(rows) >= 150:
+                append_train_rows(rows)
+                rows = []
+            if n_ok >= n_markets or (time.time() - t_start) >= 7200:
                 break
-        print(f"[BOOT] {seen} marchés vus, {n_ok} utilisables, {len(rows)} lignes")
+        print(f"[BOOT] {seen} marchés vus, {n_ok} utilisables, {len(rows)} lignes en attente")
         if len(batch) < 100:
             break
     append_train_rows(rows)
-    print(f"[BOOT] {len(rows)} lignes ajoutées à {TRAIN_FILE}")
-
+    print(f"[BOOT] Terminé ({n_ok} marchés utilisables ajoutés à {TRAIN_FILE})")
 
 # ==========================================
 # 10. SELFTEST (sans réseau)
