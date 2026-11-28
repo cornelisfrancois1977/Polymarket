@@ -170,7 +170,7 @@ def parse_ts(s):
     return dt.timestamp()
 
 
-def http_get(url, params=None, retries=3, timeout=30):
+def http_get(url, params=None, retries=2, timeout=10):
     last = RuntimeError(f"http_get: échec après {retries} tentatives ({url})")   # évite `raise None` si 3x 429
     for i in range(retries):
         try:
@@ -1135,7 +1135,6 @@ def _process_boot_market(m, done):
     t_end = mk["closed_ts"] or mk["end_ts"]
     if not t_end:
         return []
-    # 22 jours suffisent pour couvrir J-14 et le calcul chg_7d (2 appels API au lieu de 3)
     hist = fetch_history(mk["yes_token"], t_end - 22 * 86400, t_end)
     out_rows = []
     for hd in (3, 7, 14):
@@ -1152,6 +1151,7 @@ def _process_boot_market(m, done):
 
 def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=900, workers=8):
     """Construction rapide et parallèle de data/train.csv."""
+    print("[BOOT] Démarrage récupération Gamma...", flush=True)
     done = set(pd.read_csv(TRAIN_FILE)["market_id"].astype(str)) if os.path.exists(TRAIN_FILE) else set()
     fmt = "%Y-%m-%dT%H:%M:%SZ"
     t0 = now_utc()
@@ -1160,15 +1160,15 @@ def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=900, workers=8
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while n_ok < n_markets and (time.time() - t_start) < max_sec:
-            params = {"closed": "true", "limit": 100, "offset": off, "volume_num_min": BOOT_MIN_VOL,
-                      "end_date_min": (t0 - timedelta(days=30 * months)).strftime(fmt), "end_date_max": t0.strftime(fmt),
-                      "order": "endDate", "ascending": "false"}
-            try:
-                batch = http_get(f"{GAMMA}/markets", params)
-            except Exception:
-                params.pop("order", None)
-                params.pop("ascending", None)
-                batch = http_get(f"{GAMMA}/markets", params)
+            params = {
+                "closed": "true",
+                "limit": 100,
+                "offset": off,
+                "volume_num_min": BOOT_MIN_VOL,
+                "end_date_min": (t0 - timedelta(days=30 * months)).strftime(fmt),
+                "end_date_max": t0.strftime(fmt),
+            }
+            batch = http_get(f"{GAMMA}/markets", params, timeout=10)
             if not batch:
                 break
             off += 100
