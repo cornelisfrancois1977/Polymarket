@@ -105,7 +105,7 @@ EVAL_KEEP = 500
 
 # Gemini
 GEMINI_MODE = os.environ.get("GEMINI_MODE", "shadow")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "auto")
 GEMINI_N, GEMINI_EXPLORE, GEMINI_TTL_DAYS = 12, 4, 3
 GEMINI_AUDIT = os.environ.get("GEMINI_AUDIT", "1") == "1"   # Gemini peut OPPOSER SON VETO à un pari (jamais en ajouter)
 AUDIT_MAX_PER_CYCLE = 15
@@ -367,8 +367,9 @@ def resolve_best_free_model(client):
     global _ACTIVE_MODEL
     if _ACTIVE_MODEL:
         return _ACTIVE_MODEL
-    if os.environ.get("GEMINI_MODEL"):
-        _ACTIVE_MODEL = os.environ["GEMINI_MODEL"]
+    env_model = os.environ.get("GEMINI_MODEL")
+    if env_model and env_model != "auto":
+        _ACTIVE_MODEL = env_model
         return _ACTIVE_MODEL
 
     # Liste de priorité (du plus performant au plus léger, incluant les modèles gratuits actifs)
@@ -399,6 +400,7 @@ def resolve_best_free_model(client):
         # 2. Sinon, prend le modèle 'hydrogen' ou 'flash' le plus récent disponible
         dynamic = sorted(
             [a for a in available if ("hydrogen" in a or "flash" in a) and "preview" not in a],
+            key=lambda n: (0 if "lite" in n.lower() else 1, [int(x) for x in re.findall(r"\d+", n)]),
             reverse=True
         )
         if dynamic:
@@ -432,9 +434,9 @@ def _ask_gemini(client, mk, today):
     resp = None
     try:
         cfg = types.GenerateContentConfig(temperature=0.0, tools=[types.Tool(google_search=types.GoogleSearch())])
-        resp = client.models.generate_content(model=GEMINI_MODEL, contents=prompt, config=cfg)
+        resp = client.models.generate_content(model=_ACTIVE_MODEL, contents=prompt, config=cfg)
     except Exception:
-        resp = client.models.generate_content(model=GEMINI_MODEL, contents=prompt,
+        resp = client.models.generate_content(model=_ACTIVE_MODEL, contents=prompt,
                                               config=types.GenerateContentConfig(temperature=0.0))
     m = re.search(r"\{.*\}", resp.text or "", re.S)
     d = json.loads(m.group(0))
@@ -468,7 +470,7 @@ def gemini_probs(state, mks, today):
 # ==========================================
 def _gemini_json(client, prompt, search=False):
     kw = {"tools": [types.Tool(google_search=types.GoogleSearch())]} if search else {}
-    resp = client.models.generate_content(model=GEMINI_MODEL, contents=prompt,
+    resp = client.models.generate_content(model=_ACTIVE_MODEL, contents=prompt,
                                           config=types.GenerateContentConfig(temperature=0.0, **kw))
     m = re.search(r"\{.*\}", resp.text or "", re.S)
     return json.loads(m.group(0))
@@ -536,7 +538,7 @@ def gemini_brief(ctx):
               "prix du marché (reste prudent: petit échantillon), 3) un point d'attention. Données JSON:\n"
               + json.dumps(ctx, ensure_ascii=False))
     try:
-        resp = client.models.generate_content(model=GEMINI_MODEL, contents=prompt,
+        resp = client.models.generate_content(model=_ACTIVE_MODEL, contents=prompt,
                                               config=types.GenerateContentConfig(temperature=0.3))
         return (resp.text or "").strip()
     except Exception as e:
