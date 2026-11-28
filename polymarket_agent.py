@@ -110,7 +110,7 @@ AUDIT_MAX_PER_CYCLE = 15
 EMAIL_HOUR_UTC = int(os.environ.get("EMAIL_HOUR_UTC", "23"))     # 23h UTC = 18h EST
 FORCE_EMAIL = os.environ.get("FORCE_EMAIL", "0") == "1"
 
-BOOT_MARKETS, BOOT_MONTHS, BOOT_MIN_VOL = 200, 6, 50_000.0
+BOOT_MARKETS, BOOT_MONTHS, BOOT_MIN_VOL = 250, 6, 50_000.0
 
 # Météo (marchés "Highest temperature in <ville> on <date>?")
 WEATHER_ENABLED = os.environ.get("WEATHER", "1") == "1"
@@ -1133,7 +1133,7 @@ def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS):
     t0 = now_utc()
     t_start = time.time()
     rows, seen, off, n_ok = [], 0, 0, 0
-    while n_ok < n_markets and (time.time() - t_start) < 7200:
+    while n_ok < n_markets and (time.time() - t_start) < 900:
         params = {"closed": "true", "limit": 100, "offset": off, "volume_num_min": BOOT_MIN_VOL,
                   "end_date_min": (t0 - timedelta(days=30 * months)).strftime(fmt), "end_date_max": t0.strftime(fmt),
                   "order": "endDate", "ascending": "false"}
@@ -1170,7 +1170,7 @@ def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS):
             if len(rows) >= 150:
                 append_train_rows(rows)
                 rows = []
-            if n_ok >= n_markets or (time.time() - t_start) >= 7200:
+            if n_ok >= n_markets or (time.time() - t_start) >= 900:
                 break
         print(f"[BOOT] {seen} marchés vus, {n_ok} utilisables, {len(rows)} lignes en attente")
         if len(batch) < 100:
