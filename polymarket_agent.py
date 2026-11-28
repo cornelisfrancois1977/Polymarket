@@ -1158,7 +1158,8 @@ def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=300, workers=4
     t_start = time.time()
     rows, seen, off, n_ok = [], 0, 0, 0
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
+    pool = ThreadPoolExecutor(max_workers=workers)
+    try:
         while n_ok < n_markets and (time.time() - t_start) < max_sec:
             params = {
                 "closed": "true",
@@ -1201,6 +1202,8 @@ def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=300, workers=4
             print(f"[BOOT] {seen} marchés vus, {n_ok} utilisables ({time.time() - t_start:.0f}s)", flush=True)
             if len(batch) < 50:
                 break
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
 
     append_train_rows(rows)
     print(f"[BOOT] Terminé en {time.time() - t_start:.1f}s ({n_ok} marchés ajoutés à {TRAIN_FILE})", flush=True)
