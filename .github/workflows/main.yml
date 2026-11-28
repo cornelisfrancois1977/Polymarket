@@ -62,7 +62,6 @@ jobs:
         run: python polymarket_agent.py --selftest
 
       - name: Bootstrap historique
-        if: ${{ inputs.bootstrap || !hashFiles('data/train.csv') }}
         run: |
           if [ "${{ inputs.bootstrap }}" = "true" ] || [ ! -f data/train.csv ] || [ $(wc -l < data/train.csv) -lt 500 ]; then
             python polymarket_agent.py --bootstrap
