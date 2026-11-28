@@ -1126,8 +1126,11 @@ def build_report(state, equity, weights):
 # ==========================================
 # 9. BOOTSTRAP: jeu d'entraînement depuis des marchés déjà résolus
 # ==========================================
+_BOOT_ERR_LOGGED = False
+
 def _process_boot_market(m, done):
-    """Traite un seul marché (1 seul appel CLOB rapide)."""
+    """Traite un seul marché."""
+    global _BOOT_ERR_LOGGED
     mk = parse_market(m)
     out = resolved_outcome(mk)
     if not mk or not out or mk["id"] in done:
@@ -1135,8 +1138,18 @@ def _process_boot_market(m, done):
     t_end = mk["closed_ts"] or mk["end_ts"]
     if not t_end:
         return []
-    # 1 seul appel CLOB (14 jours max = 1 seule requête HTTP)
-    hist = fetch_history(mk["yes_token"], t_end - 14 * 86400, t_end, fidelity=180)
+    try:
+        # Appel standard (13 jours = 1 seule requête HTTP avec fidelity=60 par défaut)
+        d = http_get(f"{CLOB}/prices-history",
+                     {"market": mk["yes_token"], "startTs": int(t_end - 13 * 86400), "endTs": int(t_end), "fidelity": 60},
+                     retries=1, timeout=6)
+        hist = sorted((int(x["t"]), float(x["p"])) for x in (d or {}).get("history", []))
+    except Exception as e:
+        if not _BOOT_ERR_LOGGED:
+            _BOOT_ERR_LOGGED = True
+            print(f"[BOOT-ERR] Appel CLOB échoué: {e}", flush=True)
+        return []
+
     out_rows = []
     for hd in (2, 5, 10):
         snap = t_end - hd * 86400
@@ -1151,7 +1164,6 @@ def _process_boot_market(m, done):
             out_rows.append({"market_id": mk["id"], "t_snap": snap, "t_end": t_end,
                              "y": int(out == "YES"), "src": "boot", **x})
     return out_rows
-
 
 def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=300, workers=3):
     """Construction rapide de data/train.csv sans déclencher le rate-limit CLOB."""
