@@ -1067,13 +1067,15 @@ def build_report(state, equity, weights):
                  f"(preuve requise: {LIVE_MIN_N})" + (" | biais °C / échelle sigma: " + ", ".join(
                      f"{c} {b:+.1f}/x{k:.2f}" for c, (b, k) in ((c, wm.calibration(v)) for c, v in cal.items())) if cal else ""))
     if state["positions"]:
-        lines += ["", "| Pari | Côté | Mise | Entrée | Valeur | Fin |", "|---|---|---|---|---|---|"]
+        lines += ["", "| Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |",
+                  "|---|---|---|---|---|---|---|"]
         for p in sorted(state["positions"].values(), key=lambda x: -x["cost"])[:15]:
             end = datetime.fromtimestamp(p["end_ts"], timezone.utc).strftime("%m-%d") if p["end_ts"] else "?"
-            lines.append(f"| {p['q'][:55]} | {p['side']} | ${p['cost']:.2f} | {p['entry_price']:.2f} | "
-                         f"${p['shares'] * p.get('mark', p['entry_price']):.2f} | {end} |")
+            q_clean = p["q"].replace("|", "/")
+            why_clean = (p.get("why") or "-").replace("|", "/")
+            lines.append(f"| {q_clean} | {p['side']} | ${p['cost']:.2f} | {p['entry_price']:.2f} | "
+                         f"${p['shares'] * p.get('mark', p['entry_price']):.2f} | {end} | {why_clean} |")
     return "\n".join(lines) + "\n"
-
 
 # ==========================================
 # 9. BOOTSTRAP: jeu d'entraînement depuis des marchés déjà résolus
