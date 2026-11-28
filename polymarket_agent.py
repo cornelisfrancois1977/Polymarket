@@ -1149,8 +1149,8 @@ def _process_boot_market(m, done):
     return out_rows
 
 
-def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=900, workers=8):
-    """Construction rapide et parallèle de data/train.csv."""
+def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=300, workers=4):
+    """Construction rapide et parallèle de data/train.csv (timeout strict par batch)."""
     print("[BOOT] Démarrage récupération Gamma...", flush=True)
     done = set(pd.read_csv(TRAIN_FILE)["market_id"].astype(str)) if os.path.exists(TRAIN_FILE) else set()
     fmt = "%Y-%m-%dT%H:%M:%SZ"
@@ -1162,38 +1162,48 @@ def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=900, workers=8
         while n_ok < n_markets and (time.time() - t_start) < max_sec:
             params = {
                 "closed": "true",
-                "limit": 100,
+                "limit": 50,
                 "offset": off,
                 "volume_num_min": BOOT_MIN_VOL,
                 "end_date_min": (t0 - timedelta(days=30 * months)).strftime(fmt),
                 "end_date_max": t0.strftime(fmt),
             }
-            batch = http_get(f"{GAMMA}/markets", params, timeout=10)
+            try:
+                batch = http_get(f"{GAMMA}/markets", params, retries=1, timeout=8)
+            except Exception as e:
+                print(f"[BOOT] Erreur Gamma offset={off}: {e}", flush=True)
+                break
             if not batch:
                 break
-            off += 100
+            off += 50
             seen += len(batch)
 
             futures = [pool.submit(_process_boot_market, m, done) for m in batch]
-            for fut in as_completed(futures):
-                if n_ok >= n_markets or (time.time() - t_start) >= max_sec:
-                    break
-                res = fut.result()
-                if res:
-                    rows.extend(res)
-                    n_ok += 1
-                    done.add(res[0]["market_id"])
-                if len(rows) >= 150:
-                    append_train_rows(rows)
-                    rows = []
+            try:
+                for fut in as_completed(futures, timeout=25):
+                    if n_ok >= n_markets or (time.time() - t_start) >= max_sec:
+                        break
+                    try:
+                        res = fut.result(timeout=1)
+                        if res:
+                            rows.extend(res)
+                            n_ok += 1
+                            done.add(res[0]["market_id"])
+                    except Exception:
+                        pass
+            except TimeoutError:
+                print(f"[BOOT] Timeout partiel sur le batch offset={off}, passage au suivant...", flush=True)
+
+            if len(rows) >= 60:
+                append_train_rows(rows)
+                rows = []
 
             print(f"[BOOT] {seen} marchés vus, {n_ok} utilisables ({time.time() - t_start:.0f}s)", flush=True)
-            if len(batch) < 100:
+            if len(batch) < 50:
                 break
 
     append_train_rows(rows)
     print(f"[BOOT] Terminé en {time.time() - t_start:.1f}s ({n_ok} marchés ajoutés à {TRAIN_FILE})", flush=True)
-
 
 # ==========================================
 # 10. SELFTEST (sans réseau)
