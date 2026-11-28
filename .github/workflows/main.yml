@@ -38,6 +38,7 @@ jobs:
       WEATHER: "1"                  # module météo (Open-Meteo, sans clé)
       GENERIC: ${{ inputs.weather_only && '0' || '1' }}
       GEMINI_MODE: shadow           # Gemini mesuré mais ne décide pas (passer à blend après preuve)
+      GEMINI_MODEL: auto            # <--- ADD THIS LINE HERE
       GEMINI_AUDIT: "1"             # veto des aberrations + commentaire de chaque pari et de chaque résultat
       EMAIL_HOUR_UTC: "23"
       DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
