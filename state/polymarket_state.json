@@ -1,5 +1,5 @@
 {
- "cash": 932.78,
+ "cash": 862.0200000000001,
  "bankroll0": 1000.0,
  "positions": {
   "7387385": {
@@ -13,7 +13,7 @@
    "opened": "2026-11-28",
    "p_final": 0.2189759181919226,
    "edge": 0.13602408180807735,
-   "mark": 0.645,
+   "mark": 0.5800000000000001,
    "why": "Pari coh\u00e9rent : station ZBAA, date (29/11/2026) et unit\u00e9 (\u00b0C) conformes. Pr\u00e9vision de 6,5\u00b0C (\u00b11,2\u00b0C) rendant 9\u00b0C peu probable, edge cr\u00e9dible (13,6%) et mise adapt\u00e9e \u00e0 la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -32,7 +32,7 @@
    "opened": "2026-11-28",
    "p_final": 0.4269483165673747,
    "edge": 0.1280516834326254,
-   "mark": 0.44499999999999995,
+   "mark": 0.38,
    "why": "Station KLGA, date et bande [56,57] \u00b0F coh\u00e9rentes avec la pr\u00e9vision (11,7 \u00b0C \u2248 53,1 \u00b0F). Edge cr\u00e9dible (12,8 %) et prix d'entr\u00e9e coh\u00e9rent, sans doublon.",
    "family": "weather",
    "audit": "APPROVE",
@@ -51,7 +51,7 @@
    "opened": "2026-11-28",
    "p_final": 0.42730829595826225,
    "edge": 0.11769170404173779,
-   "mark": 0.45499999999999996,
+   "mark": 0.43999999999999995,
    "why": "Pari coh\u00e9rent : station EGLC, unit\u00e9 \u00b0C, date (30 nov. 2026), \u00e9ch\u00e9ance (~2 j) et intervalle [13, 13] conformes aux r\u00e8gles. Param\u00e8tres m\u00e9t\u00e9o r\u00e9alistes et edge de 11,8 % cr\u00e9dible.",
    "family": "weather",
    "audit": "APPROVE",
@@ -70,7 +70,7 @@
    "opened": "2026-11-28",
    "p_final": 0.19150629864348748,
    "edge": 0.1134937013565126,
-   "mark": 0.695,
+   "mark": 0.63,
    "why": "(audit Gemini indisponible)",
    "family": "weather",
    "audit": "SKIP",
@@ -89,12 +89,107 @@
    "opened": "2026-11-28",
    "p_final": 0.28038176258278763,
    "edge": 0.10461823741721243,
-   "mark": 0.615,
+   "mark": 0.5900000000000001,
    "why": "(audit Gemini indisponible)",
    "family": "weather",
    "audit": "SKIP",
    "srcs": {
     "weather": 0.0878
+   }
+  },
+  "7387497": {
+   "side": "NO",
+   "shares": 20.376470588235293,
+   "cost": 8.66,
+   "entry_price": 0.42500000000000004,
+   "q": "Will the highest temperature in Jeddah be 34\u00b0C on November 29?",
+   "event": "1466856",
+   "end_ts": 1795953600.0,
+   "opened": "2026-11-28",
+   "p_final": 0.47414792578803017,
+   "edge": 0.10085207421196984,
+   "mark": 0.42500000000000004,
+   "why": "Station OEJN, date du 29/11/26, unit\u00e9 \u00b0C et bande [34,34] conformes aux r\u00e8gles. Pr\u00e9vision 33,6\u00b0C coh\u00e9rente, edge de 10,1% cr\u00e9dible et mise raisonnable par rapport \u00e0 la liquidit\u00e9.",
+   "family": "weather",
+   "audit": "APPROVE",
+   "srcs": {
+    "weather": 0.2325
+   }
+  },
+  "7387287": {
+   "side": "NO",
+   "shares": 234.23529411764716,
+   "cost": 19.91,
+   "entry_price": 0.08499999999999996,
+   "q": "Will the highest temperature in Tokyo be 15\u00b0C on November 29?",
+   "event": "1466826",
+   "end_ts": 1795953600.0,
+   "opened": "2026-11-28",
+   "p_final": 0.8253695930862597,
+   "edge": 0.08963040691374036,
+   "mark": 0.08499999999999996,
+   "why": "(audit Gemini indisponible)",
+   "family": "weather",
+   "audit": "SKIP",
+   "srcs": {
+    "weather": 0.2977
+   }
+  },
+  "7388571": {
+   "side": "NO",
+   "shares": 18.344827586206897,
+   "cost": 13.3,
+   "entry_price": 0.725,
+   "q": "Will the highest temperature in New York City be between 58-59\u00b0F on November 29?",
+   "event": "1467149",
+   "end_ts": 1795953600.0,
+   "opened": "2026-11-28",
+   "p_final": 0.1882182008846966,
+   "edge": 0.08678179911530337,
+   "mark": 0.725,
+   "why": "(audit Gemini indisponible)",
+   "family": "weather",
+   "audit": "SKIP",
+   "srcs": {
+    "weather": 0.0524
+   }
+  },
+  "7389850": {
+   "side": "NO",
+   "shares": 29.939849624060155,
+   "cost": 19.91,
+   "entry_price": 0.6649999999999999,
+   "q": "Will the highest temperature in Toronto be 10\u00b0C on November 29?",
+   "event": "1467640",
+   "end_ts": 1795953600.0,
+   "opened": "2026-11-28",
+   "p_final": 0.2572929590307834,
+   "edge": 0.07770704096921666,
+   "mark": 0.6649999999999999,
+   "why": "Pari coh\u00e9rent : station CYYZ, unit\u00e9 \u00b0C, bande [10, 10] et date du 29/11/2026 align\u00e9es avec les r\u00e8gles. Edge de 7,8 % r\u00e9aliste, liquidit\u00e9 suffisante et aucun doublon d\u00e9tect\u00e9.",
+   "family": "weather",
+   "audit": "APPROVE",
+   "srcs": {
+    "weather": 0.1006
+   }
+  },
+  "7412430": {
+   "side": "NO",
+   "shares": 21.129411764705882,
+   "cost": 8.98,
+   "entry_price": 0.42500000000000004,
+   "q": "Will the highest temperature in Amsterdam be 8\u00b0C or higher on November 30?",
+   "event": "1471586",
+   "end_ts": 1796040000.0,
+   "opened": "2026-11-28",
+   "p_final": 0.5038439775723753,
+   "edge": 0.07115602242762464,
+   "mark": 0.42500000000000004,
+   "why": "Pari coh\u00e9rent : station EHAM, unit\u00e9 \u00b0C, date et seuil \u22658\u00b0C conformes aux r\u00e8gles. Pr\u00e9vision (6,4\u00b0C) favorable au NO, edge cr\u00e9dible (7,1%) et mise adapt\u00e9e \u00e0 la liquidit\u00e9.",
+   "family": "weather",
+   "audit": "APPROVE",
+   "srcs": {
+    "weather": 0.3002
    }
   }
  },
@@ -4279,15 +4374,80 @@
     "lead": 2,
     "sigma_c": 2.1
    }
+  },
+  "7364053": {
+   "ts": 1795886489.997534,
+   "p_mkt": 0.988,
+   "weather": 0.318871862083218,
+   "gemini": null,
+   "final": 0.9458258651449776,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-11-28",
+    "lo": 2,
+    "hi": 2,
+    "mu_c": 2.1999999999999997,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7364054": {
+   "ts": 1795886489.997534,
+   "p_mkt": 0.0065,
+   "weather": 0.2619634268674541,
+   "gemini": null,
+   "final": 0.021220496440438517,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-11-28",
+    "lo": 3,
+    "hi": 3,
+    "mu_c": 2.1999999999999997,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7415723": {
+   "ts": 1795886489.997534,
+   "p_mkt": 0.0255,
+   "weather": 0.030796564569531615,
+   "gemini": null,
+   "final": 0.026988273854490055,
+   "x": null,
+   "wspec": {
+    "city": "toronto",
+    "icao": "CYYZ",
+    "unit": "C",
+    "date": "2026-11-30",
+    "lo": 11,
+    "hi": 11,
+    "mu_c": 6.966666666666666,
+    "lead": 2,
+    "sigma_c": 2.1
+   }
   }
  },
- "cooldown": {},
+ "cooldown": {
+  "7412316": "2026-11-29"
+ },
  "equity_log": [
   {
    "date": "2026-11-28",
    "equity": 1000.0,
    "cash": 932.78,
    "open": 5
+  },
+  {
+   "date": "2026-11-28",
+   "equity": 995.38,
+   "cash": 862.02,
+   "open": 10
   }
  ],
  "eval": {
@@ -4368,13 +4528,102 @@
    "edge": 0.1046,
    "comment": "(audit Gemini indisponible)",
    "family": "weather"
+  },
+  {
+   "ts": 1795886511.20618,
+   "kind": "open",
+   "id": "7387497",
+   "q": "Will the highest temperature in Jeddah be 34\u00b0C on November 29?",
+   "side": "NO",
+   "stake": 8.66,
+   "price": 0.425,
+   "p_side": 0.5259,
+   "p_mkt_side": 0.41,
+   "edge": 0.1009,
+   "comment": "Station OEJN, date du 29/11/26, unit\u00e9 \u00b0C et bande [34,34] conformes aux r\u00e8gles. Pr\u00e9vision 33,6\u00b0C coh\u00e9rente, edge de 10,1% cr\u00e9dible et mise raisonnable par rapport \u00e0 la liquidit\u00e9.",
+   "family": "weather"
+  },
+  {
+   "ts": 1795886515.913945,
+   "kind": "open",
+   "id": "7387287",
+   "q": "Will the highest temperature in Tokyo be 15\u00b0C on November 29?",
+   "side": "NO",
+   "stake": 19.91,
+   "price": 0.085,
+   "p_side": 0.1746,
+   "p_mkt_side": 0.07,
+   "edge": 0.0896,
+   "comment": "(audit Gemini indisponible)",
+   "family": "weather"
+  },
+  {
+   "ts": 1795886516.833618,
+   "kind": "open",
+   "id": "7388571",
+   "q": "Will the highest temperature in New York City be between 58-59\u00b0F on November 29?",
+   "side": "NO",
+   "stake": 13.3,
+   "price": 0.725,
+   "p_side": 0.8118,
+   "p_mkt_side": 0.7,
+   "edge": 0.0868,
+   "comment": "(audit Gemini indisponible)",
+   "family": "weather"
+  },
+  {
+   "ts": 1795886525.281424,
+   "kind": "open",
+   "id": "7389850",
+   "q": "Will the highest temperature in Toronto be 10\u00b0C on November 29?",
+   "side": "NO",
+   "stake": 19.91,
+   "price": 0.665,
+   "p_side": 0.7427,
+   "p_mkt_side": 0.64,
+   "edge": 0.0777,
+   "comment": "Pari coh\u00e9rent : station CYYZ, unit\u00e9 \u00b0C, bande [10, 10] et date du 29/11/2026 align\u00e9es avec les r\u00e8gles. Edge de 7,8 % r\u00e9aliste, liquidit\u00e9 suffisante et aucun doublon d\u00e9tect\u00e9.",
+   "family": "weather"
+  },
+  {
+   "ts": 1795886533.770706,
+   "kind": "veto",
+   "id": "7412316",
+   "q": "Will the highest temperature in Beijing be 18\u00b0C on November 30?",
+   "side": "NO",
+   "stake": 15.0,
+   "price": 0.785,
+   "edge": 0.0749,
+   "comment": "Doublon corr\u00e9l\u00e9 : une position est d\u00e9j\u00e0 ouverte sur le m\u00eame \u00e9v\u00e9nement (open_positions_same_event = 1), cr\u00e9ant une exposition redondante au m\u00eame r\u00e9sultat m\u00e9t\u00e9o.",
+   "family": "weather"
+  },
+  {
+   "ts": 1795886550.39441,
+   "kind": "open",
+   "id": "7412430",
+   "q": "Will the highest temperature in Amsterdam be 8\u00b0C or higher on November 30?",
+   "side": "NO",
+   "stake": 8.98,
+   "price": 0.425,
+   "p_side": 0.4962,
+   "p_mkt_side": 0.405,
+   "edge": 0.0712,
+   "comment": "Pari coh\u00e9rent : station EHAM, unit\u00e9 \u00b0C, date et seuil \u22658\u00b0C conformes aux r\u00e8gles. Pr\u00e9vision (6,4\u00b0C) favorable au NO, edge cr\u00e9dible (7,1%) et mise adapt\u00e9e \u00e0 la liquidit\u00e9.",
+   "family": "weather"
   }
  ],
- "vetoes_open": {},
+ "vetoes_open": {
+  "7412316": {
+   "side": "NO",
+   "cost": 0.785,
+   "q": "Will the highest temperature in Beijing be 18\u00b0C on November 30?",
+   "date": "2026-11-28"
+  }
+ },
  "veto_results": [],
  "skill_log": {
   "2026-11-28": {
-   "equity": 1000.0,
+   "equity": 995.38,
    "skill": {
     "stat": null,
     "ml": null,

@@ -4,3 +4,8 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-11-28T17:13:29+00:00,open,7412092,Will the highest temperature in London be 13°C on November 30?,NO,43.956,0.455,,0.4273,0.1177
 2026-11-28T17:14:17+00:00,open,7387486,Will the highest temperature in Kuala Lumpur be 32°C on November 29?,NO,9.0072,0.695,,0.1915,0.1135
 2026-11-28T17:14:20+00:00,open,7412314,Will the highest temperature in Beijing be 17°C on November 30?,NO,32.5203,0.615,,0.2804,0.1046
+2026-11-28T17:21:51+00:00,open,7387497,Will the highest temperature in Jeddah be 34°C on November 29?,NO,20.3765,0.425,,0.4741,0.1009
+2026-11-28T17:21:55+00:00,open,7387287,Will the highest temperature in Tokyo be 15°C on November 29?,NO,234.2353,0.085,,0.8254,0.0896
+2026-11-28T17:21:56+00:00,open,7388571,Will the highest temperature in New York City be between 58-59°F on November 29?,NO,18.3448,0.725,,0.1882,0.0868
+2026-11-28T17:22:05+00:00,open,7389850,Will the highest temperature in Toronto be 10°C on November 29?,NO,29.9398,0.665,,0.2573,0.0777
+2026-11-28T17:22:30+00:00,open,7412430,Will the highest temperature in Amsterdam be 8°C or higher on November 30?,NO,21.1294,0.425,,0.5038,0.0712
