@@ -35,6 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
+      PYTHONUNBUFFERED: "1"         # <--- AJOUTER ICI
       WEATHER: "1"                  # module météo (Open-Meteo, sans clé)
       GENERIC: ${{ inputs.weather_only && '0' || '1' }}
       GEMINI_MODE: shadow           # Gemini mesuré mais ne décide pas (passer à blend après preuve)
