@@ -1,0 +1,6 @@
+ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
+2026-11-28T17:13:02+00:00,open,7387385,Will the highest temperature in Beijing be 9°C on November 29?,NO,17.0853,0.645,,0.219,0.136
+2026-11-28T17:13:07+00:00,open,7388570,Will the highest temperature in New York City be between 56-57°F on November 29?,NO,22.3371,0.445,,0.4269,0.1281
+2026-11-28T17:13:29+00:00,open,7412092,Will the highest temperature in London be 13°C on November 30?,NO,43.956,0.455,,0.4273,0.1177
+2026-11-28T17:14:17+00:00,open,7387486,Will the highest temperature in Kuala Lumpur be 32°C on November 29?,NO,9.0072,0.695,,0.1915,0.1135
+2026-11-28T17:14:20+00:00,open,7412314,Will the highest temperature in Beijing be 17°C on November 30?,NO,32.5203,0.615,,0.2804,0.1046
