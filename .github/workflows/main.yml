@@ -33,7 +33,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 180
     env:
       WEATHER: "1"                  # module météo (Open-Meteo, sans clé)
       GENERIC: ${{ inputs.weather_only && '0' || '1' }}
@@ -67,7 +67,7 @@ jobs:
         run: python polymarket_agent.py
 
       - name: Commit état et données
-        if: ${{ !inputs.dry_run }}
+        if: ${{ always() && !inputs.dry_run }}
         run: |
           git config user.name "pm-paper-bot"
           git config user.email "pm-paper-bot@users.noreply.github.com"
