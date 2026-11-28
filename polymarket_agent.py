@@ -1234,6 +1234,40 @@ def selftest():
     assert wm.calibration([]) == (0.0, 1.0)
     b_, k_ = wm.calibration([[1.0, 1.5]] * 40)
     assert b_ > 0.7 and k_ == 0.6
+    assert wm.calibration([[8.0, 1.5]] * 60)[0] == wm.BIAS_CLIP_C                       # biais borné
+    # parsing: suffixe ordinal accepté, mois invalide rejeté, abréviations OK
+    assert P("Will the highest temperature in NYC be between 76-77°F on August 15th?")["date"] == "2026-08-15"
+    assert P("Will the highest temperature in NYC be 80°F on Aug 15?")["date"] == "2026-08-15"
+    assert P("Will the highest temperature in NYC be 80°F on Mayx 15?") is None
+    # tranches ouvertes: borne observable seulement si la prévision est de l'autre côté
+    assert abs(wm.band_mid_c({"unit": "F", "lo": 90, "hi": None, "mu_c": 26.0}) - (89.5 - 32) / 1.8) < 1e-9
+    assert wm.band_mid_c({"unit": "F", "lo": 90, "hi": None, "mu_c": 33.0}) is None
+    assert wm.band_mid_c({"unit": "C", "lo": None, "hi": 10, "mu_c": 14.0}) == 10.5
+    assert wm.band_mid_c({"unit": "C", "lo": None, "hi": 10, "mu_c": 9.0}) is None
+    assert wm.band_mid_c({"unit": "C", "lo": None, "hi": 10}) is None
+    # prévisions: moyenne multi-modèles + disjoncteur Open-Meteo (sans réseau)
+    _fc_ok = lambda u, q: {"daily": {"time": ["2026-08-14", "2026-08-15"], "temperature_2m_max_ecmwf_ifs025": [20, 22],
+                                     "temperature_2m_max_gfs_seamless": [22, None]}}
+    f_ = wm.fetch_forecast(_fc_ok, "nyc")
+    assert f_["mu"] == {"2026-08-14": 21.0, "2026-08-15": 22.0} and f_["today"] == "2026-08-14"
+    _n = []
+    def _fc_bad(u, q):
+        _n.append(1)
+        raise RuntimeError("down")
+    wm._OM_FAIL_STREAK, wm._OM_DOWN_UNTIL = 0, 0.0
+    assert wm.fetch_forecast(_fc_bad, "nyc") is None and wm.fetch_forecast(_fc_bad, "london") is None
+    _k = len(_n)
+    assert wm.fetch_forecast(_fc_bad, "tokyo") is None and len(_n) == _k               # suspendu: aucun appel
+    wm._OM_FAIL_STREAK, wm._OM_DOWN_UNTIL = 0, 0.0
+    # slugs de repli: couvrent la veille et lead MAX_LEAD_DAYS
+    _sl = []
+    wm.fetch_weather_raw(lambda u, params=None: _sl.extend((params or {}).get("slug", [])) or [], "G", datetime(2026, 8, 14, 12))
+    assert "highest-temperature-in-nyc-on-august-18-2026" in _sl and "highest-temperature-in-nyc-on-august-13-2026" in _sl
+    # contrôle de station strict (désactivé par défaut)
+    _q80 = "Will the highest temperature in NYC be 80°F on August 15?"
+    wm.STRICT_STATION = True
+    assert P(_q80, "sans url") is None and P(_q80, "https://www.wunderground.com/history/daily/us/ny/new-york-city/KLGA") is not None
+    wm.STRICT_STATION = False
     # apprentissage météo: la tranche gagnante calibre la ville, et les poids suivent le skill LIVE
     sw_ = {"eval": {}, "pending_eval": {"w1": {"p_mkt": 0.2, "weather": 0.5, "final": 0.3,
            "wspec": {"city": "nyc", "unit": "F", "lo": 76, "hi": 77, "mu_c": 26.0, "lead": 1}}}}
