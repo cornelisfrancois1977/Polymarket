@@ -69,6 +69,7 @@ TRADES_FILE = "data/trades.csv"
 REPORT_FILE = "data/report.md"
 
 # Univers (filtres de liquidité et d'horizon)
+GENERIC_ENABLED = os.environ.get("GENERIC", "1") == "1"
 SCAN_MAX = 300                 # marchés lus par cycle (triés par volume 24h)
 HIST_MAX = 80                  # marchés avec historique de prix (coûte 1 appel chacun)
 MIN_LIQ, MIN_VOL = 5_000.0, 20_000.0
@@ -783,7 +784,7 @@ def run_cycle():
     weights = source_weights(state, models)
     print(f"[WEIGHTS] {weights} | Gemini mode: {GEMINI_MODE}")
 
-    raw = fetch_open_markets()
+    raw = fetch_open_markets() if GENERIC_ENABLED else []
     cands = [mk for mk in (parse_market(m) for m in raw) if tradable(mk)]
     cands.sort(key=lambda m: -m["liq"])
     cands = cands[:HIST_MAX]
