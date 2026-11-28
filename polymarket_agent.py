@@ -1140,9 +1140,12 @@ def _process_boot_market(m, done):
     for hd in (3, 7, 14):
         snap = t_end - hd * 86400
         h = [(t, p) for t, p in hist if t <= snap]
-        if len(h) < 12 or not (PRICE_MIN <= h[-1][1] <= PRICE_MAX):
+        if len(h) < 12:
             continue
-        x = feature_vector(hist, snap, float(hd), h[-1][1])
+        last_t, last_p = h[-1]
+        if not (PRICE_MIN <= last_p <= PRICE_MAX):
+            continue
+        x = feature_vector(hist, snap, float(hd), last_p)
         if x:
             out_rows.append({"market_id": mk["id"], "t_snap": snap, "t_end": t_end,
                              "y": int(out == "YES"), "src": "boot", **x})
@@ -1150,8 +1153,8 @@ def _process_boot_market(m, done):
 
 
 def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=300, workers=4):
-    """Construction rapide et parallèle de data/train.csv (timeout strict par batch)."""
-    print("[BOOT] Démarrage récupération Gamma...", flush=True)
+    """Construction rapide et parallèle de data/train.csv (marchés récents des 45 derniers jours)."""
+    print("[BOOT] Démarrage récupération Gamma (45 derniers jours)...", flush=True)
     done = set(pd.read_csv(TRAIN_FILE)["market_id"].astype(str)) if os.path.exists(TRAIN_FILE) else set()
     fmt = "%Y-%m-%dT%H:%M:%SZ"
     t0 = now_utc()
@@ -1166,7 +1169,7 @@ def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=300, workers=4
                 "limit": 50,
                 "offset": off,
                 "volume_num_min": BOOT_MIN_VOL,
-                "end_date_min": (t0 - timedelta(days=30 * months)).strftime(fmt),
+                "end_date_min": (t0 - timedelta(days=45)).strftime(fmt),
                 "end_date_max": t0.strftime(fmt),
             }
             try:
@@ -1189,7 +1192,8 @@ def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=300, workers=4
                         if res:
                             rows.extend(res)
                             n_ok += 1
-                            done.add(res[0]["market_id"])
+                            first_row = res[0]
+                            done.add(first_row["market_id"])
                     except Exception:
                         pass
             except TimeoutError:
