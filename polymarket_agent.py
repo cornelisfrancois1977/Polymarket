@@ -110,7 +110,7 @@ AUDIT_MAX_PER_CYCLE = 15
 EMAIL_HOUR_UTC = int(os.environ.get("EMAIL_HOUR_UTC", "23"))     # 23h UTC = 18h EST
 FORCE_EMAIL = os.environ.get("FORCE_EMAIL", "0") == "1"
 
-BOOT_MARKETS, BOOT_MONTHS, BOOT_MIN_VOL = 800, 9, 20_000.0
+BOOT_MARKETS, BOOT_MONTHS, BOOT_MIN_VOL = 200, 6, 50_000.0
 
 # Météo (marchés "Highest temperature in <ville> on <date>?")
 WEATHER_ENABLED = os.environ.get("WEATHER", "1") == "1"
