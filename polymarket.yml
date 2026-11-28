@@ -1,0 +1,64 @@
+name: polymarket-paper
+
+on:
+  schedule:
+    # 4 cycles par jour; celui de 23h17 UTC (~18h17 EST) envoie le rapport email quotidien
+    - cron: "17 5,11,17,23 * * *"
+  workflow_dispatch:
+    inputs:
+      bootstrap:
+        description: "Construire data/train.csv depuis des marchés résolus (à lancer une fois)"
+        type: boolean
+        default: false
+      force_email:
+        description: "Envoyer le rapport email maintenant"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: polymarket-paper
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      WEATHER: "1"                  # module météo (Open-Meteo, sans clé)
+      GEMINI_MODE: shadow           # Gemini mesuré mais ne décide pas (passer à blend après preuve)
+      GEMINI_AUDIT: "1"             # veto des aberrations + commentaire de chaque pari et de chaque résultat
+      EMAIL_HOUR_UTC: "23"
+      FORCE_EMAIL: ${{ inputs.force_email && '1' || '0' }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
+      EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+      EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Tests internes (sans réseau)
+        run: python polymarket_agent.py --selftest
+
+      - name: Bootstrap historique
+        if: ${{ inputs.bootstrap }}
+        run: python polymarket_agent.py --bootstrap
+
+      - name: Cycle paper (météo + générique)
+        run: python polymarket_agent.py
+
+      - name: Commit état et données
+        run: |
+          git config user.name "pm-paper-bot"
+          git config user.email "pm-paper-bot@users.noreply.github.com"
+          git add state data
+          git diff --cached --quiet || (git commit -m "paper cycle $(date -u +'%F %H:%M')" && git pull --rebase && git push)
