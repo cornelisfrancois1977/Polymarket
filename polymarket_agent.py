@@ -115,8 +115,8 @@ BOOT_MARKETS, BOOT_MONTHS, BOOT_MIN_VOL = 250, 6, 50_000.0
 
 # Météo (marchés "Highest temperature in <ville> on <date>?")
 WEATHER_ENABLED = os.environ.get("WEATHER", "1") == "1"
-WEATHER_MIN_LIQ = 200.0        # les tranches météo sont peu profondes: seuil bien plus bas que l'univers générique
-WEATHER_MAX_SPREAD = 0.08
+WEATHER_MIN_LIQ = 50.0        # les tranches météo sont peu profondes: seuil bien plus bas que l'univers générique
+WEATHER_MAX_SPREAD = 0.12
 WEATHER_EXPLORE_W = float(os.environ.get("WEATHER_EXPLORE_W", "0.30"))   # poids d'exploration (paper) avant d'avoir LIVE_MIN_N événements résolus
 W_WEATHER_MAX = 0.80
 WEATHER_MIN_Q = 0.10           # pas de pari sur une issue que le modèle juge < 10% (queues de loi normale peu fiables)
