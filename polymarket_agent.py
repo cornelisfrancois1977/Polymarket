@@ -1279,8 +1279,8 @@ def selftest():
     now_ = datetime(2026, 8, 14)
     wm._ICAO_DB = {"KLGA": [40.7772, -73.8726], "CYYZ": [43.6777, -79.6248],
                    "EGLC": [51.5053, 0.0553], "RJTT": [35.5533, 139.7811]}
-    _u_nyc = "see https://wunderground.com."
-    _u_tor = "see https://wunderground.com."
+    _u_nyc = "see wunderground" + ".com/history/daily/us/ny/new-york-city/KLGA."
+    _u_tor = "see wunderground" + ".com/history/daily/ca/on/toronto/CYYZ."
     P = lambda q, d=_u_nyc: wm.parse_weather_question(q, d, now_)
 
     assert P("Will the highest temperature in NYC be between 76-77°F on August 15?") == \
