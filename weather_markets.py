@@ -36,7 +36,7 @@ import numpy as np
 OPEN_METEO = "https://open-meteo.com"
 MAX_LEAD_DAYS = 4
 BIAS_CLIP_C = 3.0
-STRICT_STATION = os.environ.get("WEATHER_STRICT_STATION", "1") == "1"  # activé par défaut en mode auto
+STRICT_STATION = os.environ.get("WEATHER_STRICT_STATION", "1") == "1"
 
 # Cache local des stations ICAO mondiales (téléchargé 1 fois depuis OurAirports)
 ICAO_CACHE_FILE = "data/icao_stations.json"
@@ -262,25 +262,26 @@ def fetch_forecast(http_get, icao):
             print("[WEATHER] Open-Meteo injoignable: prévisions suspendues 10 minutes.")
     return None
 
-
-
 def fetch_weather_raw(http_get, gamma, now):
-    """Scan automatique de tous les événements météo actifs sur Polymarket."""
+    """Scan automatique de tous les marchés météo actifs sur Polymarket."""
     out = {}
-    off = 0
-    while off < 1000:
-        batch = http_get(f"{gamma}/events", {"active": "true", "closed": "false", "tag_slug": "weather",
-                                             "limit": 100, "offset": off})
-        if not batch:
-            break
-        for ev in batch:
-            for m in ev.get("markets") or []:
-                if "highest temperature" in (m.get("question") or "").lower():
-                    m = dict(m)
-                    m["events"] = [{"id": ev.get("id")}]
-                    out[str(m.get("id"))] = m
-        if len(batch) < 100:
-            break
-        off += 100
+    # 1. Recherche via /events (avec et sans tag_slug)
+    for params in (
+        {"active": "true", "closed": "false", "tag_slug": "weather", "limit": 100},
+        {"active": "true", "closed": "false", "limit": 200, "order": "volume24hr", "ascending": "false"},
+    ):
+        try:
+            batch = http_get(f"{gamma}/events", params) or []
+            for ev in batch:
+                for m in ev.get("markets") or []:
+                    if "highest temperature" in (m.get("question") or "").lower():
+                        m = dict(m)
+                        m["events"] = [{"id": ev.get("id")}]
+                        out[str(m.get("id"))] = m
+        except Exception as e:
+            print(f"[WEATHER-DBG] Erreur scan events: {e}")
+
+    print(f"[WEATHER-DBG] {len(out)} marchés 'highest temperature' bruts trouvés sur Gamma.")
     return list(out.values())
+
 
