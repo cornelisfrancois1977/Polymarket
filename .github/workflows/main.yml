@@ -33,7 +33,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 25
     env:
       PYTHONUNBUFFERED: "1"         # <--- AJOUTER ICI
       WEATHER: "1"                  # module météo (Open-Meteo, sans clé)
