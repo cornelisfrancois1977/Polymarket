@@ -642,13 +642,22 @@ def exposure(state, key=None, val=None):
     return sum(p["cost"] for p in state["positions"].values() if key is None or p.get(key) == val)
 
 
+MIN_SIDE_PROB = 0.25           # pas de pari si notre modèle estime < 25% de chance de gagner
+
 def stake_for(state, mk, side_info, equity):
     side, cost, q, edge = side_info
-    f = kelly_fraction(q, cost) * KELLY_FRAC          # <= KELLY_FRAC par construction; MAX_POS_FRAC borne ensuite
-    stake = min(f * equity, MAX_POS_FRAC * equity, 0.02 * mk["liq"], state["cash"],
+    # Anti-loterie : évite les cotes asymétriques à très faible probabilité de gain (ex: Tokyo @ 0.085)
+    if q < MIN_SIDE_PROB or cost < 0.15:
+        return 0.0
+
+    f = kelly_fraction(q, cost) * KELLY_FRAC
+    # Plafond progressif : si cost < 0.50, on réduit proportionnellement la mise max autorisée
+    dynamic_pos_cap = MAX_POS_FRAC * equity * min(1.0, cost / 0.50)
+
+    stake = min(f * equity, dynamic_pos_cap, 0.02 * mk["liq"], state["cash"],
                 MAX_EVENT_FRAC * equity - exposure(state, "event", mk["event"]),
                 MAX_TOTAL_FRAC * equity - exposure(state))
-    stake = max(0.0, stake)                           # un plafond déjà dépassé ne doit jamais donner une mise négative
+    stake = max(0.0, stake)
     return round(stake, 2) if stake >= MIN_BET else 0.0
 
 
@@ -966,6 +975,11 @@ def run_cycle():
         if opened >= MAX_NEW_PER_CYCLE or len(state["positions"]) >= MAX_OPEN:
             break
         mk, is_w = pool[mid], mid in wspec
+
+        # --- AJOUT 1 : Blocage dur des doublons sur le même événement ---
+        if any(p.get("event") == mk["event"] for p in state["positions"].values()):
+            print(f"[SKIP-CORR] {mk['q'][:60]} (événement {mk['event']} déjà en portefeuille)")
+            continue
         stake = stake_for(state, mk, si, equity)
         if stake <= 0:
             continue
@@ -984,6 +998,17 @@ def run_cycle():
             state["cooldown"][mid] = (now_utc() + timedelta(days=1)).strftime("%Y-%m-%d")
             print(f"[VETO] {mk['q'][:60]} | {audit['comment']}")
             continue
+
+        # --- AJOUT 2 : Sécurité Fail-Safe si Gemini est indisponible (SKIP) ---
+        if audit["verdict"] == "SKIP":
+            if si[3] < 0.10:  # Si l'edge est < 10%, on n'ouvre pas à l'aveugle sans audit
+                print(f"[SKIP-NOAUDIT] {mk['q'][:60]} | edge {si[3]:+.3f} < 0.10 sans audit Gemini")
+                continue
+            stake = round(stake * 0.5, 2)  # Sinon on divise la mise par 2 par prudence
+            if stake < MIN_BET:
+                continue
+            audit["comment"] = "(audit Gemini indisponible - mise réduite 50%)"
+
         open_position(state, mk, si, stake, finals[mid], extra={
             "why": audit["comment"] or "(audit Gemini indisponible)", "family": fam, "audit": audit["verdict"],
             "srcs": {k: round(v, 4) for k, v in srcs_m.items() if v is not None}})
@@ -1191,7 +1216,7 @@ def selftest():
     # sizing et plafonds
     s = {"cash": 1000.0, "positions": {}}
     big = {"event": "E", "liq": 1_000_000}
-    assert stake_for(s, big, ("YES", 0.40, 0.70, 0.30), 1000.0) == MAX_POS_FRAC * 1000.0
+    assert stake_for(s, big, ("YES", 0.50, 0.70, 0.20), 1000.0) == MAX_POS_FRAC * 1000.0
     s["positions"] = {"x": {"cost": 48.0, "event": "E"}}
     assert stake_for(s, big, ("YES", 0.40, 0.70, 0.30), 1000.0) == 0.0     # plafond événement (50) quasi atteint
     assert stake_for({"cash": 3.0, "positions": {}}, big, ("YES", 0.40, 0.70, 0.30), 1000.0) == 0.0   # cash < mise minimale
