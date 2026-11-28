@@ -297,7 +297,7 @@ def fetch_history(token, start_ts, end_ts, fidelity=60):
 # ==========================================
 def feature_vector(hist, snap_ts, days_left, p_now=None):
     h = [(t, p) for t, p in hist if t <= snap_ts]
-    if len(h) < 12:
+    if len(h) < 8:
         return None
     ts = np.array([t for t, _ in h], float)
     ps = np.array([p for _, p in h], float)
@@ -1127,7 +1127,7 @@ def build_report(state, equity, weights):
 # 9. BOOTSTRAP: jeu d'entraînement depuis des marchés déjà résolus
 # ==========================================
 def _process_boot_market(m, done):
-    """Traite un seul marché en parallèle (téléchargement historique + extraction features)."""
+    """Traite un seul marché (1 seul appel CLOB rapide)."""
     mk = parse_market(m)
     out = resolved_outcome(mk)
     if not mk or not out or mk["id"] in done:
@@ -1135,12 +1135,13 @@ def _process_boot_market(m, done):
     t_end = mk["closed_ts"] or mk["end_ts"]
     if not t_end:
         return []
-    hist = fetch_history(mk["yes_token"], t_end - 22 * 86400, t_end)
+    # 1 seul appel CLOB (14 jours max = 1 seule requête HTTP)
+    hist = fetch_history(mk["yes_token"], t_end - 14 * 86400, t_end, fidelity=180)
     out_rows = []
-    for hd in (3, 7, 14):
+    for hd in (2, 5, 10):
         snap = t_end - hd * 86400
         h = [(t, p) for t, p in hist if t <= snap]
-        if len(h) < 12:
+        if len(h) < 8:
             continue
         last_t, last_p = h[-1]
         if not (PRICE_MIN <= last_p <= PRICE_MAX):
@@ -1152,8 +1153,8 @@ def _process_boot_market(m, done):
     return out_rows
 
 
-def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=300, workers=4):
-    """Construction rapide et parallèle de data/train.csv (marchés récents des 45 derniers jours)."""
+def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=300, workers=3):
+    """Construction rapide de data/train.csv sans déclencher le rate-limit CLOB."""
     print("[BOOT] Démarrage récupération Gamma (45 derniers jours)...", flush=True)
     done = set(pd.read_csv(TRAIN_FILE)["market_id"].astype(str)) if os.path.exists(TRAIN_FILE) else set()
     fmt = "%Y-%m-%dT%H:%M:%SZ"
@@ -1166,7 +1167,7 @@ def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=300, workers=4
         while n_ok < n_markets and (time.time() - t_start) < max_sec:
             params = {
                 "closed": "true",
-                "limit": 50,
+                "limit": 40,
                 "offset": off,
                 "volume_num_min": BOOT_MIN_VOL,
                 "end_date_min": (t0 - timedelta(days=45)).strftime(fmt),
@@ -1179,12 +1180,12 @@ def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=300, workers=4
                 break
             if not batch:
                 break
-            off += 50
+            off += 40
             seen += len(batch)
 
             futures = [pool.submit(_process_boot_market, m, done) for m in batch]
             try:
-                for fut in as_completed(futures, timeout=25):
+                for fut in as_completed(futures, timeout=30):
                     if n_ok >= n_markets or (time.time() - t_start) >= max_sec:
                         break
                     try:
@@ -1192,19 +1193,18 @@ def bootstrap(n_markets=BOOT_MARKETS, months=BOOT_MONTHS, max_sec=300, workers=4
                         if res:
                             rows.extend(res)
                             n_ok += 1
-                            first_row = res[0]
-                            done.add(first_row["market_id"])
+                            done.add(next(iter(res))["market_id"])
                     except Exception:
                         pass
             except TimeoutError:
                 print(f"[BOOT] Timeout partiel sur le batch offset={off}, passage au suivant...", flush=True)
 
-            if len(rows) >= 60:
+            if len(rows) >= 45:
                 append_train_rows(rows)
                 rows = []
 
             print(f"[BOOT] {seen} marchés vus, {n_ok} utilisables ({time.time() - t_start:.0f}s)", flush=True)
-            if len(batch) < 50:
+            if len(batch) < 40:
                 break
     finally:
         pool.shutdown(wait=False, cancel_futures=True)
