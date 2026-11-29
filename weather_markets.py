@@ -70,6 +70,7 @@ def _load_icao_db(http_get=None):
         "WSSS": [1.3644, 103.9915], "RCTP": [25.0797, 121.2342], "YSSY": [-33.9399, 151.1753],
         "KDEN": [39.8561, -104.6737], "MMMX": [19.4363, -99.0721], "KAUS": [30.1975, -97.6664],
         "EPWA": [52.1657, 20.9671], "EDDM": [48.3538, 11.7861], "LEMD": [40.4983, -3.5676],
+        "KDAL": [32.8471, -96.8518], "KAUS": [30.1975, -97.6664], "MPMG": [8.9733, -79.5556],
     }
 
     try:
@@ -262,7 +263,7 @@ _OM_DOWN_UNTIL = 0.0
 
 
 def fetch_forecast(http_get, icao):
-    """Moyenne de plusieurs modèles (ECMWF, GFS, ICON) pour n'importe quel code ICAO."""
+    """Prévision Open-Meteo standard (rapide et fiable depuis GitHub Actions)."""
     global _OM_FAIL_STREAK, _OM_DOWN_UNTIL
     if time.time() < _OM_DOWN_UNTIL:
         return None
@@ -271,29 +272,26 @@ def fetch_forecast(http_get, icao):
         return None
     lat, lon = db[icao]
     base = {"latitude": lat, "longitude": lon, "daily": "temperature_2m_max", "timezone": "auto", "forecast_days": 7}
-    raised = 0
-    for extra in ({"models": "ecmwf_ifs025,gfs_seamless,icon_seamless"}, {}):
-        try:
-            d = http_get(OPEN_METEO, {**base, **extra})
-        except Exception:
-            raised += 1
-            continue
-        daily = (d or {}).get("daily", {}) or {}
-        times = daily.get("time", [])
-        keys = [k for k in daily if k.startswith("temperature_2m_max")]
-        mu = {}
-        for i, t in enumerate(times):
-            vals = [daily[k][i] for k in keys if i < len(daily[k]) and daily[k][i] is not None]
-            if vals:
-                mu[t] = float(np.mean(vals))
-        if mu:
-            _OM_FAIL_STREAK = 0
-            return {"mu": mu, "today": times[0], "n_models": len(keys)}
-    if raised == 2:
+    try:
+        d = http_get(OPEN_METEO, base)
+    except Exception as e:
         _OM_FAIL_STREAK += 1
-        if _OM_FAIL_STREAK >= 2:
+        if _OM_FAIL_STREAK >= 5:
             _OM_DOWN_UNTIL = time.time() + 600
-            print("[WEATHER] Open-Meteo injoignable: prévisions suspendues 10 minutes.")
+            print(f"[WEATHER] Open-Meteo injoignable ({e}): prévisions suspendues 10 minutes.")
+        return None
+
+    daily = (d or {}).get("daily", {}) or {}
+    times = daily.get("time", [])
+    keys = [k for k in daily if k.startswith("temperature_2m_max")]
+    mu = {}
+    for i, t in enumerate(times):
+        vals = [daily[k][i] for k in keys if i < len(daily[k]) and daily[k][i] is not None]
+        if vals:
+            mu[t] = float(np.mean(vals))
+    if mu:
+        _OM_FAIL_STREAK = 0
+        return {"mu": mu, "today": times[0], "n_models": len(keys)}
     return None
 
 def fetch_weather_raw(http_get, gamma, now):
