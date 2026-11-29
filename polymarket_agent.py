@@ -902,7 +902,7 @@ def run_cycle():
                     wmks[mk["id"]], wspec[mk["id"]] = mk, spec
         except Exception as e:
             print(f"[WEATHER] Scan échoué ({e}): ignoré.")
-        print(f"[WEATHER-WHY] Rejets sur 198: {reasons}", flush=True)
+        print(f"[WEATHER-WHY] Rejets sur {sum(reasons.values()) + len(wmks)}: {reasons}", flush=True)
    
     pool.update({k: v for k, v in wmks.items() if k not in held})
     w_weights = weather_weights(state)

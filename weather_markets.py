@@ -33,46 +33,53 @@ from datetime import date, datetime, timedelta
 
 import numpy as np
 
-OPEN_METEO = "https://api." + "open-meteo" + ".com/v1/forecast"
+OPEN_METEO = "https://api.open-meteo.com/v1/forecast"
 MAX_LEAD_DAYS = 4
 BIAS_CLIP_C = 3.0
-STRICT_STATION = os.environ.get("WEATHER_STRICT_STATION", "1") == "1"
+STRICT_STATION = os.environ.get("WEATHER_STRICT_STATION", "0") == "1"
 
 # Cache local des stations ICAO mondiales (téléchargé 1 fois depuis OurAirports)
 ICAO_CACHE_FILE = "data/icao_stations.json"
-OURAIRPORTS_CSV = "https://github.io"
+OURAIRPORTS_CSV = "https://davidmegginson.github.io/ourairports-data/airports.csv"
 _ICAO_DB = None
 
 _MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
            "november", "december"]
 
 
+_BUILTIN_ICAO = {
+    "KLGA": [40.7772, -73.8726], "KJFK": [40.6413, -73.7781], "CYYZ": [43.6777, -79.6248],
+    "EGLC": [51.5053, 0.0553], "RJTT": [35.5533, 139.7811], "RKSI": [37.4691, 126.4505],
+    "EHAM": [52.3105, 4.7683], "ZBAA": [40.0801, 116.5846], "WMKK": [2.7456, 101.7099],
+    "DNMM": [6.5774, 3.3212], "ZUUU": [30.5785, 103.9471], "OEJN": [21.6796, 39.1565],
+    "VHHH": [22.3089, 113.9146], "KORD": [41.9742, -87.9073], "KMIA": [25.7959, -80.2870],
+    "KLAX": [33.9416, -118.4085], "KDFW": [32.8998, -97.0403], "KATL": [33.6407, -84.4277],
+    "KSEA": [47.4502, -122.3088], "LFPG": [49.0097, 2.5479], "ZSPD": [31.1443, 121.8083],
+    "WSSS": [1.3644, 103.9915], "RCTP": [25.0797, 121.2342], "YSSY": [-33.9399, 151.1753],
+    "KDEN": [39.8561, -104.6737], "MMMX": [19.4363, -99.0721], "KAUS": [30.1975, -97.6664],
+    "EPWA": [52.1657, 20.9671], "EDDM": [48.3538, 11.7861], "LEMD": [40.4983, -3.5676],
+    "KDAL": [32.8471, -96.8518], "MPMG": [8.9733, -79.5556],
+}
+
+
 def _load_icao_db(http_get=None):
-    """Charge la base ICAO -> (lat, lon) depuis le cache local ou OurAirports."""
+    """Charge la base ICAO -> (lat, lon). Le repli intégré est TOUJOURS fusionné (il l'emporte sur le cache),
+    et un cache trop petit (ancienne version du fichier) est ignoré puis retéléchargé depuis OurAirports."""
     global _ICAO_DB
     if _ICAO_DB is not None:
         return _ICAO_DB
+    import json
     if os.path.exists(ICAO_CACHE_FILE):
-        import json
-        with open(ICAO_CACHE_FILE, encoding="utf-8") as f:
-            _ICAO_DB = json.load(f)
-        return _ICAO_DB
+        try:
+            with open(ICAO_CACHE_FILE, encoding="utf-8") as f:
+                cached = json.load(f)
+            if isinstance(cached, dict) and len(cached) > 1000:   # cache complet OurAirports
+                _ICAO_DB = {**cached, **_BUILTIN_ICAO}
+                return _ICAO_DB
+        except Exception as e:
+            print(f"[WEATHER] Cache ICAO illisible ({e}), retéléchargement.")
 
-    # Repli minimal intégré (permet aussi aux tests hors-ligne de fonctionner)
-    db = {
-        "KLGA": [40.7772, -73.8726], "KJFK": [40.6413, -73.7781], "CYYZ": [43.6777, -79.6248],
-        "EGLC": [51.5053, 0.0553], "RJTT": [35.5533, 139.7811], "RKSI": [37.4691, 126.4505],
-        "EHAM": [52.3105, 4.7683], "ZBAA": [40.0801, 116.5846], "WMKK": [2.7456, 101.7099],
-        "DNMM": [6.5774, 3.3212], "ZUUU": [30.5785, 103.9471], "OEJN": [21.6796, 39.1565],
-        "VHHH": [22.3089, 113.9146], "KORD": [41.9742, -87.9073], "KMIA": [25.7959, -80.2870],
-        "KLAX": [33.9416, -118.4085], "KDFW": [32.8998, -97.0403], "KATL": [33.6407, -84.4277],
-        "KSEA": [47.4502, -122.3088], "LFPG": [49.0097, 2.5479], "ZSPD": [31.1443, 121.8083],
-        "WSSS": [1.3644, 103.9915], "RCTP": [25.0797, 121.2342], "YSSY": [-33.9399, 151.1753],
-        "KDEN": [39.8561, -104.6737], "MMMX": [19.4363, -99.0721], "KAUS": [30.1975, -97.6664],
-        "EPWA": [52.1657, 20.9671], "EDDM": [48.3538, 11.7861], "LEMD": [40.4983, -3.5676],
-        "KDAL": [32.8471, -96.8518], "KAUS": [30.1975, -97.6664], "MPMG": [8.9733, -79.5556],
-    }
-
+    db = dict(_BUILTIN_ICAO)
     try:
         import requests
         r = requests.get(OURAIRPORTS_CSV, timeout=20)
@@ -81,17 +88,18 @@ def _load_icao_db(http_get=None):
             ident = (row.get("ident") or "").strip().upper()
             if len(ident) == 4 and ident.isalpha():
                 try:
-                    db[ident] = [round(float(row["latitude_deg"]), 4), round(float(row["longitude_deg"]), 4)]
-                except (TypeError, ValueError):
+                    db.setdefault(ident, [round(float(row["latitude_deg"]), 4), round(float(row["longitude_deg"]), 4)])
+                except (TypeError, ValueError, KeyError):
                     pass
-        os.makedirs("data", exist_ok=True)
-        import json
-        with open(ICAO_CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(db, f)
+        if len(db) > 1000:                      # n'écrit le cache que s'il est complet
+            os.makedirs("data", exist_ok=True)
+            with open(ICAO_CACHE_FILE, "w", encoding="utf-8") as f:
+                json.dump(db, f)
     except Exception as e:
         print(f"[WEATHER] Téléchargement base ICAO échoué ({e}), utilisation du repli local.")
     _ICAO_DB = db
     return _ICAO_DB
+
 
 # ---------- parsing ----------
 _UNKNOWN_CITIES = set()
@@ -121,7 +129,8 @@ _DBG_LOGGED = False
 _CITY_ICAO_FALLBACK = {
     "nyc": "KLGA", "new york": "KLGA", "new york city": "KLGA",
     "chicago": "KORD", "miami": "KMIA", "los angeles": "KLAX",
-    "dallas": "KDFW", "atlanta": "KATL", "seattle": "KSEA",
+    "dallas": "KDAL", "austin": "KAUS", "panama city": "MPMG",
+    "jeddah": "OEJN", "kuala lumpur": "WMKK", "atlanta": "KATL", "seattle": "KSEA",
     "denver": "KDEN", "phoenix": "KPHX", "boston": "KBOS",
     "toronto": "CYYZ", "london": "EGLC", "paris": "LFPG",
     "tokyo": "RJTT", "seoul": "RKSI", "amsterdam": "EHAM",
@@ -152,7 +161,7 @@ def parse_weather_question(q, desc="", now=None):
         icao = ms.group(1).upper()
     elif mp:
         icao = mp.group(1).upper()
-    elif desc != "sans url" and city in _CITY_ICAO_FALLBACK:
+    elif not STRICT_STATION and desc != "sans url" and city in _CITY_ICAO_FALLBACK:
         icao = _CITY_ICAO_FALLBACK[city]
     else:
         if not _DBG_LOGGED:
@@ -271,7 +280,8 @@ def fetch_forecast(http_get, icao):
     if icao not in db:
         return None
     lat, lon = db[icao]
-    base = {"latitude": lat, "longitude": lon, "daily": "temperature_2m_max", "timezone": "auto", "forecast_days": 7}
+    base = {"latitude": lat, "longitude": lon, "daily": "temperature_2m_max", "timezone": "auto", "forecast_days": 7,
+            "models": "ecmwf_ifs025,gfs_seamless,icon_seamless"}
     try:
         d = http_get(OPEN_METEO, base)
     except Exception as e:
