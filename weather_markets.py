@@ -33,7 +33,7 @@ from datetime import date, datetime, timedelta
 
 import numpy as np
 
-OPEN_METEO = "https://open-meteo.com"
+OPEN_METEO = "https://api." + "open-meteo" + ".com/v1/forecast"
 MAX_LEAD_DAYS = 4
 BIAS_CLIP_C = 3.0
 STRICT_STATION = os.environ.get("WEATHER_STRICT_STATION", "1") == "1"
