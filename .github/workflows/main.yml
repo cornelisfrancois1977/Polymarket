@@ -59,10 +59,30 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Vérifier le créneau horaire
+        id: check_schedule
+        env:
+          RUN_EVERY_MINUTES: ${{ vars.RUN_EVERY_MINUTES || '360' }}
+          OFFSET_HOURS: ${{ vars.OFFSET_HOURS || '2' }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            MIN=$(date -u +%M)
+            HOUR=$(date -u +%H)
+            TOTAL_MIN=$(( (10#$HOUR * 60 + 10#$MIN - 10#$OFFSET_HOURS * 60 + 1440) % 1440 ))
+            if [ $((TOTAL_MIN % RUN_EVERY_MINUTES)) -ne 0 ]; then
+              echo "Skip : fréquence ${RUN_EVERY_MINUTES} min avec décalage +${OFFSET_HOURS}h."
+              echo "should_run=false" >> $GITHUB_OUTPUT
+              exit 0
+            fi
+          fi
+          echo "should_run=true" >> $GITHUB_OUTPUT
+
       - name: Tests internes (sans réseau)
+        if: steps.check_schedule.outputs.should_run == 'true'
         run: python polymarket_agent.py --selftest
 
       - name: Bootstrap historique
+        if: steps.check_schedule.outputs.should_run == 'true'
         run: |
           if [ "${{ inputs.bootstrap }}" = "true" ] || [ ! -f data/train.csv ] || [ $(wc -l < data/train.csv) -lt 500 ]; then
             python polymarket_agent.py --bootstrap
@@ -71,12 +91,13 @@ jobs:
           fi
 
       - name: Cycle paper (météo + générique)
+        if: steps.check_schedule.outputs.should_run == 'true'
         run: python polymarket_agent.py
 
       - name: Commit état et données
-        if: ${{ always() && !inputs.dry_run }}
+        if: ${{ steps.check_schedule.outputs.should_run == 'true' && always() && !inputs.dry_run }}
         run: |
           git config user.name "pm-paper-bot"
-          git config user.email "pm-paper-bot@users.noreply.github.com"
+          git config user.email "pm-paper-bot@://github.com"
           git add -A state/ data/ 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "paper cycle $(date -u +'%F %H:%M')" && git pull --rebase && git push)
