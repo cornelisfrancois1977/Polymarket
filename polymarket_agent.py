@@ -1517,6 +1517,9 @@ if __name__ == "__main__":
             print(build_report(st, eq, source_weights(st, models)))
         else:
             run_cycle()
+        sys.stdout.flush()
+        os._exit(0)          # <--- FORCE LA FERMETURE IMMÉDIATE DES THREADS EN ARRIÈRE-PLAN
     except Exception:
         traceback.print_exc()
-        sys.exit(1)
+        os._exit(1)
+
