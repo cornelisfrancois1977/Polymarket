@@ -84,7 +84,7 @@ jobs:
       - name: Bootstrap historique
         if: steps.check_schedule.outputs.should_run == 'true'
         run: |
-          if [ "${{ inputs.bootstrap }}" = "true" ] || [ ! -f data/train.csv ] || [ $(wc -l < data/train.csv) -lt 500 ]; then
+          if [ "${{ inputs.bootstrap }}" = "true" ] || [ ! -f data/train.csv ] || [ $(wc -l < data/train.csv) -lt 200 ]; then
             python polymarket_agent.py --bootstrap
           else
             echo "data/train.csv déjà prêt ($(wc -l < data/train.csv) lignes), bootstrap ignoré."
