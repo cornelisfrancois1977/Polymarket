@@ -68,6 +68,8 @@ def _load_icao_db(http_get=None):
         "KLAX": [33.9416, -118.4085], "KDFW": [32.8998, -97.0403], "KATL": [33.6407, -84.4277],
         "KSEA": [47.4502, -122.3088], "LFPG": [49.0097, 2.5479], "ZSPD": [31.1443, 121.8083],
         "WSSS": [1.3644, 103.9915], "RCTP": [25.0797, 121.2342], "YSSY": [-33.9399, 151.1753],
+        "KDEN": [39.8561, -104.6737], "MMMX": [19.4363, -99.0721], "KAUS": [30.1975, -97.6664],
+        "EPWA": [52.1657, 20.9671], "EDDM": [48.3538, 11.7861], "LEMD": [40.4983, -3.5676],
     }
 
     try:
@@ -144,8 +146,11 @@ def parse_weather_question(q, desc="", now=None):
 
     # Extraction automatique du code ICAO depuis les règles de résolution Polymarket
     ms = re.search(r"wunderground\.com/history/daily/[^\s\"')]*?/([A-Za-z]{4})\b", desc or "")
+    mp = re.search(r"\(([A-Z]{4})\)", desc or "")
     if ms:
         icao = ms.group(1).upper()
+    elif mp:
+        icao = mp.group(1).upper()
     elif desc != "sans url" and city in _CITY_ICAO_FALLBACK:
         icao = _CITY_ICAO_FALLBACK[city]
     else:
