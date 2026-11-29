@@ -69,7 +69,7 @@ jobs:
             MIN=$(date -u +%M)
             HOUR=$(date -u +%H)
             TOTAL_MIN=$(( (10#$HOUR * 60 + 10#$MIN - 10#$OFFSET_HOURS * 60 + 1440) % 1440 ))
-            if [ $((TOTAL_MIN % RUN_EVERY_MINUTES)) -ne 0 ]; then
+            if [ $((TOTAL_MIN % RUN_EVERY_MINUTES)) -ge 15 ]; then
               echo "Skip : fréquence ${RUN_EVERY_MINUTES} min avec décalage +${OFFSET_HOURS}h."
               echo "should_run=false" >> $GITHUB_OUTPUT
               exit 0
