@@ -170,7 +170,7 @@ def parse_ts(s):
     return dt.timestamp()
 
 
-def http_get(url, params=None, retries=2, timeout=10):
+def http_get(url, params=None, retries=2, timeout=20):
     last = RuntimeError(f"http_get: échec après {retries} tentatives ({url})")   # évite `raise None` si 3x 429
     for i in range(retries):
         try:
@@ -645,12 +645,12 @@ def exposure(state, key=None, val=None):
     return sum(p["cost"] for p in state["positions"].values() if key is None or p.get(key) == val)
 
 
-MIN_SIDE_PROB = 0.25           # pas de pari si notre modèle estime < 25% de chance de gagner
+MIN_SIDE_PROB = 0.18           # pas de pari si notre modèle estime < 25% de chance de gagner
 
 def stake_for(state, mk, side_info, equity):
     side, cost, q, edge = side_info
-    # Anti-loterie : évite les cotes asymétriques à très faible probabilité de gain (ex: Tokyo @ 0.085)
-    if q < MIN_SIDE_PROB or cost < 0.15:
+    # Anti-loterie : évite les cotes extrêmes (< 12 centimes)
+    if q < MIN_SIDE_PROB or cost < 0.12:
         return 0.0
 
     f = kelly_fraction(q, cost) * KELLY_FRAC
