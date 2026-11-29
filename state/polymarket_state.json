@@ -13,7 +13,7 @@
    "opened": "2026-11-28",
    "p_final": 0.2189759181919226,
    "edge": 0.13602408180807735,
-   "mark": 0.4,
+   "mark": 0.48,
    "why": "Pari coh\u00e9rent : station ZBAA, date (29/11/2026) et unit\u00e9 (\u00b0C) conformes. Pr\u00e9vision de 6,5\u00b0C (\u00b11,2\u00b0C) rendant 9\u00b0C peu probable, edge cr\u00e9dible (13,6%) et mise adapt\u00e9e \u00e0 la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -32,7 +32,7 @@
    "opened": "2026-11-28",
    "p_final": 0.4269483165673747,
    "edge": 0.1280516834326254,
-   "mark": 0.30000000000000004,
+   "mark": 0.27,
    "why": "Station KLGA, date et bande [56,57] \u00b0F coh\u00e9rentes avec la pr\u00e9vision (11,7 \u00b0C \u2248 53,1 \u00b0F). Edge cr\u00e9dible (12,8 %) et prix d'entr\u00e9e coh\u00e9rent, sans doublon.",
    "family": "weather",
    "audit": "APPROVE",
@@ -70,7 +70,7 @@
    "opened": "2026-11-28",
    "p_final": 0.19150629864348748,
    "edge": 0.1134937013565126,
-   "mark": 0.36,
+   "mark": 0.37,
    "why": "(audit Gemini indisponible)",
    "family": "weather",
    "audit": "SKIP",
@@ -89,7 +89,7 @@
    "opened": "2026-11-28",
    "p_final": 0.28038176258278763,
    "edge": 0.10461823741721243,
-   "mark": 0.55,
+   "mark": 0.54,
    "why": "(audit Gemini indisponible)",
    "family": "weather",
    "audit": "SKIP",
@@ -127,7 +127,7 @@
    "opened": "2026-11-28",
    "p_final": 0.8253695930862597,
    "edge": 0.08963040691374036,
-   "mark": 0.050000000000000044,
+   "mark": 0.040000000000000036,
    "why": "(audit Gemini indisponible)",
    "family": "weather",
    "audit": "SKIP",
@@ -146,7 +146,7 @@
    "opened": "2026-11-28",
    "p_final": 0.1882182008846966,
    "edge": 0.08678179911530337,
-   "mark": 0.73,
+   "mark": 0.75,
    "why": "(audit Gemini indisponible)",
    "family": "weather",
    "audit": "SKIP",
@@ -165,7 +165,7 @@
    "opened": "2026-11-28",
    "p_final": 0.2572929590307834,
    "edge": 0.07770704096921666,
-   "mark": 0.52,
+   "mark": 0.51,
    "why": "Pari coh\u00e9rent : station CYYZ, unit\u00e9 \u00b0C, bande [10, 10] et date du 29/11/2026 align\u00e9es avec les r\u00e8gles. Edge de 7,8 % r\u00e9aliste, liquidit\u00e9 suffisante et aucun doublon d\u00e9tect\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -4472,6 +4472,12 @@
    "equity": 965.59,
    "cash": 862.02,
    "open": 10
+  },
+  {
+   "date": "2026-11-29",
+   "equity": 963.78,
+   "cash": 862.02,
+   "open": 10
   }
  ],
  "eval": {
@@ -4680,7 +4686,7 @@
    }
   },
   "2026-11-29": {
-   "equity": 965.59,
+   "equity": 963.78,
    "skill": {
     "stat": null,
     "ml": null,
