@@ -32,7 +32,7 @@
    "opened": "2026-11-28",
    "p_final": 0.4269483165673747,
    "edge": 0.1280516834326254,
-   "mark": 0.22999999999999998,
+   "mark": 0.24,
    "why": "Station KLGA, date et bande [56,57] \u00b0F coh\u00e9rentes avec la pr\u00e9vision (11,7 \u00b0C \u2248 53,1 \u00b0F). Edge cr\u00e9dible (12,8 %) et prix d'entr\u00e9e coh\u00e9rent, sans doublon.",
    "family": "weather",
    "audit": "APPROVE",
@@ -146,7 +146,7 @@
    "opened": "2026-11-28",
    "p_final": 0.1882182008846966,
    "edge": 0.08678179911530337,
-   "mark": 0.88,
+   "mark": 0.86,
    "why": "(audit Gemini indisponible)",
    "family": "weather",
    "audit": "SKIP",
@@ -8208,6 +8208,12 @@
    "equity": 964.15,
    "cash": 862.02,
    "open": 10
+  },
+  {
+   "date": "2026-11-29",
+   "equity": 964.0,
+   "cash": 862.02,
+   "open": 10
   }
  ],
  "eval": {
@@ -8416,7 +8422,7 @@
    }
   },
   "2026-11-29": {
-   "equity": 964.15,
+   "equity": 964.0,
    "skill": {
     "stat": null,
     "ml": null,
