@@ -13,7 +13,7 @@
    "opened": "2026-11-28",
    "p_final": 0.2189759181919226,
    "edge": 0.13602408180807735,
-   "mark": 0.51,
+   "mark": 0.4,
    "why": "Pari coh\u00e9rent : station ZBAA, date (29/11/2026) et unit\u00e9 (\u00b0C) conformes. Pr\u00e9vision de 6,5\u00b0C (\u00b11,2\u00b0C) rendant 9\u00b0C peu probable, edge cr\u00e9dible (13,6%) et mise adapt\u00e9e \u00e0 la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -89,7 +89,7 @@
    "opened": "2026-11-28",
    "p_final": 0.28038176258278763,
    "edge": 0.10461823741721243,
-   "mark": 0.56,
+   "mark": 0.55,
    "why": "(audit Gemini indisponible)",
    "family": "weather",
    "audit": "SKIP",
@@ -127,7 +127,7 @@
    "opened": "2026-11-28",
    "p_final": 0.8253695930862597,
    "edge": 0.08963040691374036,
-   "mark": 0.040000000000000036,
+   "mark": 0.050000000000000044,
    "why": "(audit Gemini indisponible)",
    "family": "weather",
    "audit": "SKIP",
@@ -146,7 +146,7 @@
    "opened": "2026-11-28",
    "p_final": 0.1882182008846966,
    "edge": 0.08678179911530337,
-   "mark": 0.72,
+   "mark": 0.73,
    "why": "(audit Gemini indisponible)",
    "family": "weather",
    "audit": "SKIP",
@@ -184,7 +184,7 @@
    "opened": "2026-11-28",
    "p_final": 0.5038439775723753,
    "edge": 0.07115602242762464,
-   "mark": 0.27,
+   "mark": 0.25,
    "why": "Pari coh\u00e9rent : station EHAM, unit\u00e9 \u00b0C, date et seuil \u22658\u00b0C conformes aux r\u00e8gles. Pr\u00e9vision (6,4\u00b0C) favorable au NO, edge cr\u00e9dible (7,1%) et mise adapt\u00e9e \u00e0 la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -4466,6 +4466,12 @@
    "equity": 965.7,
    "cash": 862.02,
    "open": 10
+  },
+  {
+   "date": "2026-11-29",
+   "equity": 965.59,
+   "cash": 862.02,
+   "open": 10
   }
  ],
  "eval": {
@@ -4674,7 +4680,7 @@
    }
   },
   "2026-11-29": {
-   "equity": 965.7,
+   "equity": 965.59,
    "skill": {
     "stat": null,
     "ml": null,
