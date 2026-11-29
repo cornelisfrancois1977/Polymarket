@@ -32,7 +32,7 @@
    "opened": "2026-11-28",
    "p_final": 0.4269483165673747,
    "edge": 0.1280516834326254,
-   "mark": 0.25,
+   "mark": 0.0020000000000000018,
    "why": "Station KLGA, date et bande [56,57] \u00b0F coh\u00e9rentes avec la pr\u00e9vision (11,7 \u00b0C \u2248 53,1 \u00b0F). Edge cr\u00e9dible (12,8 %) et prix d'entr\u00e9e coh\u00e9rent, sans doublon.",
    "family": "weather",
    "audit": "APPROVE",
@@ -51,7 +51,7 @@
    "opened": "2026-11-28",
    "p_final": 0.42730829595826225,
    "edge": 0.11769170404173779,
-   "mark": 0.48,
+   "mark": 0.53,
    "why": "Pari coh\u00e9rent : station EGLC, unit\u00e9 \u00b0C, date (30 nov. 2026), \u00e9ch\u00e9ance (~2 j) et intervalle [13, 13] conformes aux r\u00e8gles. Param\u00e8tres m\u00e9t\u00e9o r\u00e9alistes et edge de 11,8 % cr\u00e9dible.",
    "family": "weather",
    "audit": "APPROVE",
@@ -89,7 +89,7 @@
    "opened": "2026-11-28",
    "p_final": 0.28038176258278763,
    "edge": 0.10461823741721243,
-   "mark": 0.63,
+   "mark": 0.5900000000000001,
    "why": "(audit Gemini indisponible)",
    "family": "weather",
    "audit": "SKIP",
@@ -108,7 +108,7 @@
    "opened": "2026-11-28",
    "p_final": 0.47414792578803017,
    "edge": 0.10085207421196984,
-   "mark": 0.0010000000000000009,
+   "mark": 0.0,
    "why": "Station OEJN, date du 29/11/26, unit\u00e9 \u00b0C et bande [34,34] conformes aux r\u00e8gles. Pr\u00e9vision 33,6\u00b0C coh\u00e9rente, edge de 10,1% cr\u00e9dible et mise raisonnable par rapport \u00e0 la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -146,7 +146,7 @@
    "opened": "2026-11-28",
    "p_final": 0.1882182008846966,
    "edge": 0.08678179911530337,
-   "mark": 0.85,
+   "mark": 0.961,
    "why": "(audit Gemini indisponible)",
    "family": "weather",
    "audit": "SKIP",
@@ -165,7 +165,7 @@
    "opened": "2026-11-28",
    "p_final": 0.2572929590307834,
    "edge": 0.07770704096921666,
-   "mark": 0.55,
+   "mark": 0.9410000000000001,
    "why": "Pari coh\u00e9rent : station CYYZ, unit\u00e9 \u00b0C, bande [10, 10] et date du 29/11/2026 align\u00e9es avec les r\u00e8gles. Edge de 7,8 % r\u00e9aliste, liquidit\u00e9 suffisante et aucun doublon d\u00e9tect\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -184,7 +184,7 @@
    "opened": "2026-11-28",
    "p_final": 0.5038439775723753,
    "edge": 0.07115602242762464,
-   "mark": 0.27,
+   "mark": 0.30000000000000004,
    "why": "Pari coh\u00e9rent : station EHAM, unit\u00e9 \u00b0C, date et seuil \u22658\u00b0C conformes aux r\u00e8gles. Pr\u00e9vision (6,4\u00b0C) favorable au NO, edge cr\u00e9dible (7,1%) et mise adapt\u00e9e \u00e0 la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -8220,6 +8220,12 @@
    "equity": 964.04,
    "cash": 862.02,
    "open": 10
+  },
+  {
+   "date": "2026-11-29",
+   "equity": 973.76,
+   "cash": 862.02,
+   "open": 10
   }
  ],
  "eval": {
@@ -8428,7 +8434,7 @@
    }
   },
   "2026-11-29": {
-   "equity": 964.04,
+   "equity": 973.76,
    "skill": {
     "stat": null,
     "ml": null,
