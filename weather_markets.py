@@ -276,7 +276,7 @@ def fetch_forecast(http_get, icao):
         d = http_get(OPEN_METEO, base)
     except Exception as e:
         _OM_FAIL_STREAK += 1
-        if _OM_FAIL_STREAK >= 5:
+        if _OM_FAIL_STREAK >= 2:
             _OM_DOWN_UNTIL = time.time() + 600
             print(f"[WEATHER] Open-Meteo injoignable ({e}): prévisions suspendues 10 minutes.")
         return None
