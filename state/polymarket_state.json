@@ -51,7 +51,7 @@
    "opened": "2026-11-28",
    "p_final": 0.42730829595826225,
    "edge": 0.11769170404173779,
-   "mark": 0.6,
+   "mark": 0.5900000000000001,
    "why": "Pari coh\u00e9rent : station EGLC, unit\u00e9 \u00b0C, date (30 nov. 2026), \u00e9ch\u00e9ance (~2 j) et intervalle [13, 13] conformes aux r\u00e8gles. Param\u00e8tres m\u00e9t\u00e9o r\u00e9alistes et edge de 11,8 % cr\u00e9dible.",
    "family": "weather",
    "audit": "APPROVE",
@@ -89,7 +89,7 @@
    "opened": "2026-11-28",
    "p_final": 0.28038176258278763,
    "edge": 0.10461823741721243,
-   "mark": 0.62,
+   "mark": 0.61,
    "why": "(audit Gemini indisponible)",
    "family": "weather",
    "audit": "SKIP",
@@ -184,7 +184,7 @@
    "opened": "2026-11-28",
    "p_final": 0.5038439775723753,
    "edge": 0.07115602242762464,
-   "mark": 0.45999999999999996,
+   "mark": 0.49,
    "why": "Pari coh\u00e9rent : station EHAM, unit\u00e9 \u00b0C, date et seuil \u22658\u00b0C conformes aux r\u00e8gles. Pr\u00e9vision (6,4\u00b0C) favorable au NO, edge cr\u00e9dible (7,1%) et mise adapt\u00e9e \u00e0 la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -10740,6 +10740,12 @@
    "equity": 982.92,
    "cash": 862.02,
    "open": 10
+  },
+  {
+   "date": "2026-11-30",
+   "equity": 982.79,
+   "cash": 862.02,
+   "open": 10
   }
  ],
  "eval": {
@@ -10971,7 +10977,7 @@
    }
   },
   "2026-11-30": {
-   "equity": 982.92,
+   "equity": 982.79,
    "skill": {
     "stat": null,
     "ml": null,
@@ -10994,6 +11000,6 @@
    }
   }
  },
- "last_email_ts": 1796001468.17306,
+ "last_email_ts": 1796002292.133532,
  "last_email_date": "2026-11-30"
 }
