@@ -2,8 +2,8 @@ name: polymarket-paper
 
 on:
   schedule:
-    # Réveil toutes les 60 min, filtré ensuite par RUN_EVERY_MINUTES et OFFSET_HOURS
-    - cron: "*/60 * * * *"
+    # Réveil toutes les heures (minute 7 pour éviter la congestion de :00)
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       weather_only:
@@ -23,7 +23,6 @@ on:
         type: boolean
         default: false
 
-
 permissions:
   contents: write
 
@@ -36,7 +35,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      PYTHONUNBUFFERED: "1"         # <--- AJOUTER ICI
+      PYTHONUNBUFFERED: "1"
+      # --- Planification ---                                                      # <--- NEW
+      START_DAY: ${{ vars.START_DAY || '1' }}                                      # <--- NEW (1=Lun ... 7=Dim)
+      START_HOUR: ${{ vars.START_HOUR || '0' }}                                    # <--- NEW (0-23 UTC)
+      RUN_FREQUENCY_HOURS: ${{ vars.RUN_FREQUENCY_HOURS || '6' }}                  # <--- NEW (défaut: 6h)
+      # --- Configuration Agent ---
       WEATHER: "1"                  # module météo (Open-Meteo, sans clé)
       GENERIC: ${{ inputs.weather_only && '0' || '1' }}
       GEMINI_MODE: shadow           # Gemini mesuré mais ne décide pas (passer à blend après preuve)
@@ -49,33 +53,55 @@ jobs:
       EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
       EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
       EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
+
     steps:
+      # 1. NOUVELLE ÉTAPE : Placée en premier pour éviter d'installer pip si on skip # <--- NEW
+      - name: Vérifier le créneau horaire
+        id: check_schedule
+        run: |
+          python3 -c '
+          import os
+          from datetime import datetime, timezone
+
+          if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+              print("Exécution manuelle : démarrage immédiat.")
+              print("should_run=true")
+              exit(0)
+
+          start_day = int(os.environ["START_DAY"])       # 1 (Lun) à 7 (Dim)
+          start_hour = int(os.environ["START_HOUR"])     # 0 à 23
+          freq_hours = int(os.environ["RUN_FREQUENCY_HOURS"])
+
+          now = datetime.now(timezone.utc)
+          current_day = now.isoweekday()
+
+          days_since_start = (current_day - start_day) % 7
+          hours_since_anchor = (days_since_start * 24) + (now.hour - start_hour)
+
+          if hours_since_anchor < 0:
+              hours_since_anchor += 7 * 24
+
+          if hours_since_anchor % freq_hours == 0:
+              print(f"GO: {hours_since_anchor}h depuis le point de départ (Jour {start_day} à {start_hour}h UTC) correspond à la fréquence de {freq_hours}h.")
+              print("should_run=true")
+          else:
+              print(f"SKIP: {hours_since_anchor}h depuis le point de départ ne correspond pas à la fréquence de {freq_hours}h.")
+              print("should_run=false")
+          ' >> $GITHUB_OUTPUT
+
+      # 2. TOUTES LES ÉTAPES SUIVANTES DÉPENDENT DE `check_schedule`
       - uses: actions/checkout@v4
+        if: steps.check_schedule.outputs.should_run == 'true'                        # <--- NEW
 
       - uses: actions/setup-python@v5
+        if: steps.check_schedule.outputs.should_run == 'true'                        # <--- NEW
         with:
           python-version: "3.12"
           cache: pip
 
-      - run: pip install -r requirements.txt
-
-      - name: Vérifier le créneau horaire
-        id: check_schedule
-        env:
-          RUN_EVERY_MINUTES: ${{ vars.RUN_EVERY_MINUTES || '360' }}
-          OFFSET_HOURS: ${{ vars.OFFSET_HOURS || '2' }}
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
-            MIN=$(date -u +%M)
-            HOUR=$(date -u +%H)
-            TOTAL_MIN=$(( (10#$HOUR * 60 + 10#$MIN - 10#$OFFSET_HOURS * 60 + 1440) % 1440 ))
-            if [ $((TOTAL_MIN % RUN_EVERY_MINUTES)) -ge 15 ]; then
-              echo "Skip : fréquence ${RUN_EVERY_MINUTES} min avec décalage +${OFFSET_HOURS}h."
-              echo "should_run=false" >> $GITHUB_OUTPUT
-              exit 0
-            fi
-          fi
-          echo "should_run=true" >> $GITHUB_OUTPUT
+      - name: Installer les dépendances
+        if: steps.check_schedule.outputs.should_run == 'true'                        # <--- NEW
+        run: pip install -r requirements.txt
 
       - name: Tests internes (sans réseau)
         if: steps.check_schedule.outputs.should_run == 'true'
