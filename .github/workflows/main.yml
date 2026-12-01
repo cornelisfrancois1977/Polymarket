@@ -36,10 +36,10 @@ jobs:
     timeout-minutes: 25
     env:
       PYTHONUNBUFFERED: "1"
-      # --- Planification ---                                                      # <--- NEW
-      START_DAY: ${{ vars.START_DAY || '1' }}                                      # <--- NEW (1=Lun ... 7=Dim)
-      START_HOUR: ${{ vars.START_HOUR || '0' }}                                    # <--- NEW (0-23 UTC)
-      RUN_FREQUENCY_HOURS: ${{ vars.RUN_FREQUENCY_HOURS || '6' }}                  # <--- NEW (défaut: 6h)
+      # --- Planification ---
+      START_DAY: ${{ vars.START_DAY || '1' }}                                      # (1=Lun ... 7=Dim)
+      START_HOUR: ${{ vars.START_HOUR || '0' }}                                    # (0-23 UTC)
+      RUN_FREQUENCY_HOURS: ${{ vars.RUN_FREQUENCY_HOURS || '1' }}                  # (défaut: 1h)
       # --- Configuration Agent ---
       WEATHER: "1"                  # module météo (Open-Meteo, sans clé)
       GENERIC: ${{ inputs.weather_only && '0' || '1' }}
@@ -55,7 +55,7 @@ jobs:
       EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
 
     steps:
-      # 1. NOUVELLE ÉTAPE : Placée en premier pour éviter d'installer pip si on skip # <--- NEW
+      # 1. Vérifier le créneau horaire sans polluer $GITHUB_OUTPUT
       - name: Vérifier le créneau horaire
         id: check_schedule
         run: |
@@ -63,9 +63,13 @@ jobs:
           import os
           from datetime import datetime, timezone
 
+          def set_output(val):
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  f.write(f"should_run={val}\n")
+
           if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
               print("Exécution manuelle : démarrage immédiat.")
-              print("should_run=true")
+              set_output("true")
               exit(0)
 
           start_day = int(os.environ["START_DAY"])       # 1 (Lun) à 7 (Dim)
@@ -83,24 +87,24 @@ jobs:
 
           if hours_since_anchor % freq_hours == 0:
               print(f"GO: {hours_since_anchor}h depuis le point de départ (Jour {start_day} à {start_hour}h UTC) correspond à la fréquence de {freq_hours}h.")
-              print("should_run=true")
+              set_output("true")
           else:
               print(f"SKIP: {hours_since_anchor}h depuis le point de départ ne correspond pas à la fréquence de {freq_hours}h.")
-              print("should_run=false")
-          ' >> $GITHUB_OUTPUT
+              set_output("false")
+          '
 
-      # 2. TOUTES LES ÉTAPES SUIVANTES DÉPENDENT DE `check_schedule`
+      # 2. Toutes les étapes suivantes dépendent de check_schedule
       - uses: actions/checkout@v4
-        if: steps.check_schedule.outputs.should_run == 'true'                        # <--- NEW
+        if: steps.check_schedule.outputs.should_run == 'true'
 
       - uses: actions/setup-python@v5
-        if: steps.check_schedule.outputs.should_run == 'true'                        # <--- NEW
+        if: steps.check_schedule.outputs.should_run == 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Installer les dépendances
-        if: steps.check_schedule.outputs.should_run == 'true'                        # <--- NEW
+        if: steps.check_schedule.outputs.should_run == 'true'
         run: pip install -r requirements.txt
 
       - name: Tests internes (sans réseau)
@@ -124,6 +128,6 @@ jobs:
         if: ${{ steps.check_schedule.outputs.should_run == 'true' && always() && !inputs.dry_run }}
         run: |
           git config user.name "pm-paper-bot"
-          git config user.email "pm-paper-bot@://github.com"
+          git config user.email "pm-paper-bot@users.noreply.github.com"
           git add -A state/ data/ 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "paper cycle $(date -u +'%F %H:%M')" && git pull --rebase && git push)
