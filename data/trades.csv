@@ -9,3 +9,7 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-11-28T17:21:56+00:00,open,7388571,Will the highest temperature in New York City be between 58-59°F on November 29?,NO,18.3448,0.725,,0.1882,0.0868
 2026-11-28T17:22:05+00:00,open,7389850,Will the highest temperature in Toronto be 10°C on November 29?,NO,29.9398,0.665,,0.2573,0.0777
 2026-11-28T17:22:30+00:00,open,7412430,Will the highest temperature in Amsterdam be 8°C or higher on November 30?,NO,21.1294,0.425,,0.5038,0.0712
+2026-12-01T06:47:13+00:00,open,7441813,Will the highest temperature in Munich be 1°C on December 1?,NO,39.2987,0.385,,0.4849,0.1301
+2026-12-01T06:47:15+00:00,open,7441746,Will the highest temperature in London be 14°C on December 1?,NO,39.2982,0.285,,0.6012,0.1138
+2026-12-01T06:47:17+00:00,open,7441825,Will the highest temperature in Tel Aviv be 22°C on December 1?,NO,28.8052,0.385,,0.546,0.069
+2026-12-01T06:47:18+00:00,open,7441759,Will the highest temperature in Paris be 8°C on December 1?,NO,39.3196,0.485,,0.4631,0.0519
