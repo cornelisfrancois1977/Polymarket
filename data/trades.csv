@@ -13,3 +13,5 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-01T06:47:15+00:00,open,7441746,Will the highest temperature in London be 14°C on December 1?,NO,39.2982,0.285,,0.6012,0.1138
 2026-12-01T06:47:17+00:00,open,7441825,Will the highest temperature in Tel Aviv be 22°C on December 1?,NO,28.8052,0.385,,0.546,0.069
 2026-12-01T06:47:18+00:00,open,7441759,Will the highest temperature in Paris be 8°C on December 1?,NO,39.3196,0.485,,0.4631,0.0519
+2026-12-01T23:35:40+00:00,open,7469213,Will the highest temperature in London be 14°C on December 2?,NO,39.5692,0.325,,0.5595,0.1155
+2026-12-01T23:35:41+00:00,open,7469038,Will the highest temperature in Warsaw be 0°C on December 2?,NO,15.3708,0.445,,0.4945,0.0605
