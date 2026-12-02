@@ -1,5 +1,5 @@
 {
- "cash": 759.2099999999999,
+ "cash": 753.4899999999999,
  "bankroll0": 1000.0,
  "positions": {
   "7387385": {
@@ -279,7 +279,7 @@
    "opened": "2026-12-01",
    "p_final": 0.5595285151456859,
    "edge": 0.11547148485431413,
-   "mark": 0.24,
+   "mark": 0.25,
    "why": "Param\u00e8tres coh\u00e9rents. Station EGLC, unit\u00e9 Celsius et date cible align\u00e9es. L'\u00e9cart est mod\u00e9r\u00e9 et la liquidit\u00e9 suffisante pour ce petit montant fictif.",
    "family": "weather",
    "audit": "APPROVE",
@@ -317,7 +317,7 @@
    "opened": "2026-12-02",
    "p_final": 0.2260800768719061,
    "edge": 0.1889199231280938,
-   "mark": 0.55,
+   "mark": 0.54,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires pour EDDM, mod\u00e8le probabiliste solide et edge cr\u00e9dible sans ambigu\u00eft\u00e9 sur les r\u00e8gles ou les unit\u00e9s.",
    "family": "weather",
    "audit": "APPROVE",
@@ -336,7 +336,7 @@
    "opened": "2026-12-02",
    "p_final": 0.34440010277140354,
    "edge": 0.0905998972285964,
-   "mark": 0.30000000000000004,
+   "mark": 0.14,
    "why": "Pari coh\u00e9rent : la temp\u00e9rature moyenne pr\u00e9vue (31.4\u00b0C) est inf\u00e9rieure \u00e0 la bande 33\u00b0C, l'\u00e9cart-type est coh\u00e9rent et les r\u00e8gles de la station WSSS sont respect\u00e9es sans ambigu\u00eft\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -355,12 +355,31 @@
    "opened": "2026-12-02",
    "p_final": 0.5165622371910126,
    "edge": 0.05843776280898738,
-   "mark": 0.35,
+   "mark": 0.33999999999999997,
    "why": "Pari coh\u00e9rent. La station VILK, la date et l'unit\u00e9 Celsius correspondent aux r\u00e8gles. L'edge et la liquidit\u00e9 sont cr\u00e9dibles pour ce mod\u00e8le m\u00e9t\u00e9o.",
    "family": "weather",
    "audit": "APPROVE",
    "srcs": {
     "weather": 0.3156
+   }
+  },
+  "7469414": {
+   "side": "NO",
+   "shares": 21.584905660377355,
+   "cost": 5.72,
+   "entry_price": 0.265,
+   "q": "Will the highest temperature in Wuhan be 18\u00b0C on December 2?",
+   "event": "1482416",
+   "end_ts": 1796212800.0,
+   "opened": "2026-12-02",
+   "p_final": 0.5189364435138337,
+   "edge": 0.21606355648616626,
+   "mark": 0.265,
+   "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes, r\u00e8gles claires sur station ZHHH et pas d'aberration d\u00e9tect\u00e9e malgr\u00e9 une liquidit\u00e9 faible.",
+   "family": "weather",
+   "audit": "APPROVE",
+   "srcs": {
+    "weather": 0.0629
    }
   }
  },
@@ -21189,6 +21208,120 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7469357": {
+   "ts": 1796187651.67534,
+   "p_mkt": 0.23,
+   "weather": 0.3226077164877138,
+   "gemini": null,
+   "final": 0.2557147334707337,
+   "x": null,
+   "wspec": {
+    "city": "madrid",
+    "icao": "LEMD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 10,
+    "hi": 10,
+    "mu_c": 9.933333333333332,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469371": {
+   "ts": 1796187651.67534,
+   "p_mkt": 0.06,
+   "weather": 0.15453802869082833,
+   "gemini": null,
+   "final": 0.08047522503879047,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 30,
+    "hi": 30,
+    "mu_c": 28.5,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469384": {
+   "ts": 1796187651.67534,
+   "p_mkt": 0.005,
+   "weather": 0.32202112109224945,
+   "gemini": null,
+   "final": 0.019290508810074772,
+   "x": null,
+   "wspec": {
+    "city": "chongqing",
+    "icao": "ZUCK",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 19,
+    "hi": 19,
+    "mu_c": 18.9,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469414": {
+   "ts": 1796187651.67534,
+   "p_mkt": 0.78,
+   "weather": 0.06293708773942147,
+   "gemini": null,
+   "final": 0.5189364435138337,
+   "x": null,
+   "wspec": {
+    "city": "wuhan",
+    "icao": "ZHHH",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 18,
+    "hi": 18,
+    "mu_c": 20.233333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469415": {
+   "ts": 1796187651.67534,
+   "p_mkt": 0.155,
+   "weather": 0.19625601400822806,
+   "gemini": null,
+   "final": 0.16657524471233923,
+   "x": null,
+   "wspec": {
+    "city": "wuhan",
+    "icao": "ZHHH",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 19,
+    "hi": 19,
+    "mu_c": 20.233333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469416": {
+   "ts": 1796187651.67534,
+   "p_mkt": 0.04,
+   "weather": 0.3173665398932232,
+   "gemini": null,
+   "final": 0.07911680622757895,
+   "x": null,
+   "wspec": {
+    "city": "wuhan",
+    "icao": "ZHHH",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 20,
+    "hi": 20,
+    "mu_c": 20.233333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -21317,6 +21450,12 @@
    "equity": 979.22,
    "cash": 759.21,
    "open": 19
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 977.7,
+   "cash": 753.49,
+   "open": 20
   }
  ],
  "eval": {
@@ -21651,6 +21790,20 @@
    "edge": 0.1151,
    "comment": "La pr\u00e9vision m\u00e9t\u00e9o (25,7\u00b0C) rend improbable un maximum exact de 27\u00b0C. Cependant, le march\u00e9 porte sur une fourchette. V\u00e9rifier si la station VHHH correspond bien aux crit\u00e8res de l'Observatoire de Hong Kong.",
    "family": "weather"
+  },
+  {
+   "ts": 1796187711.628616,
+   "kind": "open",
+   "id": "7469414",
+   "q": "Will the highest temperature in Wuhan be 18\u00b0C on December 2?",
+   "side": "NO",
+   "stake": 5.72,
+   "price": 0.265,
+   "p_side": 0.4811,
+   "p_mkt_side": 0.22,
+   "edge": 0.2161,
+   "comment": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes, r\u00e8gles claires sur station ZHHH et pas d'aberration d\u00e9tect\u00e9e malgr\u00e9 une liquidit\u00e9 faible.",
+   "family": "weather"
   }
  ],
  "vetoes_open": {
@@ -21774,7 +21927,7 @@
    }
   },
   "2026-12-02": {
-   "equity": 979.22,
+   "equity": 977.7,
    "skill": {
     "stat": null,
     "ml": null,

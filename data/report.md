@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-02 04:23 UTC
+## Polymarket paper — 2026-12-02 05:01 UTC
 
-Equity $979.22 (départ $1,000, -2.1%) | cash $759.21 | 19 paris ouverts | exposition $240.79
+Equity $977.70 (départ $1,000, -2.2%) | cash $753.49 | 20 paris ouverts | exposition $246.51
 Paris clos: 0
 
 **Poids appris:** stat 0%, ml 0%, gemini 0% (le prix garde 100%)
@@ -17,11 +17,11 @@ Paris clos: 0
 | Will the highest temperature in Paris be 8°C on December 1? | NO | $19.07 | 0.48 | $19.07 | 12-01 | Paramètres cohérents (station LFPB, date 2026-12-01, unité Celsius). Modèle et liquidité alignés. Pas d'aberration détectée. |
 | Will the highest temperature in Munich be 1°C on December 1? | NO | $15.13 | 0.39 | $0.00 | 12-01 | Pari cohérent. Données météo cohérentes avec la station EDDM, échéance très proche, edge et liquidité acceptables pour ce bot fictif. |
 | Will the highest temperature in New York City be between 58-59°F on November 29? | NO | $13.30 | 0.72 | $17.85 | 11-29 | (audit Gemini indisponible) |
-| Will the highest temperature in London be 14°C on December 2? | NO | $12.86 | 0.32 | $9.50 | 12-02 | Paramètres cohérents. Station EGLC, unité Celsius et date cible alignées. L'écart est modéré et la liquidité suffisante pour ce petit montant fictif. |
-| Will the highest temperature in Munich be 0°C on December 2? | NO | $11.59 | 0.59 | $10.90 | 12-02 | Pari cohérent. Données météo claires pour EDDM, modèle probabiliste solide et edge crédible sans ambiguïté sur les règles ou les unités. |
+| Will the highest temperature in London be 14°C on December 2? | NO | $12.86 | 0.32 | $9.89 | 12-02 | Paramètres cohérents. Station EGLC, unité Celsius et date cible alignées. L'écart est modéré et la liquidité suffisante pour ce petit montant fictif. |
+| Will the highest temperature in Munich be 0°C on December 2? | NO | $11.59 | 0.59 | $10.70 | 12-02 | Pari cohérent. Données météo claires pour EDDM, modèle probabiliste solide et edge crédible sans ambiguïté sur les règles ou les unités. |
 | Will the highest temperature in London be 14°C on December 1? | NO | $11.20 | 0.29 | $32.62 | 12-01 | Paramètres cohérents, station EGLC correcte, date future (décembre 2026) avec un lead time de 0 jour incohérent avec l'année mais accepté pour le test papier. |
 | Will the highest temperature in Tel Aviv be 22°C on December 1? | NO | $11.09 | 0.39 | $11.09 | 12-01 | Parametres coherents, station LLBG correcte, echeance 2026-12-01 (attention a l'annee lointaine, mais donnees valides). Liquidite faible mais mise minime. |
 | Will the highest temperature in Beijing be 9°C on November 29? | NO | $11.02 | 0.65 | $17.07 | 11-29 | Pari cohérent : station ZBAA, date (29/11/2026) et unité (°C) conformes. Prévision de 6,5°C (±1,2°C) rendant 9°C peu probable, edge crédible (13,6%) et mise adaptée à la liquidité. |
 | Will the highest temperature in New York City be between 56-57°F on November 29? | NO | $9.94 | 0.44 | $0.02 | 11-29 | Station KLGA, date et bande [56,57] °F cohérentes avec la prévision (11,7 °C ≈ 53,1 °F). Edge crédible (12,8 %) et prix d'entrée cohérent, sans doublon. |
-| Will the highest temperature in Lucknow be 24°C on December 2? | NO | $9.79 | 0.43 | $8.06 | 12-02 | Pari cohérent. La station VILK, la date et l'unité Celsius correspondent aux règles. L'edge et la liquidité sont crédibles pour ce modèle météo. |
+| Will the highest temperature in Lucknow be 24°C on December 2? | NO | $9.79 | 0.43 | $7.83 | 12-02 | Pari cohérent. La station VILK, la date et l'unité Celsius correspondent aux règles. L'edge et la liquidité sont crédibles pour ce modèle météo. |
 | Will the highest temperature in Amsterdam be 8°C or higher on November 30? | NO | $8.98 | 0.43 | $10.35 | 11-30 | Pari cohérent : station EHAM, unité °C, date et seuil ≥8°C conformes aux règles. Prévision (6,4°C) favorable au NO, edge crédible (7,1%) et mise adaptée à la liquidité. |
