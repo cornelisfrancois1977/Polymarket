@@ -1,5 +1,5 @@
 {
- "cash": 744.4099999999999,
+ "cash": 730.7399999999999,
  "bankroll0": 1000.0,
  "positions": {
   "7387385": {
@@ -279,7 +279,7 @@
    "opened": "2026-12-01",
    "p_final": 0.5595285151456859,
    "edge": 0.11547148485431413,
-   "mark": 0.19999999999999996,
+   "mark": 0.22999999999999998,
    "why": "Param\u00e8tres coh\u00e9rents. Station EGLC, unit\u00e9 Celsius et date cible align\u00e9es. L'\u00e9cart est mod\u00e9r\u00e9 et la liquidit\u00e9 suffisante pour ce petit montant fictif.",
    "family": "weather",
    "audit": "APPROVE",
@@ -298,7 +298,7 @@
    "opened": "2026-12-01",
    "p_final": 0.4945005536038174,
    "edge": 0.060499446396182655,
-   "mark": 0.29000000000000004,
+   "mark": 0.45999999999999996,
    "why": "Param\u00e8tres coh\u00e9rents (station EPWA, unit\u00e9 \u00b0C, date et mod\u00e8le align\u00e9s). Pas d'aberration d\u00e9tect\u00e9e malgr\u00e9 la faible liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -317,7 +317,7 @@
    "opened": "2026-12-02",
    "p_final": 0.2260800768719061,
    "edge": 0.1889199231280938,
-   "mark": 0.61,
+   "mark": 0.45999999999999996,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires pour EDDM, mod\u00e8le probabiliste solide et edge cr\u00e9dible sans ambigu\u00eft\u00e9 sur les r\u00e8gles ou les unit\u00e9s.",
    "family": "weather",
    "audit": "APPROVE",
@@ -336,7 +336,7 @@
    "opened": "2026-12-02",
    "p_final": 0.34440010277140354,
    "edge": 0.0905998972285964,
-   "mark": 0.41000000000000003,
+   "mark": 0.0020000000000000018,
    "why": "Pari coh\u00e9rent : la temp\u00e9rature moyenne pr\u00e9vue (31.4\u00b0C) est inf\u00e9rieure \u00e0 la bande 33\u00b0C, l'\u00e9cart-type est coh\u00e9rent et les r\u00e8gles de la station WSSS sont respect\u00e9es sans ambigu\u00eft\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -355,7 +355,7 @@
    "opened": "2026-12-02",
    "p_final": 0.5165622371910126,
    "edge": 0.05843776280898738,
-   "mark": 0.09999999999999998,
+   "mark": 0.030000000000000027,
    "why": "Pari coh\u00e9rent. La station VILK, la date et l'unit\u00e9 Celsius correspondent aux r\u00e8gles. L'edge et la liquidit\u00e9 sont cr\u00e9dibles pour ce mod\u00e8le m\u00e9t\u00e9o.",
    "family": "weather",
    "audit": "APPROVE",
@@ -393,12 +393,31 @@
    "opened": "2026-12-02",
    "p_final": 0.5426450019979683,
    "edge": 0.052354998002031694,
-   "mark": 0.405,
+   "mark": 0.43999999999999995,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o (station EHAM, source, unit\u00e9 en Celsius) et \u00e9ch\u00e9ance align\u00e9es, \u00e9cart de probabilit\u00e9 cr\u00e9dible et liquidit\u00e9 suffisante pour ce petit montant de test en paper trading.",
    "family": "weather",
    "audit": "APPROVE",
    "srcs": {
     "weather": 0.2943
+   }
+  },
+  "7469224": {
+   "side": "NO",
+   "shares": 29.397849462365592,
+   "cost": 13.67,
+   "entry_price": 0.46499999999999997,
+   "q": "Will the highest temperature in Paris be 9\u00b0C on December 2?",
+   "event": "1482385",
+   "end_ts": 1796212800.0,
+   "opened": "2026-12-02",
+   "p_final": 0.48001967803423456,
+   "edge": 0.05498032196576552,
+   "mark": 0.46499999999999997,
+   "why": "Parametres coherents, station LFPB correcte, echeance immediate, donnees meteo et spread acceptables pour un petit montant de paper-trading.",
+   "family": "weather",
+   "audit": "APPROVE",
+   "srcs": {
+    "weather": 0.3038
    }
   }
  },
@@ -23621,6 +23640,234 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7469555": {
+   "ts": 1796202060.097391,
+   "p_mkt": 0.037,
+   "weather": 0.015130140010235937,
+   "gemini": null,
+   "final": 0.028356269076723933,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 31,
+    "hi": null,
+    "mu_c": 27.900000000000002,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469594": {
+   "ts": 1796202060.097391,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "qingdao",
+    "icao": "ZSQD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": null,
+    "hi": 12,
+    "mu_c": 16.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469598": {
+   "ts": 1796202060.097391,
+   "p_mkt": 0.0005,
+   "weather": 0.006730632478865128,
+   "gemini": null,
+   "final": 0.001773494744835713,
+   "x": null,
+   "wspec": {
+    "city": "qingdao",
+    "icao": "ZSQD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 13,
+    "hi": 13,
+    "mu_c": 16.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469600": {
+   "ts": 1796202060.097391,
+   "p_mkt": 0.0005,
+   "weather": 0.04632398239126845,
+   "gemini": null,
+   "final": 0.0031976778396799834,
+   "x": null,
+   "wspec": {
+    "city": "qingdao",
+    "icao": "ZSQD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 14,
+    "hi": 14,
+    "mu_c": 16.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469602": {
+   "ts": 1796202060.097391,
+   "p_mkt": 0.0005,
+   "weather": 0.16477226184524252,
+   "gemini": null,
+   "final": 0.004860844535016035,
+   "x": null,
+   "wspec": {
+    "city": "qingdao",
+    "icao": "ZSQD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 15,
+    "hi": 15,
+    "mu_c": 16.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469604": {
+   "ts": 1796202060.097391,
+   "p_mkt": 0.994,
+   "weather": 0.3038020489804033,
+   "gemini": null,
+   "final": 0.9653839050996332,
+   "x": null,
+   "wspec": {
+    "city": "qingdao",
+    "icao": "ZSQD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 16,
+    "hi": 16,
+    "mu_c": 16.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469606": {
+   "ts": 1796202060.097391,
+   "p_mkt": 0.0045,
+   "weather": 0.29081653691277665,
+   "gemini": null,
+   "final": 0.01717723400169712,
+   "x": null,
+   "wspec": {
+    "city": "qingdao",
+    "icao": "ZSQD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 17,
+    "hi": 17,
+    "mu_c": 16.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469608": {
+   "ts": 1796202060.097391,
+   "p_mkt": 0.0005,
+   "weather": 0.1445167633550013,
+   "gemini": null,
+   "final": 0.004640833583885249,
+   "x": null,
+   "wspec": {
+    "city": "qingdao",
+    "icao": "ZSQD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 18,
+    "hi": 18,
+    "mu_c": 16.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469609": {
+   "ts": 1796202060.097391,
+   "p_mkt": 0.0005,
+   "weather": 0.03721371360619674,
+   "gemini": null,
+   "final": 0.0029864630637744193,
+   "x": null,
+   "wspec": {
+    "city": "qingdao",
+    "icao": "ZSQD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 19,
+    "hi": 19,
+    "mu_c": 16.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469610": {
+   "ts": 1796202060.097391,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "qingdao",
+    "icao": "ZSQD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 20,
+    "hi": 20,
+    "mu_c": 16.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469611": {
+   "ts": 1796202060.097391,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "qingdao",
+    "icao": "ZSQD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 21,
+    "hi": 21,
+    "mu_c": 16.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469612": {
+   "ts": 1796202060.097391,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "qingdao",
+    "icao": "ZSQD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 22,
+    "hi": null,
+    "mu_c": 16.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -23773,6 +24020,12 @@
    "equity": 967.64,
    "cash": 744.41,
    "open": 21
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 963.86,
+   "cash": 730.74,
+   "open": 22
   }
  ],
  "eval": {
@@ -24135,6 +24388,20 @@
    "edge": 0.0524,
    "comment": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o (station EHAM, source, unit\u00e9 en Celsius) et \u00e9ch\u00e9ance align\u00e9es, \u00e9cart de probabilit\u00e9 cr\u00e9dible et liquidit\u00e9 suffisante pour ce petit montant de test en paper trading.",
    "family": "weather"
+  },
+  {
+   "ts": 1796202192.390169,
+   "kind": "open",
+   "id": "7469224",
+   "q": "Will the highest temperature in Paris be 9\u00b0C on December 2?",
+   "side": "NO",
+   "stake": 13.67,
+   "price": 0.465,
+   "p_side": 0.52,
+   "p_mkt_side": 0.44,
+   "edge": 0.055,
+   "comment": "Parametres coherents, station LFPB correcte, echeance immediate, donnees meteo et spread acceptables pour un petit montant de paper-trading.",
+   "family": "weather"
   }
  ],
  "vetoes_open": {
@@ -24258,7 +24525,7 @@
    }
   },
   "2026-12-02": {
-   "equity": 967.64,
+   "equity": 963.86,
    "skill": {
     "stat": null,
     "ml": null,
