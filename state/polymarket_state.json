@@ -298,7 +298,7 @@
    "opened": "2026-12-01",
    "p_final": 0.4945005536038174,
    "edge": 0.060499446396182655,
-   "mark": 0.0040000000000000036,
+   "mark": 0.0,
    "why": "Param\u00e8tres coh\u00e9rents (station EPWA, unit\u00e9 \u00b0C, date et mod\u00e8le align\u00e9s). Pas d'aberration d\u00e9tect\u00e9e malgr\u00e9 la faible liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -393,7 +393,7 @@
    "opened": "2026-12-02",
    "p_final": 0.5426450019979683,
    "edge": 0.052354998002031694,
-   "mark": 0.31000000000000005,
+   "mark": 0.43000000000000005,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o (station EHAM, source, unit\u00e9 en Celsius) et \u00e9ch\u00e9ance align\u00e9es, \u00e9cart de probabilit\u00e9 cr\u00e9dible et liquidit\u00e9 suffisante pour ce petit montant de test en paper trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -412,7 +412,7 @@
    "opened": "2026-12-02",
    "p_final": 0.48001967803423456,
    "edge": 0.05498032196576552,
-   "mark": 0.15000000000000002,
+   "mark": 0.13,
    "why": "Parametres coherents, station LFPB correcte, echeance immediate, donnees meteo et spread acceptables pour un petit montant de paper-trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -24550,6 +24550,12 @@
    "equity": 938.14,
    "cash": 723.34,
    "open": 23
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 940.18,
+   "cash": 723.34,
+   "open": 23
   }
  ],
  "eval": {
@@ -25063,7 +25069,7 @@
    }
   },
   "2026-12-02": {
-   "equity": 938.14,
+   "equity": 940.18,
    "skill": {
     "stat": null,
     "ml": null,
