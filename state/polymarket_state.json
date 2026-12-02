@@ -279,7 +279,7 @@
    "opened": "2026-12-01",
    "p_final": 0.5595285151456859,
    "edge": 0.11547148485431413,
-   "mark": 0.22999999999999998,
+   "mark": 0.24,
    "why": "Param\u00e8tres coh\u00e9rents. Station EGLC, unit\u00e9 Celsius et date cible align\u00e9es. L'\u00e9cart est mod\u00e9r\u00e9 et la liquidit\u00e9 suffisante pour ce petit montant fictif.",
    "family": "weather",
    "audit": "APPROVE",
@@ -317,7 +317,7 @@
    "opened": "2026-12-02",
    "p_final": 0.2260800768719061,
    "edge": 0.1889199231280938,
-   "mark": 0.45999999999999996,
+   "mark": 0.52,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires pour EDDM, mod\u00e8le probabiliste solide et edge cr\u00e9dible sans ambigu\u00eft\u00e9 sur les r\u00e8gles ou les unit\u00e9s.",
    "family": "weather",
    "audit": "APPROVE",
@@ -336,7 +336,7 @@
    "opened": "2026-12-02",
    "p_final": 0.34440010277140354,
    "edge": 0.0905998972285964,
-   "mark": 0.0020000000000000018,
+   "mark": 0.0,
    "why": "Pari coh\u00e9rent : la temp\u00e9rature moyenne pr\u00e9vue (31.4\u00b0C) est inf\u00e9rieure \u00e0 la bande 33\u00b0C, l'\u00e9cart-type est coh\u00e9rent et les r\u00e8gles de la station WSSS sont respect\u00e9es sans ambigu\u00eft\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -355,7 +355,7 @@
    "opened": "2026-12-02",
    "p_final": 0.5165622371910126,
    "edge": 0.05843776280898738,
-   "mark": 0.030000000000000027,
+   "mark": 0.0030000000000000027,
    "why": "Pari coh\u00e9rent. La station VILK, la date et l'unit\u00e9 Celsius correspondent aux r\u00e8gles. L'edge et la liquidit\u00e9 sont cr\u00e9dibles pour ce mod\u00e8le m\u00e9t\u00e9o.",
    "family": "weather",
    "audit": "APPROVE",
@@ -393,7 +393,7 @@
    "opened": "2026-12-02",
    "p_final": 0.5426450019979683,
    "edge": 0.052354998002031694,
-   "mark": 0.43999999999999995,
+   "mark": 0.27,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o (station EHAM, source, unit\u00e9 en Celsius) et \u00e9ch\u00e9ance align\u00e9es, \u00e9cart de probabilit\u00e9 cr\u00e9dible et liquidit\u00e9 suffisante pour ce petit montant de test en paper trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -412,7 +412,7 @@
    "opened": "2026-12-02",
    "p_final": 0.48001967803423456,
    "edge": 0.05498032196576552,
-   "mark": 0.46499999999999997,
+   "mark": 0.49,
    "why": "Parametres coherents, station LFPB correcte, echeance immediate, donnees meteo et spread acceptables pour un petit montant de paper-trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -23868,6 +23868,424 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7469617": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": null,
+    "hi": 25,
+    "mu_c": 29.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469619": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.015763706183811454,
+   "gemini": null,
+   "final": 0.002294426992022776,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 26,
+    "hi": 26,
+    "mu_c": 29.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469621": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.08328251468038667,
+   "gemini": null,
+   "final": 0.0038558651315936912,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 27,
+    "hi": 27,
+    "mu_c": 29.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469623": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.22769674729038486,
+   "gemini": null,
+   "final": 0.005480098006974015,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 28,
+    "hi": 28,
+    "mu_c": 29.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469625": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.32296018577937685,
+   "gemini": null,
+   "final": 0.006325700834313134,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 29,
+    "hi": 29,
+    "mu_c": 29.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469627": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.957,
+   "weather": 0.23786736970904088,
+   "gemini": null,
+   "final": 0.86086584751124,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 30,
+    "hi": 30,
+    "mu_c": 29.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469629": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0265,
+   "weather": 0.09089911347992119,
+   "gemini": null,
+   "final": 0.03866311304685072,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 31,
+    "hi": 31,
+    "mu_c": 29.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469631": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0015,
+   "weather": 0.01797965947979341,
+   "gemini": null,
+   "final": 0.0031705847876560044,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 32,
+    "hi": 32,
+    "mu_c": 29.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469632": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 33,
+    "hi": 33,
+    "mu_c": 29.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469633": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 34,
+    "hi": 34,
+    "mu_c": 29.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469634": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 35,
+    "hi": null,
+    "mu_c": 29.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469639": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "manila",
+    "icao": "RPLL",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": null,
+    "hi": 27,
+    "mu_c": 31.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469641": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.006730632478865128,
+   "gemini": null,
+   "final": 0.001773494744835713,
+   "x": null,
+   "wspec": {
+    "city": "manila",
+    "icao": "RPLL",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 28,
+    "hi": 28,
+    "mu_c": 31.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469643": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.04632398239126845,
+   "gemini": null,
+   "final": 0.0031976778396799834,
+   "x": null,
+   "wspec": {
+    "city": "manila",
+    "icao": "RPLL",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 29,
+    "hi": 29,
+    "mu_c": 31.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469645": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.16477226184524252,
+   "gemini": null,
+   "final": 0.004860844535016035,
+   "x": null,
+   "wspec": {
+    "city": "manila",
+    "icao": "RPLL",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 30,
+    "hi": 30,
+    "mu_c": 31.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469647": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.3038020489804033,
+   "gemini": null,
+   "final": 0.006159962018980019,
+   "x": null,
+   "wspec": {
+    "city": "manila",
+    "icao": "RPLL",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 31,
+    "hi": 31,
+    "mu_c": 31.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469649": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.29081653691277665,
+   "gemini": null,
+   "final": 0.006046836529964049,
+   "x": null,
+   "wspec": {
+    "city": "manila",
+    "icao": "RPLL",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 32,
+    "hi": 32,
+    "mu_c": 31.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469651": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.9995,
+   "weather": 0.1445167633550013,
+   "gemini": null,
+   "final": 0.9866295428356464,
+   "x": null,
+   "wspec": {
+    "city": "manila",
+    "icao": "RPLL",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 33,
+    "hi": 33,
+    "mu_c": 31.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469653": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.03721371360619674,
+   "gemini": null,
+   "final": 0.0029864630637744193,
+   "x": null,
+   "wspec": {
+    "city": "manila",
+    "icao": "RPLL",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 34,
+    "hi": 34,
+    "mu_c": 31.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469654": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "manila",
+    "icao": "RPLL",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 35,
+    "hi": 35,
+    "mu_c": 31.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469655": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "manila",
+    "icao": "RPLL",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 36,
+    "hi": 36,
+    "mu_c": 31.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469656": {
+   "ts": 1796205657.111348,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "manila",
+    "icao": "RPLL",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 37,
+    "hi": null,
+    "mu_c": 31.433333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -24024,6 +24442,12 @@
   {
    "date": "2026-12-02",
    "equity": 963.86,
+   "cash": 730.74,
+   "open": 22
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 961.72,
    "cash": 730.74,
    "open": 22
   }
@@ -24525,7 +24949,7 @@
    }
   },
   "2026-12-02": {
-   "equity": 963.86,
+   "equity": 961.72,
    "skill": {
     "stat": null,
     "ml": null,
