@@ -279,7 +279,7 @@
    "opened": "2026-12-01",
    "p_final": 0.5595285151456859,
    "edge": 0.11547148485431413,
-   "mark": 0.32499999999999996,
+   "mark": 0.24,
    "why": "Param\u00e8tres coh\u00e9rents. Station EGLC, unit\u00e9 Celsius et date cible align\u00e9es. L'\u00e9cart est mod\u00e9r\u00e9 et la liquidit\u00e9 suffisante pour ce petit montant fictif.",
    "family": "weather",
    "audit": "APPROVE",
@@ -298,7 +298,7 @@
    "opened": "2026-12-01",
    "p_final": 0.4945005536038174,
    "edge": 0.060499446396182655,
-   "mark": 0.44499999999999995,
+   "mark": 0.4,
    "why": "Param\u00e8tres coh\u00e9rents (station EPWA, unit\u00e9 \u00b0C, date et mod\u00e8le align\u00e9s). Pas d'aberration d\u00e9tect\u00e9e malgr\u00e9 la faible liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -18644,6 +18644,12 @@
    "equity": 989.07,
    "cash": 785.83,
    "open": 16
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 985.02,
+   "cash": 785.83,
+   "open": 16
   }
  ],
  "eval": {
@@ -18662,7 +18668,7 @@
   "ml": "logit",
   "n_rows": 1336,
   "n_markets": 536,
-  "date": "2026-12-01"
+  "date": "2026-12-02"
  },
  "journal": [
   {
@@ -19001,6 +19007,29 @@
   },
   "2026-12-01": {
    "equity": 989.07,
+   "skill": {
+    "stat": null,
+    "ml": null,
+    "weather": null,
+    "gemini": null,
+    "final": null
+   },
+   "n": {
+    "stat": 0,
+    "ml": 0,
+    "weather": 0,
+    "gemini": 0,
+    "final": 0
+   },
+   "w": {
+    "stat": 0.0,
+    "ml": 0.0,
+    "gemini": 0.0,
+    "weather": 0.3
+   }
+  },
+  "2026-12-02": {
+   "equity": 985.02,
    "skill": {
     "stat": null,
     "ml": null,
