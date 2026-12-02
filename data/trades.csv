@@ -19,3 +19,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-02T02:01:56+00:00,open,7469337,Will the highest temperature in Singapore be 33°C on December 2?,NO,9.2743,0.565,,0.3444,0.0906
 2026-12-02T03:01:53+00:00,open,7469269,Will the highest temperature in Lucknow be 24°C on December 2?,NO,23.0353,0.425,,0.5166,0.0584
 2026-12-02T05:01:51+00:00,open,7469414,Will the highest temperature in Wuhan be 18°C on December 2?,NO,21.5849,0.265,,0.5189,0.2161
+2026-12-02T08:03:12+00:00,open,7469489,Will the highest temperature in Amsterdam be 10°C on December 2?,NO,22.4198,0.405,,0.5426,0.0524
