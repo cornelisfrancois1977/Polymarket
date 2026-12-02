@@ -1,5 +1,5 @@
 {
- "cash": 768.9999999999999,
+ "cash": 759.2099999999999,
  "bankroll0": 1000.0,
  "positions": {
   "7387385": {
@@ -279,7 +279,7 @@
    "opened": "2026-12-01",
    "p_final": 0.5595285151456859,
    "edge": 0.11547148485431413,
-   "mark": 0.24,
+   "mark": 0.25,
    "why": "Param\u00e8tres coh\u00e9rents. Station EGLC, unit\u00e9 Celsius et date cible align\u00e9es. L'\u00e9cart est mod\u00e9r\u00e9 et la liquidit\u00e9 suffisante pour ce petit montant fictif.",
    "family": "weather",
    "audit": "APPROVE",
@@ -298,7 +298,7 @@
    "opened": "2026-12-01",
    "p_final": 0.4945005536038174,
    "edge": 0.060499446396182655,
-   "mark": 0.35,
+   "mark": 0.33999999999999997,
    "why": "Param\u00e8tres coh\u00e9rents (station EPWA, unit\u00e9 \u00b0C, date et mod\u00e8le align\u00e9s). Pas d'aberration d\u00e9tect\u00e9e malgr\u00e9 la faible liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -317,7 +317,7 @@
    "opened": "2026-12-02",
    "p_final": 0.2260800768719061,
    "edge": 0.1889199231280938,
-   "mark": 0.5850000000000001,
+   "mark": 0.55,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires pour EDDM, mod\u00e8le probabiliste solide et edge cr\u00e9dible sans ambigu\u00eft\u00e9 sur les r\u00e8gles ou les unit\u00e9s.",
    "family": "weather",
    "audit": "APPROVE",
@@ -336,12 +336,31 @@
    "opened": "2026-12-02",
    "p_final": 0.34440010277140354,
    "edge": 0.0905998972285964,
-   "mark": 0.5650000000000001,
+   "mark": 0.15000000000000002,
    "why": "Pari coh\u00e9rent : la temp\u00e9rature moyenne pr\u00e9vue (31.4\u00b0C) est inf\u00e9rieure \u00e0 la bande 33\u00b0C, l'\u00e9cart-type est coh\u00e9rent et les r\u00e8gles de la station WSSS sont respect\u00e9es sans ambigu\u00eft\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
    "srcs": {
     "weather": 0.1396
+   }
+  },
+  "7469269": {
+   "side": "NO",
+   "shares": 23.035294117647055,
+   "cost": 9.79,
+   "entry_price": 0.42500000000000004,
+   "q": "Will the highest temperature in Lucknow be 24\u00b0C on December 2?",
+   "event": "1482389",
+   "end_ts": 1796212800.0,
+   "opened": "2026-12-02",
+   "p_final": 0.5165622371910126,
+   "edge": 0.05843776280898738,
+   "mark": 0.42500000000000004,
+   "why": "Pari coh\u00e9rent. La station VILK, la date et l'unit\u00e9 Celsius correspondent aux r\u00e8gles. L'edge et la liquidit\u00e9 sont cr\u00e9dibles pour ce mod\u00e8le m\u00e9t\u00e9o.",
+   "family": "weather",
+   "audit": "APPROVE",
+   "srcs": {
+    "weather": 0.3156
    }
   }
  },
@@ -20315,6 +20334,348 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7469353": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.0325,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.018643757170147223,
+   "x": null,
+   "wspec": {
+    "city": "madrid",
+    "icao": "LEMD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": null,
+    "hi": 6,
+    "mu_c": 9.799999999999999,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469354": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.0705,
+   "weather": 0.02466038305795587,
+   "gemini": null,
+   "final": 0.05173005927726952,
+   "x": null,
+   "wspec": {
+    "city": "madrid",
+    "icao": "LEMD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 7,
+    "hi": 7,
+    "mu_c": 9.799999999999999,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469355": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.1105,
+   "weather": 0.11169010115661188,
+   "gemini": null,
+   "final": 0.11085585949619804,
+   "x": null,
+   "wspec": {
+    "city": "madrid",
+    "icao": "LEMD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 8,
+    "hi": 8,
+    "mu_c": 9.799999999999999,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469358": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.155,
+   "weather": 0.20154426005488812,
+   "gemini": null,
+   "final": 0.16796215849329516,
+   "x": null,
+   "wspec": {
+    "city": "madrid",
+    "icao": "LEMD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 11,
+    "hi": 11,
+    "mu_c": 9.799999999999999,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469359": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.06,
+   "weather": 0.06606573088977263,
+   "gemini": null,
+   "final": 0.06176280391589061,
+   "x": null,
+   "wspec": {
+    "city": "madrid",
+    "icao": "LEMD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 12,
+    "hi": 12,
+    "mu_c": 9.799999999999999,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469360": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.0235,
+   "weather": 0.011200993990752028,
+   "gemini": null,
+   "final": 0.01883491133579313,
+   "x": null,
+   "wspec": {
+    "city": "madrid",
+    "icao": "LEMD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 13,
+    "hi": 13,
+    "mu_c": 9.799999999999999,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469361": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.002,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.002633470663631819,
+   "x": null,
+   "wspec": {
+    "city": "madrid",
+    "icao": "LEMD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 14,
+    "hi": 14,
+    "mu_c": 9.799999999999999,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469362": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.0015,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.0021534167388035015,
+   "x": null,
+   "wspec": {
+    "city": "madrid",
+    "icao": "LEMD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 15,
+    "hi": 15,
+    "mu_c": 9.799999999999999,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469363": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.0015,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.0021534167388035015,
+   "x": null,
+   "wspec": {
+    "city": "madrid",
+    "icao": "LEMD",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 16,
+    "hi": null,
+    "mu_c": 9.799999999999999,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469364": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": null,
+    "hi": 24,
+    "mu_c": 28.5,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469365": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.0005,
+   "weather": 0.005780604992579319,
+   "gemini": null,
+   "final": 0.0016940068236085428,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 25,
+    "hi": 25,
+    "mu_c": 28.5,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469366": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.0005,
+   "weather": 0.041580686947038537,
+   "gemini": null,
+   "final": 0.003091436398039644,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 26,
+    "hi": 26,
+    "mu_c": 28.5,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469367": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.0005,
+   "weather": 0.15453802869082833,
+   "gemini": null,
+   "final": 0.00475136218725431,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 27,
+    "hi": 27,
+    "mu_c": 28.5,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469369": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.009,
+   "weather": 0.29767161903635697,
+   "gemini": null,
+   "final": 0.027961522708858745,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 28,
+    "hi": 28,
+    "mu_c": 28.5,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469370": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.065,
+   "weather": 0.29767161903635697,
+   "gemini": null,
+   "final": 0.10680172363776615,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 29,
+    "hi": 29,
+    "mu_c": 28.5,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469373": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.0495,
+   "weather": 0.0057806049925792635,
+   "gemini": null,
+   "final": 0.026268995832873166,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 32,
+    "hi": 32,
+    "mu_c": 28.5,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469375": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.0055,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.005344992276459206,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 33,
+    "hi": 33,
+    "mu_c": 28.5,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7469376": {
+   "ts": 1796180449.661922,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 34,
+    "hi": null,
+    "mu_c": 28.5,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -20424,6 +20785,12 @@
    "equity": 984.25,
    "cash": 769.0,
    "open": 18
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 979.95,
+   "cash": 759.21,
+   "open": 19
   }
  ],
  "eval": {
@@ -20732,6 +21099,20 @@
    "edge": 0.0823,
    "comment": "Date cible au 2 d\u00e9cembre 2026 est incoh\u00e9rente (dans le futur lointain), erreur probable sur l'ann\u00e9e de l'\u00e9v\u00e9nement m\u00e9t\u00e9o.",
    "family": "weather"
+  },
+  {
+   "ts": 1796180513.436057,
+   "kind": "open",
+   "id": "7469269",
+   "q": "Will the highest temperature in Lucknow be 24\u00b0C on December 2?",
+   "side": "NO",
+   "stake": 9.79,
+   "price": 0.425,
+   "p_side": 0.4834,
+   "p_mkt_side": 0.395,
+   "edge": 0.0584,
+   "comment": "Pari coh\u00e9rent. La station VILK, la date et l'unit\u00e9 Celsius correspondent aux r\u00e8gles. L'edge et la liquidit\u00e9 sont cr\u00e9dibles pour ce mod\u00e8le m\u00e9t\u00e9o.",
+   "family": "weather"
   }
  ],
  "vetoes_open": {
@@ -20849,7 +21230,7 @@
    }
   },
   "2026-12-02": {
-   "equity": 984.25,
+   "equity": 979.95,
    "skill": {
     "stat": null,
     "ml": null,

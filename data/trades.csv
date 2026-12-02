@@ -17,3 +17,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-01T23:35:41+00:00,open,7469038,Will the highest temperature in Warsaw be 0°C on December 2?,NO,15.3708,0.445,,0.4945,0.0605
 2026-12-02T02:01:55+00:00,open,7469282,Will the highest temperature in Munich be 0°C on December 2?,NO,19.812,0.585,,0.2261,0.1889
 2026-12-02T02:01:56+00:00,open,7469337,Will the highest temperature in Singapore be 33°C on December 2?,NO,9.2743,0.565,,0.3444,0.0906
+2026-12-02T03:01:53+00:00,open,7469269,Will the highest temperature in Lucknow be 24°C on December 2?,NO,23.0353,0.425,,0.5166,0.0584
