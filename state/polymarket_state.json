@@ -393,7 +393,7 @@
    "opened": "2026-12-02",
    "p_final": 0.5426450019979683,
    "edge": 0.052354998002031694,
-   "mark": 0.94,
+   "mark": 0.9410000000000001,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o (station EHAM, source, unit\u00e9 en Celsius) et \u00e9ch\u00e9ance align\u00e9es, \u00e9cart de probabilit\u00e9 cr\u00e9dible et liquidit\u00e9 suffisante pour ce petit montant de test en paper trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -412,7 +412,7 @@
    "opened": "2026-12-02",
    "p_final": 0.48001967803423456,
    "edge": 0.05498032196576552,
-   "mark": 0.0020000000000000018,
+   "mark": 0.0010000000000000009,
    "why": "Parametres coherents, station LFPB correcte, echeance immediate, donnees meteo et spread acceptables pour un petit montant de paper-trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -26319,6 +26319,139 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7471105": {
+   "ts": 1796245257.074955,
+   "p_mkt": 0.9585,
+   "weather": 0.3456285446976174,
+   "gemini": null,
+   "final": 0.8814548764740587,
+   "x": null,
+   "wspec": {
+    "city": "atlanta",
+    "icao": "KATL",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 62,
+    "hi": 63,
+    "mu_c": 16.633333333333336,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7471142": {
+   "ts": 1796245257.074955,
+   "p_mkt": 0.065,
+   "weather": 0.28491741066848153,
+   "gemini": null,
+   "final": 0.10504627084140515,
+   "x": null,
+   "wspec": {
+    "city": "austin",
+    "icao": "KAUS",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 78,
+    "hi": 79,
+    "mu_c": 25.0,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7472560": {
+   "ts": 1796245257.074955,
+   "p_mkt": 0.885,
+   "weather": 0.29491302668775576,
+   "gemini": null,
+   "final": 0.7625962876112093,
+   "x": null,
+   "wspec": {
+    "city": "seattle",
+    "icao": "KSEA",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 48,
+    "hi": 49,
+    "mu_c": 8.4,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7472568": {
+   "ts": 1796245257.074955,
+   "p_mkt": 0.0005,
+   "weather": 0.10494254935964414,
+   "gemini": null,
+   "final": 0.004161246002358572,
+   "x": null,
+   "wspec": {
+    "city": "denver",
+    "icao": "KDEN",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 52,
+    "hi": 53,
+    "mu_c": 13.333333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7472569": {
+   "ts": 1796245257.074955,
+   "p_mkt": 0.865,
+   "weather": 0.2849174106684815,
+   "gemini": null,
+   "final": 0.7357818721551286,
+   "x": null,
+   "wspec": {
+    "city": "denver",
+    "icao": "KDEN",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 54,
+    "hi": 55,
+    "mu_c": 13.333333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7472580": {
+   "ts": 1796245257.074955,
+   "p_mkt": 0.0005,
+   "weather": 0.32145970677152036,
+   "gemini": null,
+   "final": 0.006312758026812509,
+   "x": null,
+   "wspec": {
+    "city": "los angeles",
+    "icao": "KLAX",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 66,
+    "hi": 67,
+    "mu_c": 19.733333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7472581": {
+   "ts": 1796245257.074955,
+   "p_mkt": 0.95,
+   "weather": 0.32403518805740356,
+   "gemini": null,
+   "final": 0.8630102678328913,
+   "x": null,
+   "wspec": {
+    "city": "los angeles",
+    "icao": "KLAX",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 68,
+    "hi": 69,
+    "mu_c": 19.733333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -26542,6 +26675,12 @@
   {
    "date": "2026-12-02",
    "equity": 947.81,
+   "cash": 723.34,
+   "open": 23
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 947.8,
    "cash": 723.34,
    "open": 23
   }
@@ -27075,7 +27214,7 @@
    }
   },
   "2026-12-02": {
-   "equity": 947.81,
+   "equity": 947.8,
    "skill": {
     "stat": null,
     "ml": null,
