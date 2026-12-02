@@ -279,7 +279,7 @@
    "opened": "2026-12-01",
    "p_final": 0.5595285151456859,
    "edge": 0.11547148485431413,
-   "mark": 0.020000000000000018,
+   "mark": 0.0010000000000000009,
    "why": "Param\u00e8tres coh\u00e9rents. Station EGLC, unit\u00e9 Celsius et date cible align\u00e9es. L'\u00e9cart est mod\u00e9r\u00e9 et la liquidit\u00e9 suffisante pour ce petit montant fictif.",
    "family": "weather",
    "audit": "APPROVE",
@@ -298,7 +298,7 @@
    "opened": "2026-12-01",
    "p_final": 0.4945005536038174,
    "edge": 0.060499446396182655,
-   "mark": 0.18000000000000005,
+   "mark": 0.007000000000000006,
    "why": "Param\u00e8tres coh\u00e9rents (station EPWA, unit\u00e9 \u00b0C, date et mod\u00e8le align\u00e9s). Pas d'aberration d\u00e9tect\u00e9e malgr\u00e9 la faible liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -317,7 +317,7 @@
    "opened": "2026-12-02",
    "p_final": 0.2260800768719061,
    "edge": 0.1889199231280938,
-   "mark": 0.22999999999999998,
+   "mark": 0.040000000000000036,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires pour EDDM, mod\u00e8le probabiliste solide et edge cr\u00e9dible sans ambigu\u00eft\u00e9 sur les r\u00e8gles ou les unit\u00e9s.",
    "family": "weather",
    "audit": "APPROVE",
@@ -355,7 +355,7 @@
    "opened": "2026-12-02",
    "p_final": 0.5165622371910126,
    "edge": 0.05843776280898738,
-   "mark": 0.0010000000000000009,
+   "mark": 0.0,
    "why": "Pari coh\u00e9rent. La station VILK, la date et l'unit\u00e9 Celsius correspondent aux r\u00e8gles. L'edge et la liquidit\u00e9 sont cr\u00e9dibles pour ce mod\u00e8le m\u00e9t\u00e9o.",
    "family": "weather",
    "audit": "APPROVE",
@@ -393,7 +393,7 @@
    "opened": "2026-12-02",
    "p_final": 0.5426450019979683,
    "edge": 0.052354998002031694,
-   "mark": 0.31999999999999995,
+   "mark": 0.36,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o (station EHAM, source, unit\u00e9 en Celsius) et \u00e9ch\u00e9ance align\u00e9es, \u00e9cart de probabilit\u00e9 cr\u00e9dible et liquidit\u00e9 suffisante pour ce petit montant de test en paper trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -412,7 +412,7 @@
    "opened": "2026-12-02",
    "p_final": 0.48001967803423456,
    "edge": 0.05498032196576552,
-   "mark": 0.31999999999999995,
+   "mark": 0.18000000000000005,
    "why": "Parametres coherents, station LFPB correcte, echeance immediate, donnees meteo et spread acceptables pour un petit montant de paper-trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -431,7 +431,7 @@
    "opened": "2026-12-02",
    "p_final": 0.7491738252870143,
    "edge": 0.05582617471298579,
-   "mark": 0.06000000000000005,
+   "mark": 0.0,
    "why": "Param\u00e8tres coh\u00e9rents, source m\u00e9t\u00e9o LIMC claire, \u00e9ch\u00e9ance tr\u00e8s proche et edge plausible par rapport au spread et \u00e0 la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -24519,6 +24519,12 @@
    "equity": 933.88,
    "cash": 723.34,
    "open": 23
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 921.19,
+   "cash": 723.34,
+   "open": 23
   }
  ],
  "eval": {
@@ -25032,7 +25038,7 @@
    }
   },
   "2026-12-02": {
-   "equity": 933.88,
+   "equity": 921.19,
    "skill": {
     "stat": null,
     "ml": null,
