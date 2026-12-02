@@ -393,7 +393,7 @@
    "opened": "2026-12-02",
    "p_final": 0.5426450019979683,
    "edge": 0.052354998002031694,
-   "mark": 0.94,
+   "mark": 0.986,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o (station EHAM, source, unit\u00e9 en Celsius) et \u00e9ch\u00e9ance align\u00e9es, \u00e9cart de probabilit\u00e9 cr\u00e9dible et liquidit\u00e9 suffisante pour ce petit montant de test en paper trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -25787,6 +25787,25 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7469453": {
+   "ts": 1796234464.464401,
+   "p_mkt": 0.9935,
+   "weather": 0.3038020489804033,
+   "gemini": null,
+   "final": 0.963449493057838,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": -4,
+    "hi": -4,
+    "mu_c": -3.5666666666666664,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -25992,6 +26011,12 @@
   {
    "date": "2026-12-02",
    "equity": 947.98,
+   "cash": 723.34,
+   "open": 23
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 949.02,
    "cash": 723.34,
    "open": 23
   }
@@ -26525,7 +26550,7 @@
    }
   },
   "2026-12-02": {
-   "equity": 947.98,
+   "equity": 949.02,
    "skill": {
     "stat": null,
     "ml": null,
