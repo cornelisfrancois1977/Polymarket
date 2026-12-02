@@ -336,7 +336,7 @@
    "opened": "2026-12-02",
    "p_final": 0.34440010277140354,
    "edge": 0.0905998972285964,
-   "mark": 0.29000000000000004,
+   "mark": 0.30000000000000004,
    "why": "Pari coh\u00e9rent : la temp\u00e9rature moyenne pr\u00e9vue (31.4\u00b0C) est inf\u00e9rieure \u00e0 la bande 33\u00b0C, l'\u00e9cart-type est coh\u00e9rent et les r\u00e8gles de la station WSSS sont respect\u00e9es sans ambigu\u00eft\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -21311,6 +21311,12 @@
    "equity": 979.12,
    "cash": 759.21,
    "open": 19
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 979.22,
+   "cash": 759.21,
+   "open": 19
   }
  ],
  "eval": {
@@ -21768,7 +21774,7 @@
    }
   },
   "2026-12-02": {
-   "equity": 979.12,
+   "equity": 979.22,
    "skill": {
     "stat": null,
     "ml": null,
