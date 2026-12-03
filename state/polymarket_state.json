@@ -450,7 +450,7 @@
    "opened": "2026-12-03",
    "p_final": 0.5903518677769172,
    "edge": 0.08464813222308287,
-   "mark": 0.22999999999999998,
+   "mark": 0.21999999999999997,
    "why": "Param\u00e8tres coh\u00e9rents (station EGLC, unit\u00e9s \u00b0C, date valide). Mod\u00e8le bien calibr\u00e9 sans aberration manifeste de probabilit\u00e9 ou de liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -469,7 +469,7 @@
    "opened": "2026-12-03",
    "p_final": 0.4612810146308569,
    "edge": 0.06371898536914311,
-   "mark": 0.41000000000000003,
+   "mark": 0.27,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes avec la station EPWA, source officielle claire et edge raisonnable pour la liquidit\u00e9 disponible.",
    "family": "weather",
    "audit": "APPROVE",
@@ -488,7 +488,7 @@
    "opened": "2026-12-03",
    "p_final": 0.13304478527923502,
    "edge": 0.151955214720765,
-   "mark": 0.6799999999999999,
+   "mark": 0.41000000000000003,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires, station LFPB correcte, \u00e9cart (edge) plausible avec la liquidit\u00e9. Pas d'aberration d\u00e9tect\u00e9e.",
    "family": "weather",
    "audit": "APPROVE",
@@ -526,7 +526,7 @@
    "opened": "2026-12-03",
    "p_final": 0.31816423895538326,
    "edge": 0.1368357610446167,
-   "mark": 0.050000000000000044,
+   "mark": 0.06000000000000005,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o (EDDM) align\u00e9es, probabilit\u00e9 et edge plausibles, liquidit\u00e9 faible mais mise modeste adapt\u00e9e au paper trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -33558,6 +33558,215 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7495470": {
+   "ts": 1796299257.240632,
+   "p_mkt": 0.9,
+   "weather": 0.18041790410115932,
+   "gemini": null,
+   "final": 0.7472504994269548,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 30,
+    "hi": 30,
+    "mu_c": 28.666666666666668,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495471": {
+   "ts": 1796299257.240632,
+   "p_mkt": 0.068,
+   "weather": 0.054173725426421404,
+   "gemini": null,
+   "final": 0.06354004381028432,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 31,
+    "hi": 31,
+    "mu_c": 28.666666666666668,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495472": {
+   "ts": 1796299257.240632,
+   "p_mkt": 0.0355,
+   "weather": 0.008409634073572647,
+   "gemini": null,
+   "final": 0.023147844902222724,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 32,
+    "hi": 32,
+    "mu_c": 28.666666666666668,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495483": {
+   "ts": 1796299257.240632,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": null,
+    "hi": 17,
+    "mu_c": 21.96666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495485": {
+   "ts": 1796299257.240632,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 18,
+    "hi": 18,
+    "mu_c": 21.96666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495487": {
+   "ts": 1796299257.240632,
+   "p_mkt": 0.0005,
+   "weather": 0.017979659479793353,
+   "gemini": null,
+   "final": 0.002388163438659892,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 19,
+    "hi": 19,
+    "mu_c": 21.96666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495489": {
+   "ts": 1796299257.240632,
+   "p_mkt": 0.0005,
+   "weather": 0.09089911347992125,
+   "gemini": null,
+   "final": 0.003967909507632629,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 20,
+    "hi": 20,
+    "mu_c": 21.96666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495491": {
+   "ts": 1796299257.240632,
+   "p_mkt": 0.0005,
+   "weather": 0.23786736970904088,
+   "gemini": null,
+   "final": 0.005574012237757975,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 21,
+    "hi": 21,
+    "mu_c": 21.96666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495494": {
+   "ts": 1796299257.240632,
+   "p_mkt": 0.034,
+   "weather": 0.08328251468038661,
+   "gemini": null,
+   "final": 0.044688104459916785,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 24,
+    "hi": 24,
+    "mu_c": 21.96666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495496": {
+   "ts": 1796299257.240632,
+   "p_mkt": 0.008,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.006948970427545937,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 26,
+    "hi": 26,
+    "mu_c": 21.96666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495497": {
+   "ts": 1796299257.240632,
+   "p_mkt": 0.001,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 27,
+    "hi": null,
+    "mu_c": 21.96666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -33877,6 +34086,12 @@
   {
    "date": "2026-12-03",
    "equity": 929.35,
+   "cash": 671.48,
+   "open": 28
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 919.89,
    "cash": 671.48,
    "open": 28
   }
@@ -34503,7 +34718,7 @@
    }
   },
   "2026-12-03": {
-   "equity": 929.35,
+   "equity": 919.89,
    "skill": {
     "stat": null,
     "ml": null,
