@@ -25,3 +25,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-03T01:02:03+00:00,open,7495145,Will the highest temperature in London be 11°C on December 3?,NO,36.9846,0.325,,0.5904,0.0846
 2026-12-03T01:02:05+00:00,open,7494868,Will the highest temperature in Warsaw be 2°C on December 3?,NO,15.0316,0.475,,0.4613,0.0637
 2026-12-03T03:01:59+00:00,open,7495159,Will the highest temperature in Paris be 12°C on December 3?,NO,26.4336,0.715,,0.133,0.152
+2026-12-03T04:02:03+00:00,open,7495206,Will the highest temperature in Lucknow be 24°C on December 3?,NO,16.6462,0.325,,0.6091,0.0659

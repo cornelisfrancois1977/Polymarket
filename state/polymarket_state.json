@@ -1,5 +1,5 @@
 {
- "cash": 685.28,
+ "cash": 679.87,
  "bankroll0": 1000.0,
  "positions": {
   "7387385": {
@@ -450,7 +450,7 @@
    "opened": "2026-12-03",
    "p_final": 0.5903518677769172,
    "edge": 0.08464813222308287,
-   "mark": 0.28,
+   "mark": 0.27,
    "why": "Param\u00e8tres coh\u00e9rents (station EGLC, unit\u00e9s \u00b0C, date valide). Mod\u00e8le bien calibr\u00e9 sans aberration manifeste de probabilit\u00e9 ou de liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -488,12 +488,31 @@
    "opened": "2026-12-03",
    "p_final": 0.13304478527923502,
    "edge": 0.151955214720765,
-   "mark": 0.715,
+   "mark": 0.69,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires, station LFPB correcte, \u00e9cart (edge) plausible avec la liquidit\u00e9. Pas d'aberration d\u00e9tect\u00e9e.",
    "family": "weather",
    "audit": "APPROVE",
    "srcs": {
     "weather": 0.0138
+   }
+  },
+  "7495206": {
+   "side": "NO",
+   "shares": 16.646153846153847,
+   "cost": 5.41,
+   "entry_price": 0.32499999999999996,
+   "q": "Will the highest temperature in Lucknow be 24\u00b0C on December 3?",
+   "event": "1488102",
+   "end_ts": 1796299200.0,
+   "opened": "2026-12-03",
+   "p_final": 0.6091414887300021,
+   "edge": 0.06585851126999798,
+   "mark": 0.32499999999999996,
+   "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes avec la station VILK, date cible correcte et \u00e9cart de prix exploitable sans aberration apparente.",
+   "family": "weather",
+   "audit": "APPROVE",
+   "srcs": {
+    "weather": 0.3137
    }
   }
  },
@@ -28618,6 +28637,614 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7495180": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.021,
+   "weather": 0.11081180122969675,
+   "gemini": null,
+   "final": 0.03508896766589873,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": null,
+    "hi": 2,
+    "mu_c": 3.966666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495181": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.24,
+   "weather": 0.23786736970904115,
+   "gemini": null,
+   "final": 0.23935883988676623,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 3,
+    "hi": 3,
+    "mu_c": 3.966666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495182": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.465,
+   "weather": 0.3229601857793768,
+   "gemini": null,
+   "final": 0.4206219265249141,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 4,
+    "hi": 4,
+    "mu_c": 3.966666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495184": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0535,
+   "weather": 0.0832825146803865,
+   "gemini": null,
+   "final": 0.06118417529832502,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 6,
+    "hi": 6,
+    "mu_c": 3.966666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495185": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.01,
+   "weather": 0.0157637061838114,
+   "gemini": null,
+   "final": 0.01146607110107039,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 7,
+    "hi": 7,
+    "mu_c": 3.966666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495186": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0045,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.004644534116444714,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 8,
+    "hi": 8,
+    "mu_c": 3.966666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495187": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 9,
+    "hi": 9,
+    "mu_c": 3.966666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495188": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 10,
+    "hi": 10,
+    "mu_c": 3.966666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495189": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 11,
+    "hi": 11,
+    "mu_c": 3.966666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495190": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 12,
+    "hi": null,
+    "mu_c": 3.966666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495191": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": null,
+    "hi": 15,
+    "mu_c": 18.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495192": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0005,
+   "weather": 0.0262111332095033,
+   "gemini": null,
+   "final": 0.002680062716115128,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 16,
+    "hi": 16,
+    "mu_c": 18.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495193": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0005,
+   "weather": 0.11613229831482325,
+   "gemini": null,
+   "final": 0.004305267047526874,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 17,
+    "hi": 17,
+    "mu_c": 18.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495194": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0005,
+   "weather": 0.26648479024828864,
+   "gemini": null,
+   "final": 0.0058323392944491055,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 18,
+    "hi": 18,
+    "mu_c": 18.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495195": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0005,
+   "weather": 0.31736653989322333,
+   "gemini": null,
+   "final": 0.006277422862152444,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 19,
+    "hi": 19,
+    "mu_c": 18.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495196": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0005,
+   "weather": 0.196256014008228,
+   "gemini": null,
+   "final": 0.005180361647768582,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 20,
+    "hi": 20,
+    "mu_c": 18.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495197": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0005,
+   "weather": 0.06293708773942142,
+   "gemini": null,
+   "final": 0.003523001311455193,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 21,
+    "hi": 21,
+    "mu_c": 18.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495198": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.9945,
+   "weather": 0.010437986520669407,
+   "gemini": null,
+   "final": 0.9065907860453797,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 22,
+    "hi": 22,
+    "mu_c": 18.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495199": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0045,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.004644534116444714,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 23,
+    "hi": 23,
+    "mu_c": 18.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495200": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.003,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.0034972031951462186,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 24,
+    "hi": 24,
+    "mu_c": 18.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495201": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.002,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.002633470663631819,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 25,
+    "hi": null,
+    "mu_c": 18.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495202": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.001,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": null,
+    "hi": 20,
+    "mu_c": 24.3,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495203": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0015,
+   "weather": 0.009044343844175351,
+   "gemini": null,
+   "final": 0.0025745275360029027,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 21,
+    "hi": 21,
+    "mu_c": 24.3,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495204": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.007,
+   "weather": 0.05699187264021266,
+   "gemini": null,
+   "final": 0.013252548880840365,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 22,
+    "hi": 22,
+    "mu_c": 24.3,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495205": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.024,
+   "weather": 0.18568533627806472,
+   "gemini": null,
+   "final": 0.045770076082232464,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 23,
+    "hi": 23,
+    "mu_c": 24.3,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495206": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.725,
+   "weather": 0.31369129506398075,
+   "gemini": null,
+   "final": 0.6091414887300021,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 24,
+    "hi": 24,
+    "mu_c": 24.3,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495207": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.23,
+   "weather": 0.2751609134576394,
+   "gemini": null,
+   "final": 0.2429826872593622,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 25,
+    "hi": 25,
+    "mu_c": 24.3,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495208": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0035,
+   "weather": 0.12527874634663982,
+   "gemini": null,
+   "final": 0.010570624242947637,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 26,
+    "hi": 26,
+    "mu_c": 24.3,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495209": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.002,
+   "weather": 0.029546127017227697,
+   "gemini": null,
+   "final": 0.0045125611630493275,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 27,
+    "hi": 27,
+    "mu_c": 24.3,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495210": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 28,
+    "hi": 28,
+    "mu_c": 24.3,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495211": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 29,
+    "hi": 29,
+    "mu_c": 24.3,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495212": {
+   "ts": 1796270455.4614,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 30,
+    "hi": null,
+    "mu_c": 24.3,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -28885,6 +29512,12 @@
    "equity": 945.44,
    "cash": 685.28,
    "open": 26
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 944.41,
+   "cash": 679.87,
+   "open": 27
   }
  ],
  "eval": {
@@ -29329,6 +29962,20 @@
    "edge": 0.152,
    "comment": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires, station LFPB correcte, \u00e9cart (edge) plausible avec la liquidit\u00e9. Pas d'aberration d\u00e9tect\u00e9e.",
    "family": "weather"
+  },
+  {
+   "ts": 1796270523.303135,
+   "kind": "open",
+   "id": "7495206",
+   "q": "Will the highest temperature in Lucknow be 24\u00b0C on December 3?",
+   "side": "NO",
+   "stake": 5.41,
+   "price": 0.325,
+   "p_side": 0.3909,
+   "p_mkt_side": 0.275,
+   "edge": 0.0659,
+   "comment": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes avec la station VILK, date cible correcte et \u00e9cart de prix exploitable sans aberration apparente.",
+   "family": "weather"
   }
  ],
  "vetoes_open": {
@@ -29481,7 +30128,7 @@
    }
   },
   "2026-12-03": {
-   "equity": 945.44,
+   "equity": 944.41,
    "skill": {
     "stat": null,
     "ml": null,
