@@ -450,7 +450,7 @@
    "opened": "2026-12-03",
    "p_final": 0.5903518677769172,
    "edge": 0.08464813222308287,
-   "mark": 0.30000000000000004,
+   "mark": 0.36,
    "why": "Param\u00e8tres coh\u00e9rents (station EGLC, unit\u00e9s \u00b0C, date valide). Mod\u00e8le bien calibr\u00e9 sans aberration manifeste de probabilit\u00e9 ou de liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -469,7 +469,7 @@
    "opened": "2026-12-03",
    "p_final": 0.4612810146308569,
    "edge": 0.06371898536914311,
-   "mark": 0.29000000000000004,
+   "mark": 0.41000000000000003,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes avec la station EPWA, source officielle claire et edge raisonnable pour la liquidit\u00e9 disponible.",
    "family": "weather",
    "audit": "APPROVE",
@@ -488,7 +488,7 @@
    "opened": "2026-12-03",
    "p_final": 0.13304478527923502,
    "edge": 0.151955214720765,
-   "mark": 0.83,
+   "mark": 0.84,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires, station LFPB correcte, \u00e9cart (edge) plausible avec la liquidit\u00e9. Pas d'aberration d\u00e9tect\u00e9e.",
    "family": "weather",
    "audit": "APPROVE",
@@ -526,7 +526,7 @@
    "opened": "2026-12-03",
    "p_final": 0.31816423895538326,
    "edge": 0.1368357610446167,
-   "mark": 0.24,
+   "mark": 0.10999999999999999,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o (EDDM) align\u00e9es, probabilit\u00e9 et edge plausibles, liquidit\u00e9 faible mais mise modeste adapt\u00e9e au paper trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -32361,6 +32361,424 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7495410": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0005,
+   "weather": 0.035493895129727115,
+   "gemini": null,
+   "final": 0.0029429222147065834,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": null,
+    "hi": 5,
+    "mu_c": 7.666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495411": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0005,
+   "weather": 0.12997610864810866,
+   "gemini": null,
+   "final": 0.0044735948259170275,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 6,
+    "hi": 6,
+    "mu_c": 7.666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495412": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.915,
+   "weather": 0.27929897184667835,
+   "gemini": null,
+   "final": 0.7988317117276676,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 7,
+    "hi": 7,
+    "mu_c": 7.666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495413": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.075,
+   "weather": 0.31152925953747324,
+   "gemini": null,
+   "final": 0.11957006814598245,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 8,
+    "hi": 8,
+    "mu_c": 7.666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495414": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.018,
+   "weather": 0.1804179041011591,
+   "gemini": null,
+   "final": 0.03720099007033167,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 9,
+    "hi": 9,
+    "mu_c": 7.666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495415": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.004,
+   "weather": 0.054173725426421404,
+   "gemini": null,
+   "final": 0.008834860053651188,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 10,
+    "hi": 10,
+    "mu_c": 7.666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495416": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0045,
+   "weather": 0.008409634073572647,
+   "gemini": null,
+   "final": 0.005429861228033766,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 11,
+    "hi": 11,
+    "mu_c": 7.666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495417": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0025,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.0030783929728872656,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 12,
+    "hi": 12,
+    "mu_c": 7.666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495418": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.002,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.002633470663631819,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 13,
+    "hi": 13,
+    "mu_c": 7.666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495419": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 14,
+    "hi": 14,
+    "mu_c": 7.666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495420": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 15,
+    "hi": null,
+    "mu_c": 7.666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495421": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": null,
+    "hi": 14,
+    "mu_c": 19.666666666666668,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495422": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 15,
+    "hi": 15,
+    "mu_c": 19.666666666666668,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495423": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 16,
+    "hi": 16,
+    "mu_c": 19.666666666666668,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495424": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0005,
+   "weather": 0.0313349832342969,
+   "gemini": null,
+   "final": 0.0028315838586963665,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 17,
+    "hi": 17,
+    "mu_c": 19.666666666666668,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495425": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0005,
+   "weather": 0.1299761086481085,
+   "gemini": null,
+   "final": 0.0044735948259170275,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 18,
+    "hi": 18,
+    "mu_c": 19.666666666666668,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495426": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0005,
+   "weather": 0.27929897184667823,
+   "gemini": null,
+   "final": 0.0059457752961319145,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 19,
+    "hi": 19,
+    "mu_c": 19.666666666666668,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495427": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0005,
+   "weather": 0.31152925953747335,
+   "gemini": null,
+   "final": 0.006226950017658445,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 20,
+    "hi": 20,
+    "mu_c": 19.666666666666668,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495428": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.9995,
+   "weather": 0.18041790410115932,
+   "gemini": null,
+   "final": 0.9876378015491696,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 21,
+    "hi": 21,
+    "mu_c": 19.666666666666668,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495429": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0005,
+   "weather": 0.054173725426421404,
+   "gemini": null,
+   "final": 0.0033592012112333533,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 22,
+    "hi": 22,
+    "mu_c": 19.666666666666668,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495430": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0005,
+   "weather": 0.008409634073572647,
+   "gemini": null,
+   "final": 0.0018967629698520264,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 23,
+    "hi": 23,
+    "mu_c": 19.666666666666668,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495431": {
+   "ts": 1796288452.63357,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 24,
+    "hi": null,
+    "mu_c": 19.666666666666668,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -32662,6 +33080,12 @@
   {
    "date": "2026-12-03",
    "equity": 938.67,
+   "cash": 671.48,
+   "open": 28
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 940.96,
    "cash": 671.48,
    "open": 28
   }
@@ -33288,7 +33712,7 @@
    }
   },
   "2026-12-03": {
-   "equity": 938.67,
+   "equity": 940.96,
    "skill": {
     "stat": null,
     "ml": null,
