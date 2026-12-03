@@ -488,7 +488,7 @@
    "opened": "2026-12-03",
    "p_final": 0.13304478527923502,
    "edge": 0.151955214720765,
-   "mark": 0.0010000000000000009,
+   "mark": 0.0,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires, station LFPB correcte, \u00e9cart (edge) plausible avec la liquidit\u00e9. Pas d'aberration d\u00e9tect\u00e9e.",
    "family": "weather",
    "audit": "APPROVE",
@@ -34447,6 +34447,12 @@
    "equity": 901.16,
    "cash": 671.48,
    "open": 28
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 901.13,
+   "cash": 671.48,
+   "open": 28
   }
  ],
  "eval": {
@@ -35071,7 +35077,7 @@
    }
   },
   "2026-12-03": {
-   "equity": 901.16,
+   "equity": 901.13,
    "skill": {
     "stat": null,
     "ml": null,

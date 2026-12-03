@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-03 17:02 UTC
+## Polymarket paper — 2026-12-03 18:02 UTC
 
-Equity $901.16 (départ $1,000, -9.9%) | cash $671.48 | 28 paris ouverts | exposition $328.52
+Equity $901.13 (départ $1,000, -9.9%) | cash $671.48 | 28 paris ouverts | exposition $328.52
 Paris clos: 0
 
 **Poids appris:** stat 0%, ml 0%, gemini 0% (le prix garde 100%)
@@ -15,7 +15,7 @@ Paris clos: 0
 | Will the highest temperature in Tokyo be 15°C on November 29? | NO | $19.91 | 0.08 | $0.00 | 11-29 | (audit Gemini indisponible) |
 | Will the highest temperature in Toronto be 10°C on November 29? | NO | $19.91 | 0.66 | $29.70 | 11-29 | Pari cohérent : station CYYZ, unité °C, bande [10, 10] et date du 29/11/2026 alignées avec les règles. Edge de 7,8 % réaliste, liquidité suffisante et aucun doublon détecté. |
 | Will the highest temperature in Paris be 8°C on December 1? | NO | $19.07 | 0.48 | $19.07 | 12-01 | Paramètres cohérents (station LFPB, date 2026-12-01, unité Celsius). Modèle et liquidité alignés. Pas d'aberration détectée. |
-| Will the highest temperature in Paris be 12°C on December 3? | NO | $18.90 | 0.71 | $0.03 | 12-03 | Pari cohérent. Données météo claires, station LFPB correcte, écart (edge) plausible avec la liquidité. Pas d'aberration détectée. |
+| Will the highest temperature in Paris be 12°C on December 3? | NO | $18.90 | 0.71 | $0.00 | 12-03 | Pari cohérent. Données météo claires, station LFPB correcte, écart (edge) plausible avec la liquidité. Pas d'aberration détectée. |
 | Will the highest temperature in Munich be 1°C on December 1? | NO | $15.13 | 0.39 | $0.00 | 12-01 | Pari cohérent. Données météo cohérentes avec la station EDDM, échéance très proche, edge et liquidité acceptables pour ce bot fictif. |
 | Will the highest temperature in Paris be 9°C on December 2? | NO | $13.67 | 0.46 | $0.03 | 12-02 | Parametres coherents, station LFPB correcte, echeance immediate, donnees meteo et spread acceptables pour un petit montant de paper-trading. |
 | Will the highest temperature in New York City be between 58-59°F on November 29? | NO | $13.30 | 0.72 | $17.85 | 11-29 | (audit Gemini indisponible) |
