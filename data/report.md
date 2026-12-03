@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-03 16:02 UTC
+## Polymarket paper — 2026-12-03 17:02 UTC
 
-Equity $903.49 (départ $1,000, -9.7%) | cash $671.48 | 28 paris ouverts | exposition $328.52
+Equity $901.16 (départ $1,000, -9.9%) | cash $671.48 | 28 paris ouverts | exposition $328.52
 Paris clos: 0
 
 **Poids appris:** stat 0%, ml 0%, gemini 0% (le prix garde 100%)
@@ -20,7 +20,7 @@ Paris clos: 0
 | Will the highest temperature in Paris be 9°C on December 2? | NO | $13.67 | 0.46 | $0.03 | 12-02 | Parametres coherents, station LFPB correcte, echeance immediate, donnees meteo et spread acceptables pour un petit montant de paper-trading. |
 | Will the highest temperature in New York City be between 58-59°F on November 29? | NO | $13.30 | 0.72 | $17.85 | 11-29 | (audit Gemini indisponible) |
 | Will the highest temperature in London be 14°C on December 2? | NO | $12.86 | 0.32 | $0.00 | 12-02 | Paramètres cohérents. Station EGLC, unité Celsius et date cible alignées. L'écart est modéré et la liquidité suffisante pour ce petit montant fictif. |
-| Will the highest temperature in London be 11°C on December 3? | NO | $12.02 | 0.32 | $1.04 | 12-03 | Paramètres cohérents (station EGLC, unités °C, date valide). Modèle bien calibré sans aberration manifeste de probabilité ou de liquidité. |
+| Will the highest temperature in London be 11°C on December 3? | NO | $12.02 | 0.32 | $1.11 | 12-03 | Paramètres cohérents (station EGLC, unités °C, date valide). Modèle bien calibré sans aberration manifeste de probabilité ou de liquidité. |
 | Will the highest temperature in Munich be 0°C on December 2? | NO | $11.59 | 0.59 | $19.79 | 12-02 | Pari cohérent. Données météo claires pour EDDM, modèle probabiliste solide et edge crédible sans ambiguïté sur les règles ou les unités. |
 | Will the highest temperature in London be 14°C on December 1? | NO | $11.20 | 0.29 | $32.62 | 12-01 | Paramètres cohérents, station EGLC correcte, date future (décembre 2026) avec un lead time de 0 jour incohérent avec l'année mais accepté pour le test papier. |
 | Will the highest temperature in Tel Aviv be 22°C on December 1? | NO | $11.09 | 0.39 | $11.09 | 12-01 | Parametres coherents, station LLBG correcte, echeance 2026-12-01 (attention a l'annee lointaine, mais donnees valides). Liquidite faible mais mise minime. |
