@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-03 02:02 UTC
+## Polymarket paper — 2026-12-03 03:01 UTC
 
-Equity $945.29 (départ $1,000, -5.5%) | cash $704.18 | 25 paris ouverts | exposition $295.82
+Equity $945.44 (départ $1,000, -5.5%) | cash $685.28 | 26 paris ouverts | exposition $314.72
 Paris clos: 0
 
 **Poids appris:** stat 0%, ml 0%, gemini 0% (le prix garde 100%)
@@ -15,6 +15,7 @@ Paris clos: 0
 | Will the highest temperature in Tokyo be 15°C on November 29? | NO | $19.91 | 0.08 | $0.00 | 11-29 | (audit Gemini indisponible) |
 | Will the highest temperature in Toronto be 10°C on November 29? | NO | $19.91 | 0.66 | $29.70 | 11-29 | Pari cohérent : station CYYZ, unité °C, bande [10, 10] et date du 29/11/2026 alignées avec les règles. Edge de 7,8 % réaliste, liquidité suffisante et aucun doublon détecté. |
 | Will the highest temperature in Paris be 8°C on December 1? | NO | $19.07 | 0.48 | $19.07 | 12-01 | Paramètres cohérents (station LFPB, date 2026-12-01, unité Celsius). Modèle et liquidité alignés. Pas d'aberration détectée. |
+| Will the highest temperature in Paris be 12°C on December 3? | NO | $18.90 | 0.71 | $18.90 | 12-03 | Pari cohérent. Données météo claires, station LFPB correcte, écart (edge) plausible avec la liquidité. Pas d'aberration détectée. |
 | Will the highest temperature in Munich be 1°C on December 1? | NO | $15.13 | 0.39 | $0.00 | 12-01 | Pari cohérent. Données météo cohérentes avec la station EDDM, échéance très proche, edge et liquidité acceptables pour ce bot fictif. |
 | Will the highest temperature in Paris be 9°C on December 2? | NO | $13.67 | 0.46 | $0.03 | 12-02 | Parametres coherents, station LFPB correcte, echeance immediate, donnees meteo et spread acceptables pour un petit montant de paper-trading. |
 | Will the highest temperature in New York City be between 58-59°F on November 29? | NO | $13.30 | 0.72 | $17.85 | 11-29 | (audit Gemini indisponible) |
@@ -24,4 +25,3 @@ Paris clos: 0
 | Will the highest temperature in London be 14°C on December 1? | NO | $11.20 | 0.29 | $32.62 | 12-01 | Paramètres cohérents, station EGLC correcte, date future (décembre 2026) avec un lead time de 0 jour incohérent avec l'année mais accepté pour le test papier. |
 | Will the highest temperature in Tel Aviv be 22°C on December 1? | NO | $11.09 | 0.39 | $11.09 | 12-01 | Parametres coherents, station LLBG correcte, echeance 2026-12-01 (attention a l'annee lointaine, mais donnees valides). Liquidite faible mais mise minime. |
 | Will the highest temperature in Beijing be 9°C on November 29? | NO | $11.02 | 0.65 | $17.07 | 11-29 | Pari cohérent : station ZBAA, date (29/11/2026) et unité (°C) conformes. Prévision de 6,5°C (±1,2°C) rendant 9°C peu probable, edge crédible (13,6%) et mise adaptée à la liquidité. |
-| Will the highest temperature in New York City be between 56-57°F on November 29? | NO | $9.94 | 0.44 | $0.02 | 11-29 | Station KLGA, date et bande [56,57] °F cohérentes avec la prévision (11,7 °C ≈ 53,1 °F). Edge crédible (12,8 %) et prix d'entrée cohérent, sans doublon. |

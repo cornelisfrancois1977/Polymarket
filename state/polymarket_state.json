@@ -1,5 +1,5 @@
 {
- "cash": 704.18,
+ "cash": 685.28,
  "bankroll0": 1000.0,
  "positions": {
   "7387385": {
@@ -469,12 +469,31 @@
    "opened": "2026-12-03",
    "p_final": 0.4612810146308569,
    "edge": 0.06371898536914311,
-   "mark": 0.42000000000000004,
+   "mark": 0.43000000000000005,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes avec la station EPWA, source officielle claire et edge raisonnable pour la liquidit\u00e9 disponible.",
    "family": "weather",
    "audit": "APPROVE",
    "srcs": {
     "weather": 0.2908
+   }
+  },
+  "7495159": {
+   "side": "NO",
+   "shares": 26.433566433566433,
+   "cost": 18.9,
+   "entry_price": 0.715,
+   "q": "Will the highest temperature in Paris be 12\u00b0C on December 3?",
+   "event": "1488090",
+   "end_ts": 1796299200.0,
+   "opened": "2026-12-03",
+   "p_final": 0.13304478527923502,
+   "edge": 0.151955214720765,
+   "mark": 0.715,
+   "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires, station LFPB correcte, \u00e9cart (edge) plausible avec la liquidit\u00e9. Pas d'aberration d\u00e9tect\u00e9e.",
+   "family": "weather",
+   "audit": "APPROVE",
+   "srcs": {
+    "weather": 0.0138
    }
   }
  },
@@ -28390,6 +28409,215 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7495150": {
+   "ts": 1796266852.740221,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": null,
+    "hi": 3,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495151": {
+   "ts": 1796266852.740221,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 4,
+    "hi": 4,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495152": {
+   "ts": 1796266852.740221,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 5,
+    "hi": 5,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495153": {
+   "ts": 1796266852.740221,
+   "p_mkt": 0.0005,
+   "weather": 0.020446865816483306,
+   "gemini": null,
+   "final": 0.0024837265070872198,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 6,
+    "hi": 6,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495154": {
+   "ts": 1796266852.740221,
+   "p_mkt": 0.0015,
+   "weather": 0.09892237262620202,
+   "gemini": null,
+   "final": 0.005414049823216273,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 7,
+    "hi": 7,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495155": {
+   "ts": 1796266852.740221,
+   "p_mkt": 0.0175,
+   "weather": 0.24776883560738233,
+   "gemini": null,
+   "final": 0.04098526343330915,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 8,
+    "hi": 8,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495156": {
+   "ts": 1796266852.740221,
+   "p_mkt": 0.04,
+   "weather": 0.32202112109224945,
+   "gemini": null,
+   "final": 0.07958585276558028,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 9,
+    "hi": 9,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495157": {
+   "ts": 1796266852.740221,
+   "p_mkt": 0.125,
+   "weather": 0.21732631900011912,
+   "gemini": null,
+   "final": 0.1484851658477355,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 10,
+    "hi": 10,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495158": {
+   "ts": 1796266852.740221,
+   "p_mkt": 0.455,
+   "weather": 0.07608107971563205,
+   "gemini": null,
+   "final": 0.29413414454577047,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 11,
+    "hi": 11,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495159": {
+   "ts": 1796266852.740221,
+   "p_mkt": 0.3,
+   "weather": 0.013780241978605723,
+   "gemini": null,
+   "final": 0.13304478527923502,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 12,
+    "hi": 12,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495160": {
+   "ts": 1796266852.740221,
+   "p_mkt": 0.026,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.015917168217324723,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 13,
+    "hi": null,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -28651,6 +28879,12 @@
    "equity": 945.29,
    "cash": 704.18,
    "open": 25
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 945.44,
+   "cash": 685.28,
+   "open": 26
   }
  ],
  "eval": {
@@ -29081,6 +29315,20 @@
    "edge": 0.0637,
    "comment": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes avec la station EPWA, source officielle claire et edge raisonnable pour la liquidit\u00e9 disponible.",
    "family": "weather"
+  },
+  {
+   "ts": 1796266919.085217,
+   "kind": "open",
+   "id": "7495159",
+   "q": "Will the highest temperature in Paris be 12\u00b0C on December 3?",
+   "side": "NO",
+   "stake": 18.9,
+   "price": 0.715,
+   "p_side": 0.867,
+   "p_mkt_side": 0.7,
+   "edge": 0.152,
+   "comment": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires, station LFPB correcte, \u00e9cart (edge) plausible avec la liquidit\u00e9. Pas d'aberration d\u00e9tect\u00e9e.",
+   "family": "weather"
   }
  ],
  "vetoes_open": {
@@ -29233,7 +29481,7 @@
    }
   },
   "2026-12-03": {
-   "equity": 945.29,
+   "equity": 945.44,
    "skill": {
     "stat": null,
     "ml": null,
