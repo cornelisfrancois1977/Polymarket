@@ -450,7 +450,7 @@
    "opened": "2026-12-03",
    "p_final": 0.5903518677769172,
    "edge": 0.08464813222308287,
-   "mark": 0.27,
+   "mark": 0.28,
    "why": "Param\u00e8tres coh\u00e9rents (station EGLC, unit\u00e9s \u00b0C, date valide). Mod\u00e8le bien calibr\u00e9 sans aberration manifeste de probabilit\u00e9 ou de liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -488,7 +488,7 @@
    "opened": "2026-12-03",
    "p_final": 0.13304478527923502,
    "edge": 0.151955214720765,
-   "mark": 0.69,
+   "mark": 0.74,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires, station LFPB correcte, \u00e9cart (edge) plausible avec la liquidit\u00e9. Pas d'aberration d\u00e9tect\u00e9e.",
    "family": "weather",
    "audit": "APPROVE",
@@ -507,7 +507,7 @@
    "opened": "2026-12-03",
    "p_final": 0.6091414887300021,
    "edge": 0.06585851126999798,
-   "mark": 0.32499999999999996,
+   "mark": 0.22999999999999998,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes avec la station VILK, date cible correcte et \u00e9cart de prix exploitable sans aberration apparente.",
    "family": "weather",
    "audit": "APPROVE",
@@ -29245,6 +29245,25 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7495183": {
+   "ts": 1796273590.191494,
+   "p_mkt": 0.285,
+   "weather": 0.22769674729038458,
+   "gemini": null,
+   "final": 0.26692816258908614,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 5,
+    "hi": 5,
+    "mu_c": 3.966666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -29516,6 +29535,12 @@
   {
    "date": "2026-12-03",
    "equity": 944.41,
+   "cash": 679.87,
+   "open": 27
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 944.52,
    "cash": 679.87,
    "open": 27
   }
@@ -30128,7 +30153,7 @@
    }
   },
   "2026-12-03": {
-   "equity": 944.41,
+   "equity": 944.52,
    "skill": {
     "stat": null,
     "ml": null,
