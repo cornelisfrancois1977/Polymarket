@@ -1,4 +1,4 @@
-## Polymarket paper — 2026-12-02 23:02 UTC
+## Polymarket paper — 2026-12-03 00:02 UTC
 
 Equity $947.78 (départ $1,000, -5.2%) | cash $723.34 | 23 paris ouverts | exposition $276.66
 Paris clos: 0

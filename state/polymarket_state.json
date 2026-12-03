@@ -27896,6 +27896,44 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7472823": {
+   "ts": 1796256058.427099,
+   "p_mkt": 0.997,
+   "weather": 0.32015116381245295,
+   "gemini": null,
+   "final": 0.9789251289261429,
+   "x": null,
+   "wspec": {
+    "city": "mexico city",
+    "icao": "MMMX",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 23,
+    "hi": 23,
+    "mu_c": 22.833333333333332,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7472824": {
+   "ts": 1796256058.427099,
+   "p_mkt": 0.003,
+   "weather": 0.2068240908800173,
+   "gemini": null,
+   "final": 0.011345207053822633,
+   "x": null,
+   "wspec": {
+    "city": "mexico city",
+    "icao": "MMMX",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 24,
+    "hi": 24,
+    "mu_c": 22.833333333333332,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -28139,6 +28177,12 @@
    "equity": 947.78,
    "cash": 723.34,
    "open": 23
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 947.78,
+   "cash": 723.34,
+   "open": 23
   }
  ],
  "eval": {
@@ -28157,7 +28201,7 @@
   "ml": "logit",
   "n_rows": 1336,
   "n_markets": 536,
-  "date": "2026-12-02"
+  "date": "2026-12-03"
  },
  "journal": [
   {
@@ -28670,6 +28714,29 @@
    }
   },
   "2026-12-02": {
+   "equity": 947.78,
+   "skill": {
+    "stat": null,
+    "ml": null,
+    "weather": null,
+    "gemini": null,
+    "final": null
+   },
+   "n": {
+    "stat": 0,
+    "ml": 0,
+    "weather": 0,
+    "gemini": 0,
+    "final": 0
+   },
+   "w": {
+    "stat": 0.0,
+    "ml": 0.0,
+    "gemini": 0.0,
+    "weather": 0.3
+   }
+  },
+  "2026-12-03": {
    "equity": 947.78,
    "skill": {
     "stat": null,
