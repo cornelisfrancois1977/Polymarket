@@ -450,7 +450,7 @@
    "opened": "2026-12-03",
    "p_final": 0.5903518677769172,
    "edge": 0.08464813222308287,
-   "mark": 0.28,
+   "mark": 0.27,
    "why": "Param\u00e8tres coh\u00e9rents (station EGLC, unit\u00e9s \u00b0C, date valide). Mod\u00e8le bien calibr\u00e9 sans aberration manifeste de probabilit\u00e9 ou de liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -488,7 +488,7 @@
    "opened": "2026-12-03",
    "p_final": 0.13304478527923502,
    "edge": 0.151955214720765,
-   "mark": 0.74,
+   "mark": 0.73,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires, station LFPB correcte, \u00e9cart (edge) plausible avec la liquidit\u00e9. Pas d'aberration d\u00e9tect\u00e9e.",
    "family": "weather",
    "audit": "APPROVE",
@@ -507,7 +507,7 @@
    "opened": "2026-12-03",
    "p_final": 0.6091414887300021,
    "edge": 0.06585851126999798,
-   "mark": 0.22999999999999998,
+   "mark": 0.19999999999999996,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes avec la station VILK, date cible correcte et \u00e9cart de prix exploitable sans aberration apparente.",
    "family": "weather",
    "audit": "APPROVE",
@@ -29543,6 +29543,12 @@
    "equity": 944.52,
    "cash": 679.87,
    "open": 27
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 943.38,
+   "cash": 679.87,
+   "open": 27
   }
  ],
  "eval": {
@@ -30153,7 +30159,7 @@
    }
   },
   "2026-12-03": {
-   "equity": 944.52,
+   "equity": 943.38,
    "skill": {
     "stat": null,
     "ml": null,
