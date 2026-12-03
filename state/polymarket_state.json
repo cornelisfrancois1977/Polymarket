@@ -1,5 +1,5 @@
 {
- "cash": 679.87,
+ "cash": 671.48,
  "bankroll0": 1000.0,
  "positions": {
   "7387385": {
@@ -450,7 +450,7 @@
    "opened": "2026-12-03",
    "p_final": 0.5903518677769172,
    "edge": 0.08464813222308287,
-   "mark": 0.27,
+   "mark": 0.29000000000000004,
    "why": "Param\u00e8tres coh\u00e9rents (station EGLC, unit\u00e9s \u00b0C, date valide). Mod\u00e8le bien calibr\u00e9 sans aberration manifeste de probabilit\u00e9 ou de liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -469,7 +469,7 @@
    "opened": "2026-12-03",
    "p_final": 0.4612810146308569,
    "edge": 0.06371898536914311,
-   "mark": 0.43000000000000005,
+   "mark": 0.44999999999999996,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes avec la station EPWA, source officielle claire et edge raisonnable pour la liquidit\u00e9 disponible.",
    "family": "weather",
    "audit": "APPROVE",
@@ -488,7 +488,7 @@
    "opened": "2026-12-03",
    "p_final": 0.13304478527923502,
    "edge": 0.151955214720765,
-   "mark": 0.73,
+   "mark": 0.83,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires, station LFPB correcte, \u00e9cart (edge) plausible avec la liquidit\u00e9. Pas d'aberration d\u00e9tect\u00e9e.",
    "family": "weather",
    "audit": "APPROVE",
@@ -507,12 +507,31 @@
    "opened": "2026-12-03",
    "p_final": 0.6091414887300021,
    "edge": 0.06585851126999798,
-   "mark": 0.19999999999999996,
+   "mark": 0.18999999999999995,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes avec la station VILK, date cible correcte et \u00e9cart de prix exploitable sans aberration apparente.",
    "family": "weather",
    "audit": "APPROVE",
    "srcs": {
     "weather": 0.3137
+   }
+  },
+  "7495216": {
+   "side": "NO",
+   "shares": 15.394495412844037,
+   "cost": 8.39,
+   "entry_price": 0.545,
+   "q": "Will the highest temperature in Munich be -1\u00b0C on December 3?",
+   "event": "1488103",
+   "end_ts": 1796299200.0,
+   "opened": "2026-12-03",
+   "p_final": 0.31816423895538326,
+   "edge": 0.1368357610446167,
+   "mark": 0.545,
+   "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o (EDDM) align\u00e9es, probabilit\u00e9 et edge plausibles, liquidit\u00e9 faible mais mise modeste adapt\u00e9e au paper trading.",
+   "family": "weather",
+   "audit": "APPROVE",
+   "srcs": {
+    "weather": 0.0796
    }
   }
  },
@@ -29264,6 +29283,367 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7495213": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": null,
+    "hi": -4,
+    "mu_c": 1.0666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495214": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": -3,
+    "hi": -3,
+    "mu_c": 1.0666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495215": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.0005,
+   "weather": 0.014744071028598593,
+   "gemini": null,
+   "final": 0.002248263230885977,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": -2,
+    "hi": -2,
+    "mu_c": 1.0666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495216": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.49,
+   "weather": 0.07962953734616751,
+   "gemini": null,
+   "final": 0.31816423895538326,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": -1,
+    "hi": -1,
+    "mu_c": 1.0666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495217": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.435,
+   "weather": 0.22253221838141524,
+   "gemini": null,
+   "final": 0.3639346748765283,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 0,
+    "hi": 0,
+    "mu_c": 1.0666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495218": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.0555,
+   "weather": 0.3226077164877138,
+   "gemini": null,
+   "final": 0.09916518545412434,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 1,
+    "hi": 1,
+    "mu_c": 1.0666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495219": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.0115,
+   "weather": 0.2428561136158114,
+   "gemini": null,
+   "final": 0.030507080264751695,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 2,
+    "hi": 2,
+    "mu_c": 1.0666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495220": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.009,
+   "weather": 0.09486061342045249,
+   "gemini": null,
+   "final": 0.018564829091969236,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 3,
+    "hi": 3,
+    "mu_c": 1.0666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495221": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.001,
+   "weather": 0.019180671332661214,
+   "gemini": null,
+   "final": 0.0024357206841762514,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 4,
+    "hi": 4,
+    "mu_c": 1.0666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495222": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 5,
+    "hi": 5,
+    "mu_c": 1.0666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495223": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 6,
+    "hi": null,
+    "mu_c": 1.0666666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495224": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "tel aviv",
+    "icao": "LLBG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": null,
+    "hi": 11,
+    "mu_c": 16.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495225": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "tel aviv",
+    "icao": "LLBG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 12,
+    "hi": 12,
+    "mu_c": 16.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495226": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "tel aviv",
+    "icao": "LLBG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 13,
+    "hi": 13,
+    "mu_c": 16.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495227": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.0005,
+   "weather": 0.0262111332095033,
+   "gemini": null,
+   "final": 0.002680062716115128,
+   "x": null,
+   "wspec": {
+    "city": "tel aviv",
+    "icao": "LLBG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 14,
+    "hi": 14,
+    "mu_c": 16.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495228": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.0445,
+   "weather": 0.11613229831482325,
+   "gemini": null,
+   "final": 0.05977143623231154,
+   "x": null,
+   "wspec": {
+    "city": "tel aviv",
+    "icao": "LLBG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 15,
+    "hi": 15,
+    "mu_c": 16.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495232": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.0295,
+   "weather": 0.06293708773942142,
+   "gemini": null,
+   "final": 0.03712692198696828,
+   "x": null,
+   "wspec": {
+    "city": "tel aviv",
+    "icao": "LLBG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 19,
+    "hi": 19,
+    "mu_c": 16.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495233": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.0075,
+   "weather": 0.010437986520669407,
+   "gemini": null,
+   "final": 0.008282692364109076,
+   "x": null,
+   "wspec": {
+    "city": "tel aviv",
+    "icao": "LLBG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 20,
+    "hi": 20,
+    "mu_c": 16.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7495234": {
+   "ts": 1796277658.247377,
+   "p_mkt": 0.0015,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.0021534167388035015,
+   "x": null,
+   "wspec": {
+    "city": "tel aviv",
+    "icao": "LLBG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 21,
+    "hi": null,
+    "mu_c": 16.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -29549,6 +29929,12 @@
    "equity": 943.38,
    "cash": 679.87,
    "open": 27
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 946.9,
+   "cash": 671.48,
+   "open": 28
   }
  ],
  "eval": {
@@ -30007,6 +30393,20 @@
    "edge": 0.0659,
    "comment": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes avec la station VILK, date cible correcte et \u00e9cart de prix exploitable sans aberration apparente.",
    "family": "weather"
+  },
+  {
+   "ts": 1796277747.550241,
+   "kind": "open",
+   "id": "7495216",
+   "q": "Will the highest temperature in Munich be -1\u00b0C on December 3?",
+   "side": "NO",
+   "stake": 8.39,
+   "price": 0.545,
+   "p_side": 0.6818,
+   "p_mkt_side": 0.51,
+   "edge": 0.1368,
+   "comment": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o (EDDM) align\u00e9es, probabilit\u00e9 et edge plausibles, liquidit\u00e9 faible mais mise modeste adapt\u00e9e au paper trading.",
+   "family": "weather"
   }
  ],
  "vetoes_open": {
@@ -30159,7 +30559,7 @@
    }
   },
   "2026-12-03": {
-   "equity": 943.38,
+   "equity": 946.9,
    "skill": {
     "stat": null,
     "ml": null,
