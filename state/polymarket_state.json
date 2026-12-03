@@ -469,7 +469,7 @@
    "opened": "2026-12-03",
    "p_final": 0.4612810146308569,
    "edge": 0.06371898536914311,
-   "mark": 0.01200000000000001,
+   "mark": 0.010000000000000009,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes avec la station EPWA, source officielle claire et edge raisonnable pour la liquidit\u00e9 disponible.",
    "family": "weather",
    "audit": "APPROVE",
@@ -526,7 +526,7 @@
    "opened": "2026-12-03",
    "p_final": 0.31816423895538326,
    "edge": 0.1368357610446167,
-   "mark": 0.0010000000000000009,
+   "mark": 0.0020000000000000018,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o (EDDM) align\u00e9es, probabilit\u00e9 et edge plausibles, liquidit\u00e9 faible mais mise modeste adapt\u00e9e au paper trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -34465,6 +34465,12 @@
    "equity": 897.22,
    "cash": 671.48,
    "open": 28
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 897.21,
+   "cash": 671.48,
+   "open": 28
   }
  ],
  "eval": {
@@ -35089,7 +35095,7 @@
    }
   },
   "2026-12-03": {
-   "equity": 897.22,
+   "equity": 897.21,
    "skill": {
     "stat": null,
     "ml": null,
