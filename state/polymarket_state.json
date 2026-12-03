@@ -450,7 +450,7 @@
    "opened": "2026-12-03",
    "p_final": 0.5903518677769172,
    "edge": 0.08464813222308287,
-   "mark": 0.18999999999999995,
+   "mark": 0.06000000000000005,
    "why": "Param\u00e8tres coh\u00e9rents (station EGLC, unit\u00e9s \u00b0C, date valide). Mod\u00e8le bien calibr\u00e9 sans aberration manifeste de probabilit\u00e9 ou de liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -469,7 +469,7 @@
    "opened": "2026-12-03",
    "p_final": 0.4612810146308569,
    "edge": 0.06371898536914311,
-   "mark": 0.27,
+   "mark": 0.5700000000000001,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes avec la station EPWA, source officielle claire et edge raisonnable pour la liquidit\u00e9 disponible.",
    "family": "weather",
    "audit": "APPROVE",
@@ -488,7 +488,7 @@
    "opened": "2026-12-03",
    "p_final": 0.13304478527923502,
    "edge": 0.151955214720765,
-   "mark": 0.17000000000000004,
+   "mark": 0.051000000000000045,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires, station LFPB correcte, \u00e9cart (edge) plausible avec la liquidit\u00e9. Pas d'aberration d\u00e9tect\u00e9e.",
    "family": "weather",
    "audit": "APPROVE",
@@ -34195,6 +34195,12 @@
    "equity": 911.54,
    "cash": 671.48,
    "open": 28
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 908.1,
+   "cash": 671.48,
+   "open": 28
   }
  ],
  "eval": {
@@ -34819,7 +34825,7 @@
    }
   },
   "2026-12-03": {
-   "equity": 911.54,
+   "equity": 908.1,
    "skill": {
     "stat": null,
     "ml": null,
