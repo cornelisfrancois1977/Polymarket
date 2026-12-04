@@ -545,7 +545,7 @@
    "opened": "2026-12-04",
    "p_final": 0.5679934733096601,
    "edge": 0.08700652669033992,
-   "mark": 0.31000000000000005,
+   "mark": 0.25,
    "why": "Parametres valides: station EGLC correcte, date coherente (2026), ecart-type plausible pour le jour J. Aucun piege reglementaire detecte.",
    "family": "weather",
    "audit": "APPROVE",
@@ -564,7 +564,7 @@
    "opened": "2026-12-04",
    "p_final": 0.08962284800154609,
    "edge": 0.10537715199845388,
-   "mark": 0.83,
+   "mark": 0.78,
    "why": "Pari coh\u00e9rent. Mod\u00e8le, station EDDM et unit\u00e9sCelsius align\u00e9s sur les r\u00e8gles m\u00e9t\u00e9o. Aucune anomalie d\u00e9tect\u00e9e malgr\u00e9 une liquidit\u00e9 faible.",
    "family": "weather",
    "audit": "APPROVE",
@@ -583,7 +583,7 @@
    "opened": "2026-12-04",
    "p_final": 0.291328019932953,
    "edge": 0.05367198006704699,
-   "mark": 0.27,
+   "mark": 0.26,
    "why": "Pari coh\u00e9rent : la station, la date et l'unit\u00e9 correspondent. La probabilit\u00e9 du mod\u00e8le est align\u00e9e avec la pr\u00e9vision m\u00e9t\u00e9o et l'edge est faible mais cr\u00e9dible vu la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -602,7 +602,7 @@
    "opened": "2026-12-04",
    "p_final": 0.7143517445840221,
    "edge": 0.11064825541597789,
-   "mark": 0.07999999999999996,
+   "mark": 0.01100000000000001,
    "why": "Param\u00e8tres m\u00e9t\u00e9o coh\u00e9rents (station EPWA, unit\u00e9s Celsius, date et pr\u00e9visions valides). Liquidit\u00e9 faible mais mise proportionn\u00e9e pour du paper-trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -43001,6 +43001,253 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7526016": {
+   "ts": 1796382049.006141,
+   "p_mkt": 0.86,
+   "weather": 0.26648479024828853,
+   "gemini": null,
+   "final": 0.7245098789666191,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 6,
+    "hi": 6,
+    "mu_c": 6.766666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526017": {
+   "ts": 1796382049.006141,
+   "p_mkt": 0.115,
+   "weather": 0.3173665398932233,
+   "gemini": null,
+   "final": 0.15999986744630929,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 7,
+    "hi": 7,
+    "mu_c": 6.766666666666667,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526087": {
+   "ts": 1796382049.006141,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": null,
+    "hi": 26,
+    "mu_c": 31.100000000000005,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526089": {
+   "ts": 1796382049.006141,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 27,
+    "hi": 27,
+    "mu_c": 31.100000000000005,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526091": {
+   "ts": 1796382049.006141,
+   "p_mkt": 0.0005,
+   "weather": 0.013780241978605556,
+   "gemini": null,
+   "final": 0.0022025789217819565,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 28,
+    "hi": 28,
+    "mu_c": 31.100000000000005,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526093": {
+   "ts": 1796382049.006141,
+   "p_mkt": 0.0005,
+   "weather": 0.0760810797156315,
+   "gemini": null,
+   "final": 0.003744275791004607,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 29,
+    "hi": 29,
+    "mu_c": 31.100000000000005,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526094": {
+   "ts": 1796382049.006141,
+   "p_mkt": 0.0005,
+   "weather": 0.21732631900011828,
+   "gemini": null,
+   "final": 0.005382940018990732,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 30,
+    "hi": 30,
+    "mu_c": 31.100000000000005,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526095": {
+   "ts": 1796382049.006141,
+   "p_mkt": 0.0005,
+   "weather": 0.32202112109224934,
+   "gemini": null,
+   "final": 0.006317601284892158,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 31,
+    "hi": 31,
+    "mu_c": 31.100000000000005,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526096": {
+   "ts": 1796382049.006141,
+   "p_mkt": 0.945,
+   "weather": 0.24776883560738316,
+   "gemini": null,
+   "final": 0.8399064219121095,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 32,
+    "hi": 32,
+    "mu_c": 31.100000000000005,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526097": {
+   "ts": 1796382049.006141,
+   "p_mkt": 0.055,
+   "weather": 0.09892237262620263,
+   "gemini": null,
+   "final": 0.06577527449932163,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 33,
+    "hi": 33,
+    "mu_c": 31.100000000000005,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526098": {
+   "ts": 1796382049.006141,
+   "p_mkt": 0.003,
+   "weather": 0.020446865816483473,
+   "gemini": null,
+   "final": 0.00535115676305072,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 34,
+    "hi": 34,
+    "mu_c": 31.100000000000005,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526099": {
+   "ts": 1796382049.006141,
+   "p_mkt": 0.0025,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.0030783929728872656,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 35,
+    "hi": 35,
+    "mu_c": 31.100000000000005,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526100": {
+   "ts": 1796382049.006141,
+   "p_mkt": 0.002,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.002633470663631819,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 36,
+    "hi": null,
+    "mu_c": 31.100000000000005,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -43464,6 +43711,12 @@
   {
    "date": "2026-12-04",
    "equity": 888.55,
+   "cash": 637.39,
+   "open": 32
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 883.86,
    "cash": 637.39,
    "open": 32
   }
@@ -44169,7 +44422,7 @@
    }
   },
   "2026-12-04": {
-   "equity": 888.55,
+   "equity": 883.86,
    "skill": {
     "stat": null,
     "ml": null,
