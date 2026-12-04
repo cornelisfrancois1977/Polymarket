@@ -545,7 +545,7 @@
    "opened": "2026-12-04",
    "p_final": 0.5679934733096601,
    "edge": 0.08700652669033992,
-   "mark": 0.30000000000000004,
+   "mark": 0.030000000000000027,
    "why": "Parametres valides: station EGLC correcte, date coherente (2026), ecart-type plausible pour le jour J. Aucun piege reglementaire detecte.",
    "family": "weather",
    "audit": "APPROVE",
@@ -583,7 +583,7 @@
    "opened": "2026-12-04",
    "p_final": 0.291328019932953,
    "edge": 0.05367198006704699,
-   "mark": 0.38,
+   "mark": 0.0,
    "why": "Pari coh\u00e9rent : la station, la date et l'unit\u00e9 correspondent. La probabilit\u00e9 du mod\u00e8le est align\u00e9e avec la pr\u00e9vision m\u00e9t\u00e9o et l'edge est faible mais cr\u00e9dible vu la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -43476,6 +43476,82 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7525998": {
+   "ts": 1796392861.905072,
+   "p_mkt": 0.974,
+   "weather": 0.15963137937867317,
+   "gemini": null,
+   "final": 0.884732347566732,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": -4,
+    "hi": -4,
+    "mu_c": -2.533333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526052": {
+   "ts": 1796392861.905072,
+   "p_mkt": 0.985,
+   "weather": 0.3156384454815315,
+   "gemini": null,
+   "final": 0.9368521879242524,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 8,
+    "hi": 8,
+    "mu_c": 8.266666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526053": {
+   "ts": 1796392861.905072,
+   "p_mkt": 0.0125,
+   "weather": 0.27088676027406444,
+   "gemini": null,
+   "final": 0.033710570563408836,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 9,
+    "hi": 9,
+    "mu_c": 8.266666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526117": {
+   "ts": 1796392861.905072,
+   "p_mkt": 0.005,
+   "weather": 0.26648479024828864,
+   "gemini": null,
+   "final": 0.017826659897420452,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 21,
+    "hi": 21,
+    "mu_c": 21.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -43957,6 +44033,12 @@
   {
    "date": "2026-12-04",
    "equity": 889.88,
+   "cash": 637.39,
+   "open": 32
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 879.36,
    "cash": 637.39,
    "open": 32
   }
@@ -44662,7 +44744,7 @@
    }
   },
   "2026-12-04": {
-   "equity": 889.88,
+   "equity": 879.36,
    "skill": {
     "stat": null,
     "ml": null,
