@@ -545,7 +545,7 @@
    "opened": "2026-12-04",
    "p_final": 0.5679934733096601,
    "edge": 0.08700652669033992,
-   "mark": 0.0010000000000000009,
+   "mark": 0.0,
    "why": "Parametres valides: station EGLC correcte, date coherente (2026), ecart-type plausible pour le jour J. Aucun piege reglementaire detecte.",
    "family": "weather",
    "audit": "APPROVE",
@@ -44299,6 +44299,12 @@
    "equity": 878.61,
    "cash": 637.39,
    "open": 32
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 878.58,
+   "cash": 637.39,
+   "open": 32
   }
  ],
  "eval": {
@@ -45002,7 +45008,7 @@
    }
   },
   "2026-12-04": {
-   "equity": 878.61,
+   "equity": 878.58,
    "skill": {
     "stat": null,
     "ml": null,
