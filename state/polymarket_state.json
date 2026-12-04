@@ -545,7 +545,7 @@
    "opened": "2026-12-04",
    "p_final": 0.5679934733096601,
    "edge": 0.08700652669033992,
-   "mark": 0.25,
+   "mark": 0.24,
    "why": "Parametres valides: station EGLC correcte, date coherente (2026), ecart-type plausible pour le jour J. Aucun piege reglementaire detecte.",
    "family": "weather",
    "audit": "APPROVE",
@@ -564,7 +564,7 @@
    "opened": "2026-12-04",
    "p_final": 0.08962284800154609,
    "edge": 0.10537715199845388,
-   "mark": 0.78,
+   "mark": 0.8,
    "why": "Pari coh\u00e9rent. Mod\u00e8le, station EDDM et unit\u00e9sCelsius align\u00e9s sur les r\u00e8gles m\u00e9t\u00e9o. Aucune anomalie d\u00e9tect\u00e9e malgr\u00e9 une liquidit\u00e9 faible.",
    "family": "weather",
    "audit": "APPROVE",
@@ -583,7 +583,7 @@
    "opened": "2026-12-04",
    "p_final": 0.291328019932953,
    "edge": 0.05367198006704699,
-   "mark": 0.26,
+   "mark": 0.41000000000000003,
    "why": "Pari coh\u00e9rent : la station, la date et l'unit\u00e9 correspondent. La probabilit\u00e9 du mod\u00e8le est align\u00e9e avec la pr\u00e9vision m\u00e9t\u00e9o et l'edge est faible mais cr\u00e9dible vu la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -602,7 +602,7 @@
    "opened": "2026-12-04",
    "p_final": 0.7143517445840221,
    "edge": 0.11064825541597789,
-   "mark": 0.01100000000000001,
+   "mark": 0.010000000000000009,
    "why": "Param\u00e8tres m\u00e9t\u00e9o coh\u00e9rents (station EPWA, unit\u00e9s Celsius, date et pr\u00e9visions valides). Liquidit\u00e9 faible mais mise proportionn\u00e9e pour du paper-trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -43248,6 +43248,215 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7526063": {
+   "ts": 1796385650.108061,
+   "p_mkt": 0.0005,
+   "weather": 0.3173665398932233,
+   "gemini": null,
+   "final": 0.006277422862152444,
+   "x": null,
+   "wspec": {
+    "city": "helsinki",
+    "icao": "EFHK",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 3,
+    "hi": 3,
+    "mu_c": 3.233333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526064": {
+   "ts": 1796385650.108061,
+   "p_mkt": 0.977,
+   "weather": 0.26648479024828853,
+   "gemini": null,
+   "final": 0.9105635483624644,
+   "x": null,
+   "wspec": {
+    "city": "helsinki",
+    "icao": "EFHK",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 4,
+    "hi": 4,
+    "mu_c": 3.233333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526109": {
+   "ts": 1796385650.108061,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": null,
+    "hi": 16,
+    "mu_c": 21.8,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526111": {
+   "ts": 1796385650.108061,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 17,
+    "hi": 17,
+    "mu_c": 21.8,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526113": {
+   "ts": 1796385650.108061,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 18,
+    "hi": 18,
+    "mu_c": 21.8,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526115": {
+   "ts": 1796385650.108061,
+   "p_mkt": 0.0005,
+   "weather": 0.024660383057955815,
+   "gemini": null,
+   "final": 0.002630349711497555,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 19,
+    "hi": 19,
+    "mu_c": 21.8,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526116": {
+   "ts": 1796385650.108061,
+   "p_mkt": 0.0005,
+   "weather": 0.11169010115661154,
+   "gemini": null,
+   "final": 0.0042490314979318315,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 20,
+    "hi": 20,
+    "mu_c": 21.8,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526119": {
+   "ts": 1796385650.108061,
+   "p_mkt": 0.0395,
+   "weather": 0.20154426005488835,
+   "gemini": null,
+   "final": 0.06618599007460146,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 23,
+    "hi": 23,
+    "mu_c": 21.8,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526120": {
+   "ts": 1796385650.108061,
+   "p_mkt": 0.0065,
+   "weather": 0.06606573088977286,
+   "gemini": null,
+   "final": 0.013187259949072003,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 24,
+    "hi": 24,
+    "mu_c": 21.8,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526121": {
+   "ts": 1796385650.108061,
+   "p_mkt": 0.001,
+   "weather": 0.011200993990752028,
+   "gemini": null,
+   "final": 0.0020684711368821034,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 25,
+    "hi": 25,
+    "mu_c": 21.8,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526122": {
+   "ts": 1796385650.108061,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 26,
+    "hi": null,
+    "mu_c": 21.8,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -43717,6 +43926,12 @@
   {
    "date": "2026-12-04",
    "equity": 883.86,
+   "cash": 637.39,
+   "open": 32
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 885.42,
    "cash": 637.39,
    "open": 32
   }
@@ -44422,7 +44637,7 @@
    }
   },
   "2026-12-04": {
-   "equity": 883.86,
+   "equity": 885.42,
    "skill": {
     "stat": null,
     "ml": null,
