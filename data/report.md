@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-04 07:02 UTC
+## Polymarket paper — 2026-12-04 08:02 UTC
 
-Equity $892.65 (départ $1,000, -10.7%) | cash $649.80 | 30 paris ouverts | exposition $350.20
+Equity $894.62 (départ $1,000, -10.5%) | cash $643.20 | 31 paris ouverts | exposition $356.80
 Paris clos: 0
 
 **Poids appris:** stat 0%, ml 0%, gemini 0% (le prix garde 100%)
@@ -19,7 +19,7 @@ Paris clos: 0
 | Will the highest temperature in Munich be 1°C on December 1? | NO | $15.13 | 0.39 | $0.00 | 12-01 | Pari cohérent. Données météo cohérentes avec la station EDDM, échéance très proche, edge et liquidité acceptables pour ce bot fictif. |
 | Will the highest temperature in Paris be 9°C on December 2? | NO | $13.67 | 0.46 | $0.03 | 12-02 | Parametres coherents, station LFPB correcte, echeance immediate, donnees meteo et spread acceptables pour un petit montant de paper-trading. |
 | Will the highest temperature in New York City be between 58-59°F on November 29? | NO | $13.30 | 0.72 | $17.85 | 11-29 | (audit Gemini indisponible) |
-| Will the highest temperature in Munich be -2°C or below on December 4? | NO | $13.13 | 0.81 | $10.60 | 12-04 | Pari cohérent. Modèle, station EDDM et unitésCelsius alignés sur les règles météo. Aucune anomalie détectée malgré une liquidité faible. |
+| Will the highest temperature in Munich be -2°C or below on December 4? | NO | $13.13 | 0.81 | $11.58 | 12-04 | Pari cohérent. Modèle, station EDDM et unitésCelsius alignés sur les règles météo. Aucune anomalie détectée malgré une liquidité faible. |
 | Will the highest temperature in London be 14°C on December 2? | NO | $12.86 | 0.32 | $0.00 | 12-02 | Paramètres cohérents. Station EGLC, unité Celsius et date cible alignées. L'écart est modéré et la liquidité suffisante pour ce petit montant fictif. |
 | Will the highest temperature in London be 11°C on December 3? | NO | $12.02 | 0.32 | $0.04 | 12-03 | Paramètres cohérents (station EGLC, unités °C, date valide). Modèle bien calibré sans aberration manifeste de probabilité ou de liquidité. |
 | Will the highest temperature in Munich be 0°C on December 2? | NO | $11.59 | 0.59 | $19.79 | 12-02 | Pari cohérent. Données météo claires pour EDDM, modèle probabiliste solide et edge crédible sans ambiguïté sur les règles ou les unités. |
