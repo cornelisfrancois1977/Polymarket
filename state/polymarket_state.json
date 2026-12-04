@@ -564,7 +564,7 @@
    "opened": "2026-12-04",
    "p_final": 0.08962284800154609,
    "edge": 0.10537715199845388,
-   "mark": 0.805,
+   "mark": 0.75,
    "why": "Pari coh\u00e9rent. Mod\u00e8le, station EDDM et unit\u00e9sCelsius align\u00e9s sur les r\u00e8gles m\u00e9t\u00e9o. Aucune anomalie d\u00e9tect\u00e9e malgr\u00e9 une liquidit\u00e9 faible.",
    "family": "weather",
    "audit": "APPROVE",
@@ -39560,6 +39560,12 @@
    "equity": 895.18,
    "cash": 649.8,
    "open": 30
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 894.28,
+   "cash": 649.8,
+   "open": 30
   }
  ],
  "eval": {
@@ -40235,7 +40241,7 @@
    }
   },
   "2026-12-04": {
-   "equity": 895.18,
+   "equity": 894.28,
    "skill": {
     "stat": null,
     "ml": null,
