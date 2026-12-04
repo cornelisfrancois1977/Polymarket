@@ -37016,6 +37016,424 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7499830": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "mexico city",
+    "icao": "MMMX",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": null,
+    "hi": 15,
+    "mu_c": 23.366666666666664,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499831": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "mexico city",
+    "icao": "MMMX",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 16,
+    "hi": 16,
+    "mu_c": 23.366666666666664,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499832": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "mexico city",
+    "icao": "MMMX",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 17,
+    "hi": 17,
+    "mu_c": 23.366666666666664,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499833": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "mexico city",
+    "icao": "MMMX",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 18,
+    "hi": 18,
+    "mu_c": 23.366666666666664,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499834": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "mexico city",
+    "icao": "MMMX",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 19,
+    "hi": 19,
+    "mu_c": 23.366666666666664,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499835": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.007813704022631984,
+   "gemini": null,
+   "final": 0.0018551406946378279,
+   "x": null,
+   "wspec": {
+    "city": "mexico city",
+    "icao": "MMMX",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 20,
+    "hi": 20,
+    "mu_c": 23.366666666666664,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499836": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.05145720089052125,
+   "gemini": null,
+   "final": 0.00330508906350112,
+   "x": null,
+   "wspec": {
+    "city": "mexico city",
+    "icao": "MMMX",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 21,
+    "hi": 21,
+    "mu_c": 23.366666666666664,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499837": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.17517202432606344,
+   "gemini": null,
+   "final": 0.004969024849541231,
+   "x": null,
+   "wspec": {
+    "city": "mexico city",
+    "icao": "MMMX",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 22,
+    "hi": 22,
+    "mu_c": 23.366666666666664,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499838": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.9995,
+   "weather": 0.3091569496164768,
+   "gemini": null,
+   "final": 0.9899840426522191,
+   "x": null,
+   "wspec": {
+    "city": "mexico city",
+    "icao": "MMMX",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 23,
+    "hi": 23,
+    "mu_c": 23.366666666666664,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499839": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.28329282954037993,
+   "gemini": null,
+   "final": 0.00598090679455047,
+   "x": null,
+   "wspec": {
+    "city": "mexico city",
+    "icao": "MMMX",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 24,
+    "hi": 24,
+    "mu_c": 23.366666666666664,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499840": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.17247128941430767,
+   "gemini": null,
+   "final": 0.004941206705620431,
+   "x": null,
+   "wspec": {
+    "city": "mexico city",
+    "icao": "MMMX",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 25,
+    "hi": null,
+    "mu_c": 23.366666666666664,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499841": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "panama city",
+    "icao": "MPMG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": null,
+    "hi": 23,
+    "mu_c": 31.2,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499842": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "panama city",
+    "icao": "MPMG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 24,
+    "hi": 24,
+    "mu_c": 31.2,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499843": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "panama city",
+    "icao": "MPMG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 25,
+    "hi": 25,
+    "mu_c": 31.2,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499844": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "panama city",
+    "icao": "MPMG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 26,
+    "hi": 26,
+    "mu_c": 31.2,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499845": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "panama city",
+    "icao": "MPMG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 27,
+    "hi": 27,
+    "mu_c": 31.2,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499846": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.01120099399075214,
+   "gemini": null,
+   "final": 0.002068471136882111,
+   "x": null,
+   "wspec": {
+    "city": "panama city",
+    "icao": "MPMG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 28,
+    "hi": 28,
+    "mu_c": 31.2,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499847": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.0660657308897728,
+   "gemini": null,
+   "final": 0.0035780419454001385,
+   "x": null,
+   "wspec": {
+    "city": "panama city",
+    "icao": "MPMG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 29,
+    "hi": 29,
+    "mu_c": 31.2,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499848": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.2015442600548884,
+   "gemini": null,
+   "final": 0.005231929357251938,
+   "x": null,
+   "wspec": {
+    "city": "panama city",
+    "icao": "MPMG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 30,
+    "hi": 30,
+    "mu_c": 31.2,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499849": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.9995,
+   "weather": 0.318871862083218,
+   "gemini": null,
+   "final": 0.9901173229328181,
+   "x": null,
+   "wspec": {
+    "city": "panama city",
+    "icao": "MPMG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 31,
+    "hi": 31,
+    "mu_c": 31.2,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499850": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.2619634268674542,
+   "gemini": null,
+   "final": 0.005792022438402172,
+   "x": null,
+   "wspec": {
+    "city": "panama city",
+    "icao": "MPMG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 32,
+    "hi": 32,
+    "mu_c": 31.2,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7499851": {
+   "ts": 1796346084.264037,
+   "p_mkt": 0.0005,
+   "weather": 0.13933024744962186,
+   "gemini": null,
+   "final": 0.00458218088726562,
+   "x": null,
+   "wspec": {
+    "city": "panama city",
+    "icao": "MPMG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 33,
+    "hi": null,
+    "mu_c": 31.2,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -37407,6 +37825,12 @@
   {
    "date": "2026-12-03",
    "equity": 896.38,
+   "cash": 671.48,
+   "open": 28
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 896.05,
    "cash": 671.48,
    "open": 28
   },
