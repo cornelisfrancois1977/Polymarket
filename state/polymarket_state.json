@@ -545,7 +545,7 @@
    "opened": "2026-12-04",
    "p_final": 0.5679934733096601,
    "edge": 0.08700652669033992,
-   "mark": 0.030000000000000027,
+   "mark": 0.02100000000000002,
    "why": "Parametres valides: station EGLC correcte, date coherente (2026), ecart-type plausible pour le jour J. Aucun piege reglementaire detecte.",
    "family": "weather",
    "audit": "APPROVE",
@@ -43552,6 +43552,25 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7526118": {
+   "ts": 1796395396.894907,
+   "p_mkt": 0.985,
+   "weather": 0.31736653989322333,
+   "gemini": null,
+   "final": 0.936993816277949,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 22,
+    "hi": 22,
+    "mu_c": 21.766666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -44039,6 +44058,12 @@
   {
    "date": "2026-12-04",
    "equity": 879.36,
+   "cash": 637.39,
+   "open": 32
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 879.14,
    "cash": 637.39,
    "open": 32
   }
@@ -44744,7 +44769,7 @@
    }
   },
   "2026-12-04": {
-   "equity": 879.36,
+   "equity": 879.14,
    "skill": {
     "stat": null,
     "ml": null,
