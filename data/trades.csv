@@ -30,3 +30,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-04T03:02:02+00:00,open,7525702,Will the highest temperature in London be 12°C on December 4?,NO,24.7826,0.345,,0.568,0.087
 2026-12-04T05:54:38+00:00,open,7525761,Will the highest temperature in Munich be -2°C or below on December 4?,NO,16.3106,0.805,,0.0896,0.1054
 2026-12-04T08:02:13+00:00,open,7525837,Will the highest temperature in Milan be 11°C or higher on December 4?,NO,10.0763,0.655,,0.2913,0.0537
+2026-12-04T09:02:12+00:00,open,7525382,Will the highest temperature in Warsaw be 2°C on December 4?,NO,33.2,0.175,,0.7144,0.1106

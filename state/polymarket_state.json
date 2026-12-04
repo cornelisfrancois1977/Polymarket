@@ -1,5 +1,5 @@
 {
- "cash": 643.2,
+ "cash": 637.3900000000001,
  "bankroll0": 1000.0,
  "positions": {
   "7387385": {
@@ -545,7 +545,7 @@
    "opened": "2026-12-04",
    "p_final": 0.5679934733096601,
    "edge": 0.08700652669033992,
-   "mark": 0.35,
+   "mark": 0.31000000000000005,
    "why": "Parametres valides: station EGLC correcte, date coherente (2026), ecart-type plausible pour le jour J. Aucun piege reglementaire detecte.",
    "family": "weather",
    "audit": "APPROVE",
@@ -564,7 +564,7 @@
    "opened": "2026-12-04",
    "p_final": 0.08962284800154609,
    "edge": 0.10537715199845388,
-   "mark": 0.71,
+   "mark": 0.87,
    "why": "Pari coh\u00e9rent. Mod\u00e8le, station EDDM et unit\u00e9sCelsius align\u00e9s sur les r\u00e8gles m\u00e9t\u00e9o. Aucune anomalie d\u00e9tect\u00e9e malgr\u00e9 une liquidit\u00e9 faible.",
    "family": "weather",
    "audit": "APPROVE",
@@ -583,12 +583,31 @@
    "opened": "2026-12-04",
    "p_final": 0.291328019932953,
    "edge": 0.05367198006704699,
-   "mark": 0.655,
+   "mark": 0.6,
    "why": "Pari coh\u00e9rent : la station, la date et l'unit\u00e9 correspondent. La probabilit\u00e9 du mod\u00e8le est align\u00e9e avec la pr\u00e9vision m\u00e9t\u00e9o et l'edge est faible mais cr\u00e9dible vu la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
    "srcs": {
     "weather": 0.1393
+   }
+  },
+  "7525382": {
+   "side": "NO",
+   "shares": 33.19999999999999,
+   "cost": 5.81,
+   "entry_price": 0.17500000000000004,
+   "q": "Will the highest temperature in Warsaw be 2\u00b0C on December 4?",
+   "event": "1493405",
+   "end_ts": 1796385600.0,
+   "opened": "2026-12-04",
+   "p_final": 0.7143517445840221,
+   "edge": 0.11064825541597789,
+   "mark": 0.17500000000000004,
+   "why": "Param\u00e8tres m\u00e9t\u00e9o coh\u00e9rents (station EPWA, unit\u00e9s Celsius, date et pr\u00e9visions valides). Liquidit\u00e9 faible mais mise proportionn\u00e9e pour du paper-trading.",
+   "family": "weather",
+   "audit": "APPROVE",
+   "srcs": {
+    "weather": 0.2526
    }
   }
  },
@@ -41747,6 +41766,481 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7525835": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.205,
+   "weather": 0.3156384454815314,
+   "gemini": null,
+   "final": 0.2348905588641648,
+   "x": null,
+   "wspec": {
+    "city": "milan",
+    "icao": "LIMC",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 9,
+    "hi": 9,
+    "mu_c": 8.733333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7525836": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.26,
+   "weather": 0.19096716916636214,
+   "gemini": null,
+   "final": 0.2377056939914336,
+   "x": null,
+   "wspec": {
+    "city": "milan",
+    "icao": "LIMC",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 10,
+    "hi": 10,
+    "mu_c": 8.733333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7525908": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.973,
+   "weather": 0.29081653691277665,
+   "gemini": null,
+   "final": 0.903937096933063,
+   "x": null,
+   "wspec": {
+    "city": "chongqing",
+    "icao": "ZUCK",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 19,
+    "hi": 19,
+    "mu_c": 19.566666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7525910": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.0235,
+   "weather": 0.3038020489804033,
+   "gemini": null,
+   "final": 0.05428674397120076,
+   "x": null,
+   "wspec": {
+    "city": "chongqing",
+    "icao": "ZUCK",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 20,
+    "hi": 20,
+    "mu_c": 19.566666666666666,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7525952": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.989,
+   "weather": 0.15453802869082833,
+   "gemini": null,
+   "final": 0.9333500764150189,
+   "x": null,
+   "wspec": {
+    "city": "wuhan",
+    "icao": "ZHHH",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 20,
+    "hi": 20,
+    "mu_c": 21.5,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7525967": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.9915,
+   "weather": 0.32120167648009756,
+   "gemini": null,
+   "final": 0.9571777174933093,
+   "x": null,
+   "wspec": {
+    "city": "chengdu",
+    "icao": "ZUUU",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 18,
+    "hi": 18,
+    "mu_c": 17.866666666666664,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7525968": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.006,
+   "weather": 0.21208750189204273,
+   "gemini": null,
+   "final": 0.018511087357645263,
+   "x": null,
+   "wspec": {
+    "city": "chengdu",
+    "icao": "ZUUU",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 19,
+    "hi": 19,
+    "mu_c": 17.866666666666664,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7525997": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.0005,
+   "weather": 0.03549389512972717,
+   "gemini": null,
+   "final": 0.0029429222147065856,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": null,
+    "hi": -5,
+    "mu_c": -2.3333333333333335,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526000": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.03,
+   "weather": 0.3115292595374731,
+   "gemini": null,
+   "final": 0.06469656184187045,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": -2,
+    "hi": -2,
+    "mu_c": -2.3333333333333335,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526001": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.003,
+   "weather": 0.1804179041011592,
+   "gemini": null,
+   "final": 0.01078929889726203,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": -1,
+    "hi": -1,
+    "mu_c": -2.3333333333333335,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526003": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.0025,
+   "weather": 0.05417372542642129,
+   "gemini": null,
+   "final": 0.006367048482113454,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 0,
+    "hi": 0,
+    "mu_c": -2.3333333333333335,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526004": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.001,
+   "weather": 0.008409634073572647,
+   "gemini": null,
+   "final": 0.0018967629698520264,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 1,
+    "hi": 1,
+    "mu_c": -2.3333333333333335,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526005": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 2,
+    "hi": 2,
+    "mu_c": -2.3333333333333335,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526006": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 3,
+    "hi": 3,
+    "mu_c": -2.3333333333333335,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526008": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 4,
+    "hi": 4,
+    "mu_c": -2.3333333333333335,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526009": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 5,
+    "hi": null,
+    "mu_c": -2.3333333333333335,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526012": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": null,
+    "hi": 3,
+    "mu_c": 6.733333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526013": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.0005,
+   "weather": 0.027838939755278957,
+   "gemini": null,
+   "final": 0.0027301793391926073,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 4,
+    "hi": 4,
+    "mu_c": 6.733333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526014": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.0005,
+   "weather": 0.12066294215811174,
+   "gemini": null,
+   "final": 0.004361455241725525,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 5,
+    "hi": 5,
+    "mu_c": 6.733333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526018": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.047,
+   "weather": 0.19096716916636225,
+   "gemini": null,
+   "final": 0.0731182159919896,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 8,
+    "hi": 8,
+    "mu_c": 6.733333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526019": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.003,
+   "weather": 0.059912699637871825,
+   "gemini": null,
+   "final": 0.007463626701013192,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 9,
+    "hi": 9,
+    "mu_c": 6.733333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526020": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.001,
+   "weather": 0.009719790862374289,
+   "gemini": null,
+   "final": 0.0019815834204263646,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 10,
+    "hi": 10,
+    "mu_c": 6.733333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526022": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.0015,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.0021534167388035015,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 11,
+    "hi": 11,
+    "mu_c": 6.733333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526023": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 12,
+    "hi": 12,
+    "mu_c": 6.733333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7526024": {
+   "ts": 1796374854.89768,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 13,
+    "hi": null,
+    "mu_c": 6.733333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -42200,6 +42694,12 @@
    "equity": 894.62,
    "cash": 643.2,
    "open": 31
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 895.69,
+   "cash": 637.39,
+   "open": 32
   }
  ],
  "eval": {
@@ -42714,6 +43214,20 @@
    "edge": 0.0537,
    "comment": "Pari coh\u00e9rent : la station, la date et l'unit\u00e9 correspondent. La probabilit\u00e9 du mod\u00e8le est align\u00e9e avec la pr\u00e9vision m\u00e9t\u00e9o et l'edge est faible mais cr\u00e9dible vu la liquidit\u00e9.",
    "family": "weather"
+  },
+  {
+   "ts": 1796374932.779464,
+   "kind": "open",
+   "id": "7525382",
+   "q": "Will the highest temperature in Warsaw be 2\u00b0C on December 4?",
+   "side": "NO",
+   "stake": 5.81,
+   "price": 0.175,
+   "p_side": 0.2856,
+   "p_mkt_side": 0.145,
+   "edge": 0.1106,
+   "comment": "Param\u00e8tres m\u00e9t\u00e9o coh\u00e9rents (station EPWA, unit\u00e9s Celsius, date et pr\u00e9visions valides). Liquidit\u00e9 faible mais mise proportionn\u00e9e pour du paper-trading.",
+   "family": "weather"
   }
  ],
  "vetoes_open": {
@@ -42889,7 +43403,7 @@
    }
   },
   "2026-12-04": {
-   "equity": 894.62,
+   "equity": 895.69,
    "skill": {
     "stat": null,
     "ml": null,
