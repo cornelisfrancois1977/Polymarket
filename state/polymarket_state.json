@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.769661094235813,
    "edge": 0.08533890576418701,
-   "mark": 0.0010000000000000009,
+   "mark": 0.0,
    "why": "Pari coh\u00e9rent. Les r\u00e8gles m\u00e9t\u00e9o (EGLC, Celsius, METAR) sont respect\u00e9es et l'\u00e9cart avec le mod\u00e8le reste plausible pour cette liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -5288,6 +5288,12 @@
    "equity": 914.31,
    "cash": 894.58,
    "open": 4
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 914.28,
+   "cash": 894.58,
+   "open": 4
   }
  ],
  "eval": {
@@ -10106,7 +10112,7 @@
    }
   },
   "2026-12-05": {
-   "equity": 914.31,
+   "equity": 914.28,
    "skill": {
     "stat": null,
     "ml": null,

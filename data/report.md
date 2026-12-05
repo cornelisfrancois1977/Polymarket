@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-05 18:02 UTC
+## Polymarket paper — 2026-12-05 19:01 UTC
 
-Equity $914.31 (départ $1,000, -8.6%) | cash $894.58 | 4 paris ouverts | exposition $23.05
+Equity $914.28 (départ $1,000, -8.6%) | cash $894.58 | 4 paris ouverts | exposition $23.05
 Paris clos: 33 | taux de réussite 33% | ROI sur mises -22.2%
 
 **Poids appris:** stat 0%, ml 0%, gemini 25% (le prix garde 75%)
@@ -13,4 +13,4 @@ Paris clos: 33 | taux de réussite 33% | ROI sur mises -22.2%
 | Will the highest temperature in Ankara be 5°C on December 5? | NO | $6.53 | 0.56 | $11.75 | 12-05 | Pari cohérent. Données météo cohérentes, station LTAC correcte, échéance très proche (décembre 2026 est probablement une coquille dans l'énoncé mais la date cible 2026-12-05 concorde avec les règles). |
 | Will the highest temperature in Milan be 11°C on December 5? | NO | $6.00 | 0.76 | $7.94 | 12-05 | Donnees coherentes. Station LIMC, date 2026-12-05, temperature 11°C, ecart-type et previsions meteorologiques plausibles. Pas d'aberration detectee. |
 | Will the highest temperature in Munich be -1°C on December 5? | NO | $5.43 | 0.16 | $0.00 | 12-05 | Pari cohérent. Modèle aligné avec les données météo (station EDDM, prévision 0.3°C), risque et liquidité maîtrisés pour ce test en paper trading. |
-| Will the highest temperature in London be 10°C on December 5? | NO | $5.09 | 0.15 | $0.04 | 12-05 | Pari cohérent. Les règles météo (EGLC, Celsius, METAR) sont respectées et l'écart avec le modèle reste plausible pour cette liquidité. |
+| Will the highest temperature in London be 10°C on December 5? | NO | $5.09 | 0.15 | $0.00 | 12-05 | Pari cohérent. Les règles météo (EGLC, Celsius, METAR) sont respectées et l'écart avec le modèle reste plausible pour cette liquidité. |
