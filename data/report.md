@@ -1,12 +1,12 @@
-## Polymarket paper — 2026-12-05 17:02 UTC
+## Polymarket paper — 2026-12-05 18:02 UTC
 
 Equity $914.31 (départ $1,000, -8.6%) | cash $894.58 | 4 paris ouverts | exposition $23.05
 Paris clos: 33 | taux de réussite 33% | ROI sur mises -22.2%
 
 **Poids appris:** stat 0%, ml 0%, gemini 25% (le prix garde 75%)
 **Skill backtest vs prix (Brier):** {'platt': -0.0051, 'logit': -0.0118, 'hgb': -0.0727} sur 536 marchés
-**Skill LIVE vs prix (résolutions réelles):** stat: n=0, trop tôt | ml: n=0, trop tôt | gemini: n=0, trop tôt | weather: -297.3% (n=500) | final: +0.8% (n=500)
-**Météo:** poids 0% | 229 événements résolus (preuve requise: 25) | biais °C / échelle sigma: LEMD -0.2/x0.97, KDAL +0.1/x0.92, LTFM -0.1/x0.88, VHHH +0.2/x0.93, MPMG +0.2/x0.93, KAUS +0.2/x0.86, OEJN +0.3/x0.82, KDEN -0.0/x0.98, SBGR -0.0/x0.82, EPWA +0.2/x0.84, FACT +0.1/x0.88, KMIA +0.5/x0.93, RCSS +0.7/x1.00, CYYZ +0.2/x0.88, LLBG +0.2/x0.86, RJTT +0.2/x0.84, KSFO +0.1/x0.85, LIMC +0.3/x0.93, ZSPD +0.2/x0.99, WSSS +0.5/x0.93, LFPB +0.2/x1.08, NZWN +0.8/x1.10, EHAM +0.0/x0.78, EDDM -0.6/x0.95, KHOU +0.4/x1.04, EFHK +0.1/x0.87, ZUUU -0.1/x1.11, SAEZ +0.2/x0.95, EGLC +0.3/x0.80, ZBAA +0.6/x0.93, KLAX +0.1/x0.85, ZUCK +0.1/x0.95, WMKK +0.2/x1.03, KORD +0.1/x0.93, RKPK -0.1/x1.35, KATL +0.0/x0.85, KSEA +0.2/x0.84, OPKC +0.2/x0.90, ZHHH -0.1/x1.10, ZSQD -0.0/x0.95, MMMX +0.0/x0.86, LTAC +0.1/x0.86, UUWW -0.1/x0.93, KLGA +0.3/x0.87, ZGSZ +0.1/x0.96, RKSI +0.2/x0.86, RPLL +0.2/x1.02, VILK -0.1/x0.82, ZGGG +0.2/x1.07
+**Skill LIVE vs prix (résolutions réelles):** stat: n=0, trop tôt | ml: n=0, trop tôt | gemini: n=0, trop tôt | weather: -308.1% (n=500) | final: +0.8% (n=500)
+**Météo:** poids 0% | 230 événements résolus (preuve requise: 25) | biais °C / échelle sigma: LEMD -0.2/x0.97, KDAL +0.1/x0.92, LTFM -0.1/x0.88, VHHH +0.2/x0.93, MPMG +0.2/x0.93, KAUS +0.2/x0.86, OEJN +0.3/x0.82, KDEN -0.0/x0.98, SBGR -0.0/x0.82, EPWA +0.2/x0.84, FACT +0.1/x0.88, KMIA +0.5/x0.93, RCSS +0.7/x1.00, CYYZ +0.2/x0.88, LLBG +0.2/x0.86, RJTT +0.2/x0.84, KSFO +0.1/x0.85, LIMC +0.3/x0.93, ZSPD +0.2/x0.99, WSSS +0.5/x0.93, LFPB +0.2/x1.08, NZWN +0.8/x1.10, EHAM +0.0/x0.78, EDDM -0.6/x0.95, KHOU +0.4/x1.04, EFHK +0.1/x0.87, ZUUU -0.1/x1.11, SAEZ +0.2/x0.95, EGLC +0.3/x0.80, ZBAA +0.6/x0.93, KLAX +0.1/x0.85, ZUCK +0.1/x0.95, WMKK +0.2/x1.03, KORD +0.1/x0.93, RKPK -0.1/x1.35, KATL +0.0/x0.85, KSEA +0.2/x0.84, OPKC +0.2/x0.90, ZHHH +0.1/x1.20, ZSQD -0.0/x0.95, MMMX +0.0/x0.86, LTAC +0.1/x0.86, UUWW -0.1/x0.93, KLGA +0.3/x0.87, ZGSZ +0.1/x0.96, RKSI +0.2/x0.86, RPLL +0.2/x1.02, VILK -0.1/x0.82, ZGGG +0.2/x1.07
 
 | Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
 |---|---|---|---|---|---|---|
