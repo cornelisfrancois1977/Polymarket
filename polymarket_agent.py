@@ -605,7 +605,9 @@ def source_weights(state, models):
             w["ml"] = base
     if GEMINI_MODE == "blend":
         sk, n = live_skill(state, "gemini")
-        if n >= LIVE_MIN_N and sk is not None and sk > 0:
+        if n < LIVE_MIN_N:
+            w["gemini"] = 0.10
+        elif sk is not None and sk > 0:
             w["gemini"] = W_GEM_MAX * min(1.0, sk / SKILL_FULL)
     tot = sum(w.values())
     if tot > W_TOTAL_MAX:
