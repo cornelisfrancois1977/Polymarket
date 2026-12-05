@@ -51,7 +51,7 @@
    "opened": "2026-12-05",
    "p_final": 0.7168755521565827,
    "edge": 0.12812444784341726,
-   "mark": 0.010000000000000009,
+   "mark": 0.008000000000000007,
    "why": "Pari coh\u00e9rent. Mod\u00e8le align\u00e9 avec les donn\u00e9es m\u00e9t\u00e9o (station EDDM, pr\u00e9vision 0.3\u00b0C), risque et liquidit\u00e9 ma\u00eetris\u00e9s pour ce test en paper trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -70,7 +70,7 @@
    "opened": "2026-12-05",
    "p_final": 0.19148731140641362,
    "edge": 0.05351268859358638,
-   "mark": 0.88,
+   "mark": 0.64,
    "why": "Donnees coherentes. Station LIMC, date 2026-12-05, temperature 11\u00b0C, ecart-type et previsions meteorologiques plausibles. Pas d'aberration detectee.",
    "family": "weather",
    "audit": "APPROVE",
@@ -89,7 +89,7 @@
    "opened": "2026-12-05",
    "p_final": 0.060745887236965224,
    "edge": 0.06525411276303472,
-   "mark": 0.751,
+   "mark": 0.86,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires pour RKPK, source officielle METAR sans ambigu\u00eft\u00e9, et edge modeste align\u00e9 avec la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -537,7 +537,7 @@
    },
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes avec la station VILK, date cible correcte et \u00e9cart de prix exploitable sans aberration apparente.",
    "outcome": "YES",
-   "comment": null
+   "comment": "Erreur de calibration du mod\u00e8le m\u00e9t\u00e9o et impr\u00e9cision des pr\u00e9visions \u00e0 l'\u00e9chelle locale. Le\u00e7on : affiner les seuils de temp\u00e9rature critique pour les stations indiennes en hiver."
   },
   {
    "id": "7412430",
@@ -559,7 +559,7 @@
    },
    "why": "Pari coh\u00e9rent : station EHAM, unit\u00e9 \u00b0C, date et seuil \u22658\u00b0C conformes aux r\u00e8gles. Pr\u00e9vision (6,4\u00b0C) favorable au NO, edge cr\u00e9dible (7,1%) et mise adapt\u00e9e \u00e0 la liquidit\u00e9.",
    "outcome": "YES",
-   "comment": null
+   "comment": "Erreur de mod\u00e8le : sous-estimation de la temp\u00e9rature maximale (6,4\u00b0C pr\u00e9vus vs 8\u00b0C mesur\u00e9s). Al\u00e9a m\u00e9t\u00e9orologique ou biais de calibration du mod\u00e8le sur les seuils critiques. Le\u00e7on : \u00e9largir la marge de s\u00e9curit\u00e9 pour les paris m\u00e9t\u00e9o proches du seuil."
   },
   {
    "id": "7387287",
@@ -581,7 +581,7 @@
    },
    "why": "(audit Gemini indisponible)",
    "outcome": "YES",
-   "comment": null
+   "comment": "Erreur de calibration du mod\u00e8le m\u00e9t\u00e9o face \u00e0 une forte volatilit\u00e9 thermique. Le\u00e7on : affiner l'intervalle de confiance pour les pr\u00e9visions de temp\u00e9rature limite."
   },
   {
    "id": "7525382",
@@ -603,7 +603,7 @@
    },
    "why": "Param\u00e8tres m\u00e9t\u00e9o coh\u00e9rents (station EPWA, unit\u00e9s Celsius, date et pr\u00e9visions valides). Liquidit\u00e9 faible mais mise proportionn\u00e9e pour du paper-trading.",
    "outcome": "YES",
-   "comment": null
+   "comment": "Erreur de mod\u00e8le : mauvaise calibration thermique. La temp\u00e9rature r\u00e9elle a atteint 2\u00b0C malgr\u00e9 la pr\u00e9vision. Le\u00e7on : int\u00e9grer une marge d'incertitude plus large sur les seuils de temp\u00e9rature critique en hiver."
   },
   {
    "id": "7469337",
@@ -625,7 +625,7 @@
    },
    "why": "Pari coh\u00e9rent : la temp\u00e9rature moyenne pr\u00e9vue (31.4\u00b0C) est inf\u00e9rieure \u00e0 la bande 33\u00b0C, l'\u00e9cart-type est coh\u00e9rent et les r\u00e8gles de la station WSSS sont respect\u00e9es sans ambigu\u00eft\u00e9.",
    "outcome": "YES",
-   "comment": null
+   "comment": "Erreur de mod\u00e8le : la probabilit\u00e9 accord\u00e9e au seuil \u00e9tait trop \u00e9lev\u00e9e face \u00e0 la variabilit\u00e9 locale. Le\u00e7on : affiner l'\u00e9talonnage des pics de chaleur extr\u00eame sous les tropiques."
   },
   {
    "id": "7441825",
@@ -669,7 +669,7 @@
    },
    "why": "Pari coh\u00e9rent : station CYYZ, unit\u00e9 \u00b0C, bande [10, 10] et date du 29/11/2026 align\u00e9es avec les r\u00e8gles. Edge de 7,8 % r\u00e9aliste, liquidit\u00e9 suffisante et aucun doublon d\u00e9tect\u00e9.",
    "outcome": "NO",
-   "comment": null
+   "comment": "Bon trade : alignement correct des param\u00e8tres (station CYYZ, unit\u00e9 \u00b0C, date). L'edge de 7,8 % \u00e9tait valide. Le gain confirme la bonne calibration du mod\u00e8le m\u00e9t\u00e9o."
   },
   {
    "id": "7525761",
@@ -691,7 +691,7 @@
    },
    "why": "Pari coh\u00e9rent. Mod\u00e8le, station EDDM et unit\u00e9sCelsius align\u00e9s sur les r\u00e8gles m\u00e9t\u00e9o. Aucune anomalie d\u00e9tect\u00e9e malgr\u00e9 une liquidit\u00e9 faible.",
    "outcome": "NO",
-   "comment": null
+   "comment": "Bon trade. Calibration et unit\u00e9s Celsius align\u00e9es avec la station EDDM. Le pari NO \u00e9tait justifi\u00e9 par l'edge statistique. Aucune erreur, bonne gestion du risque."
   },
   {
    "id": "7469224",
@@ -713,7 +713,7 @@
    },
    "why": "Parametres coherents, station LFPB correcte, echeance immediate, donnees meteo et spread acceptables pour un petit montant de paper-trading.",
    "outcome": "YES",
-   "comment": null
+   "comment": "Erreur de mod\u00e8le : la probabilit\u00e9 \u00e9tait trop confiante malgr\u00e9 la volatilit\u00e9 de la station LFPB. Le\u00e7on : \u00e9largir la marge d'erreur pour les temp\u00e9ratures de seuil \u00e0 courte \u00e9ch\u00e9ance."
   },
   {
    "id": "7441746",
@@ -735,7 +735,7 @@
    },
    "why": "Param\u00e8tres coh\u00e9rents, station EGLC correcte, date future (d\u00e9cembre 2026) avec un lead time de 0 jour incoh\u00e9rent avec l'ann\u00e9e mais accept\u00e9 pour le test papier.",
    "outcome": "NO",
-   "comment": null
+   "comment": "Bon trade gagnant. Erreur de mod\u00e9lisation initiale corrig\u00e9e par le march\u00e9 : la probabilit\u00e9 finale sous-estimait l'issue NO malgr\u00e9 un bon edge. Le\u00e7on : affiner la calibration des pr\u00e9visions m\u00e9t\u00e9o \u00e0 court terme."
   },
   {
    "id": "7388571",
@@ -7048,6 +7048,12 @@
    "equity": 911.59,
    "cash": 884.76,
    "open": 5
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 910.68,
+   "cash": 884.76,
+   "open": 5
   }
  ],
  "eval": {
@@ -11866,7 +11872,7 @@
    }
   },
   "2026-12-05": {
-   "equity": 911.59,
+   "equity": 910.68,
    "skill": {
     "stat": null,
     "ml": null,
@@ -11884,7 +11890,7 @@
    "w": {
     "stat": 0.0,
     "ml": 0.0,
-    "gemini": 0.1,
+    "gemini": 0.25,
     "weather": 0.0
    }
   }
