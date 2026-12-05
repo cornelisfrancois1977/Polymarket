@@ -68,3 +68,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-05T13:15:04+00:00,settle,7388571,Will the highest temperature in New York City be between 58-59°F on November 29?,NO,18.3448,1.0,5.0448,,
 2026-12-05T13:15:04+00:00,settle,7495216,Will the highest temperature in Munich be -1°C on December 3?,NO,15.3945,0.0,-8.39,,
 2026-12-05T13:15:04+00:00,settle,7469282,Will the highest temperature in Munich be 0°C on December 2?,NO,19.812,1.0,8.222,,
+2026-12-05T16:00:56+00:00,settle,7552765,Will the highest temperature in Busan be 14°C or below on December 5?,NO,9.8284,1.0,1.2384,,
