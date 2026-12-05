@@ -621,7 +621,7 @@
    "opened": "2026-12-05",
    "p_final": 0.769661094235813,
    "edge": 0.08533890576418701,
-   "mark": 0.13,
+   "mark": 0.050000000000000044,
    "why": "Pari coh\u00e9rent. Les r\u00e8gles m\u00e9t\u00e9o (EGLC, Celsius, METAR) sont respect\u00e9es et l'\u00e9cart avec le mod\u00e8le reste plausible pour cette liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -678,7 +678,7 @@
    "opened": "2026-12-05",
    "p_final": 0.19148731140641362,
    "edge": 0.05351268859358638,
-   "mark": 0.55,
+   "mark": 0.83,
    "why": "Donnees coherentes. Station LIMC, date 2026-12-05, temperature 11\u00b0C, ecart-type et previsions meteorologiques plausibles. Pas d'aberration detectee.",
    "family": "weather",
    "audit": "APPROVE",
@@ -697,7 +697,7 @@
    "opened": "2026-12-05",
    "p_final": 0.060745887236965224,
    "edge": 0.06525411276303472,
-   "mark": 0.874,
+   "mark": 0.785,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires pour RKPK, source officielle METAR sans ambigu\u00eft\u00e9, et edge modeste align\u00e9 avec la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -52539,6 +52539,215 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7552798": {
+   "ts": 1796472050.75871,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "kuala lumpur",
+    "icao": "WMKK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": null,
+    "hi": 27,
+    "mu_c": 33.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552799": {
+   "ts": 1796472050.75871,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "kuala lumpur",
+    "icao": "WMKK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 28,
+    "hi": 28,
+    "mu_c": 33.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552800": {
+   "ts": 1796472050.75871,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "kuala lumpur",
+    "icao": "WMKK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 29,
+    "hi": 29,
+    "mu_c": 33.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552801": {
+   "ts": 1796472050.75871,
+   "p_mkt": 0.0005,
+   "weather": 0.015763706183811454,
+   "gemini": null,
+   "final": 0.002294426992022776,
+   "x": null,
+   "wspec": {
+    "city": "kuala lumpur",
+    "icao": "WMKK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 30,
+    "hi": 30,
+    "mu_c": 33.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552802": {
+   "ts": 1796472050.75871,
+   "p_mkt": 0.0005,
+   "weather": 0.08328251468038667,
+   "gemini": null,
+   "final": 0.0038558651315936912,
+   "x": null,
+   "wspec": {
+    "city": "kuala lumpur",
+    "icao": "WMKK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 31,
+    "hi": 31,
+    "mu_c": 33.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552804": {
+   "ts": 1796472050.75871,
+   "p_mkt": 0.0005,
+   "weather": 0.22769674729038486,
+   "gemini": null,
+   "final": 0.005480098006974015,
+   "x": null,
+   "wspec": {
+    "city": "kuala lumpur",
+    "icao": "WMKK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 32,
+    "hi": 32,
+    "mu_c": 33.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552806": {
+   "ts": 1796472050.75871,
+   "p_mkt": 0.9995,
+   "weather": 0.32296018577937685,
+   "gemini": null,
+   "final": 0.9901722415846532,
+   "x": null,
+   "wspec": {
+    "city": "kuala lumpur",
+    "icao": "WMKK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 33,
+    "hi": 33,
+    "mu_c": 33.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552808": {
+   "ts": 1796472050.75871,
+   "p_mkt": 0.0005,
+   "weather": 0.23786736970904088,
+   "gemini": null,
+   "final": 0.005574012237757975,
+   "x": null,
+   "wspec": {
+    "city": "kuala lumpur",
+    "icao": "WMKK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 34,
+    "hi": 34,
+    "mu_c": 33.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552810": {
+   "ts": 1796472050.75871,
+   "p_mkt": 0.0005,
+   "weather": 0.09089911347992119,
+   "gemini": null,
+   "final": 0.003967909507632629,
+   "x": null,
+   "wspec": {
+    "city": "kuala lumpur",
+    "icao": "WMKK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 35,
+    "hi": 35,
+    "mu_c": 33.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552812": {
+   "ts": 1796472050.75871,
+   "p_mkt": 0.0005,
+   "weather": 0.01797965947979341,
+   "gemini": null,
+   "final": 0.002388163438659894,
+   "x": null,
+   "wspec": {
+    "city": "kuala lumpur",
+    "icao": "WMKK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 36,
+    "hi": 36,
+    "mu_c": 33.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552814": {
+   "ts": 1796472050.75871,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "kuala lumpur",
+    "icao": "WMKK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 37,
+    "hi": null,
+    "mu_c": 33.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -53171,6 +53380,12 @@
   {
    "date": "2026-12-05",
    "equity": 876.66,
+   "cash": 605.75,
+   "open": 37
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 875.2,
    "cash": 605.75,
    "open": 37
   }
@@ -53987,7 +54202,7 @@
    }
   },
   "2026-12-05": {
-   "equity": 876.66,
+   "equity": 875.2,
    "skill": {
     "stat": null,
     "ml": null,
