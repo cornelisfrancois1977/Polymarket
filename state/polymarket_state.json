@@ -70,7 +70,7 @@
    "opened": "2026-12-05",
    "p_final": 0.19148731140641362,
    "edge": 0.05351268859358638,
-   "mark": 0.8200000000000001,
+   "mark": 0.908,
    "why": "Donnees coherentes. Station LIMC, date 2026-12-05, temperature 11\u00b0C, ecart-type et previsions meteorologiques plausibles. Pas d'aberration detectee.",
    "family": "weather",
    "audit": "APPROVE",
@@ -89,7 +89,7 @@
    "opened": "2026-12-05",
    "p_final": 0.060745887236965224,
    "edge": 0.06525411276303472,
-   "mark": 0.622,
+   "mark": 0.999,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires pour RKPK, source officielle METAR sans ambigu\u00eft\u00e9, et edge modeste align\u00e9 avec la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -6409,6 +6409,44 @@
     "lead": 0,
     "sigma_c": 1.107637245431946
    }
+  },
+  "7552749": {
+   "ts": 1796480145.045499,
+   "p_mkt": 0.9725,
+   "weather": 0.28792508008410356,
+   "gemini": null,
+   "final": 0.9725,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": -5,
+    "hi": -5,
+    "mu_c": -5.633333333333334,
+    "lead": 0,
+    "sigma_c": 1.1176224837590303
+   }
+  },
+  "7552750": {
+   "ts": 1796480145.045499,
+   "p_mkt": 0.027,
+   "weather": 0.11738004969995541,
+   "gemini": null,
+   "final": 0.027000000000000003,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": -4,
+    "hi": -4,
+    "mu_c": -5.633333333333334,
+    "lead": 0,
+    "sigma_c": 1.1176224837590303
+   }
   }
  },
  "cooldown": {
@@ -7077,6 +7115,12 @@
   {
    "date": "2026-12-05",
    "equity": 909.77,
+   "cash": 884.76,
+   "open": 5
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 914.18,
    "cash": 884.76,
    "open": 5
   }
@@ -11897,7 +11941,7 @@
    }
   },
   "2026-12-05": {
-   "equity": 909.77,
+   "equity": 914.18,
    "skill": {
     "stat": null,
     "ml": null,
