@@ -1,27 +1,17 @@
-## Polymarket paper — 2026-12-05 13:02 UTC
+## Polymarket paper — 2026-12-05 13:16 UTC
 
-Equity $869.38 (départ $1,000, -13.1%) | cash $605.75 | 37 paris ouverts | exposition $394.25
-Paris clos: 0
+Equity $911.08 (départ $1,000, -8.9%) | cash $884.76 | 5 paris ouverts | exposition $31.64
+Paris clos: 32 | taux de réussite 31% | ROI sur mises -23.1%
 
-**Poids appris:** stat 0%, ml 0%, gemini 0% (le prix garde 100%)
+**Poids appris:** stat 0%, ml 0%, gemini 10% (le prix garde 90%)
 **Skill backtest vs prix (Brier):** {'platt': -0.0051, 'logit': -0.0118, 'hgb': -0.0727} sur 536 marchés
-**Skill LIVE vs prix (résolutions réelles):** stat: n=0, trop tôt | ml: n=0, trop tôt | gemini: n=0, trop tôt | weather: n=0, trop tôt | final: n=0, trop tôt
-**Météo:** poids 30% | 0 événements résolus (preuve requise: 25)
+**Skill LIVE vs prix (résolutions réelles):** stat: n=0, trop tôt | ml: n=0, trop tôt | gemini: n=0, trop tôt | weather: -285.7% (n=500) | final: -0.9% (n=500)
+**Météo:** poids 0% | 219 événements résolus (preuve requise: 25) | biais °C / échelle sigma: LEMD -0.2/x0.97, KDAL +0.1/x0.92, LTFM -0.1/x0.88, VHHH +0.2/x0.93, MPMG +0.2/x0.93, KAUS +0.2/x0.86, OEJN +0.3/x0.82, KDEN -0.0/x0.98, SBGR -0.0/x0.82, EPWA +0.2/x0.84, FACT +0.1/x0.88, KMIA +0.5/x0.93, RCSS +0.5/x1.01, CYYZ +0.2/x0.88, LLBG +0.2/x0.86, RJTT +0.3/x0.84, KSFO +0.1/x0.85, LIMC +0.3/x0.93, ZSPD +0.2/x0.99, WSSS +0.5/x0.97, LFPB +0.2/x1.08, NZWN +0.8/x1.10, EHAM +0.0/x0.78, EDDM -0.6/x0.95, KHOU +0.4/x1.04, EFHK +0.1/x0.87, ZUUU -0.2/x1.12, SAEZ +0.2/x0.95, EGLC +0.3/x0.80, ZBAA +0.6/x0.93, KLAX +0.1/x0.85, ZUCK +0.0/x0.96, WMKK +0.2/x1.06, KORD +0.1/x0.93, RKPK +0.3/x0.92, KATL +0.0/x0.85, KSEA +0.2/x0.84, OPKC +0.2/x0.90, ZHHH -0.1/x1.10, ZSQD -0.0/x0.95, MMMX +0.0/x0.86, LTAC +0.1/x0.86, UUWW -0.1/x0.93, KLGA +0.3/x0.87, ZGSZ +0.2/x0.91, RKSI +0.2/x0.89, RPLL +0.2/x1.02, VILK -0.1/x0.82, ZGGG +0.2/x1.07
 
 | Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
 |---|---|---|---|---|---|---|
-| Will the highest temperature in London be 13°C on November 30? | NO | $20.00 | 0.45 | $25.93 | 11-30 | Pari cohérent : station EGLC, unité °C, date (30 nov. 2026), échéance (~2 j) et intervalle [13, 13] conformes aux règles. Paramètres météo réalistes et edge de 11,8 % crédible. |
-| Will the highest temperature in Beijing be 17°C on November 30? | NO | $20.00 | 0.61 | $19.84 | 11-30 | (audit Gemini indisponible) |
-| Will the highest temperature in Tokyo be 15°C on November 29? | NO | $19.91 | 0.08 | $0.00 | 11-29 | (audit Gemini indisponible) |
-| Will the highest temperature in Toronto be 10°C on November 29? | NO | $19.91 | 0.66 | $29.70 | 11-29 | Pari cohérent : station CYYZ, unité °C, bande [10, 10] et date du 29/11/2026 alignées avec les règles. Edge de 7,8 % réaliste, liquidité suffisante et aucun doublon détecté. |
-| Will the highest temperature in Paris be 8°C on December 1? | NO | $19.07 | 0.48 | $19.07 | 12-01 | Paramètres cohérents (station LFPB, date 2026-12-01, unité Celsius). Modèle et liquidité alignés. Pas d'aberration détectée. |
-| Will the highest temperature in Paris be 12°C on December 3? | NO | $18.90 | 0.71 | $0.00 | 12-03 | Pari cohérent. Données météo claires, station LFPB correcte, écart (edge) plausible avec la liquidité. Pas d'aberration détectée. |
-| Will the highest temperature in Munich be 1°C on December 1? | NO | $15.13 | 0.39 | $0.00 | 12-01 | Pari cohérent. Données météo cohérentes avec la station EDDM, échéance très proche, edge et liquidité acceptables pour ce bot fictif. |
-| Will the highest temperature in Paris be 9°C on December 2? | NO | $13.67 | 0.46 | $0.03 | 12-02 | Parametres coherents, station LFPB correcte, echeance immediate, donnees meteo et spread acceptables pour un petit montant de paper-trading. |
-| Will the highest temperature in New York City be between 58-59°F on November 29? | NO | $13.30 | 0.72 | $17.85 | 11-29 | (audit Gemini indisponible) |
-| Will the highest temperature in Munich be -2°C or below on December 4? | NO | $13.13 | 0.81 | $16.29 | 12-04 | Pari cohérent. Modèle, station EDDM et unitésCelsius alignés sur les règles météo. Aucune anomalie détectée malgré une liquidité faible. |
-| Will the highest temperature in London be 14°C on December 2? | NO | $12.86 | 0.32 | $0.00 | 12-02 | Paramètres cohérents. Station EGLC, unité Celsius et date cible alignées. L'écart est modéré et la liquidité suffisante pour ce petit montant fictif. |
-| Will the highest temperature in London be 11°C on December 3? | NO | $12.02 | 0.32 | $0.04 | 12-03 | Paramètres cohérents (station EGLC, unités °C, date valide). Modèle bien calibré sans aberration manifeste de probabilité ou de liquidité. |
-| Will the highest temperature in Munich be 0°C on December 2? | NO | $11.59 | 0.59 | $19.79 | 12-02 | Pari cohérent. Données météo claires pour EDDM, modèle probabiliste solide et edge crédible sans ambiguïté sur les règles ou les unités. |
-| Will the highest temperature in London be 14°C on December 1? | NO | $11.20 | 0.29 | $32.62 | 12-01 | Paramètres cohérents, station EGLC correcte, date future (décembre 2026) avec un lead time de 0 jour incohérent avec l'année mais accepté pour le test papier. |
-| Will the highest temperature in Tel Aviv be 22°C on December 1? | NO | $11.09 | 0.39 | $11.09 | 12-01 | Parametres coherents, station LLBG correcte, echeance 2026-12-01 (attention a l'annee lointaine, mais donnees valides). Liquidite faible mais mise minime. |
+| Will the highest temperature in Busan be 14°C or below on December 5? | NO | $8.59 | 0.87 | $7.40 | 12-05 | Pari cohérent. Données météo claires pour RKPK, source officielle METAR sans ambiguïté, et edge modeste aligné avec la liquidité. |
+| Will the highest temperature in Ankara be 5°C on December 5? | NO | $6.53 | 0.56 | $11.75 | 12-05 | Pari cohérent. Données météo cohérentes, station LTAC correcte, échéance très proche (décembre 2026 est probablement une coquille dans l'énoncé mais la date cible 2026-12-05 concorde avec les règles). |
+| Will the highest temperature in Milan be 11°C on December 5? | NO | $6.00 | 0.76 | $6.44 | 12-05 | Donnees coherentes. Station LIMC, date 2026-12-05, temperature 11°C, ecart-type et previsions meteorologiques plausibles. Pas d'aberration detectee. |
+| Will the highest temperature in Munich be -1°C on December 5? | NO | $5.43 | 0.16 | $0.39 | 12-05 | Pari cohérent. Modèle aligné avec les données météo (station EDDM, prévision 0.3°C), risque et liquidité maîtrisés pour ce test en paper trading. |
+| Will the highest temperature in London be 10°C on December 5? | NO | $5.09 | 0.15 | $0.35 | 12-05 | Pari cohérent. Les règles météo (EGLC, Celsius, METAR) sont respectées et l'écart avec le modèle reste plausible pour cette liquidité. |
