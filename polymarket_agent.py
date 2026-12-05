@@ -81,14 +81,14 @@ SLIPPAGE = 0.005               # ajouté au prix d'achat / retiré au prix de ve
 FEE = 0.0                      # frais par part; la plupart des marchés n'en ont pas, à régler si besoin
 
 # Décision et risque
-EDGE_MIN = 0.05                # avantage minimal APRÈS slippage, en probabilité
+EDGE_MIN = 0.03                # avantage minimal APRÈS slippage, en probabilité
 EXIT_MARGIN = 0.03             # vend si la valeur estimée de la position < prix de sortie - marge
 KELLY_FRAC = 0.25
 MAX_POS_FRAC = 0.02            # par pari
 MAX_EVENT_FRAC = 0.05          # par événement (marchés corrélés)
 MAX_TOTAL_FRAC = 0.50          # exposition totale
 MAX_OPEN = 40
-MAX_NEW_PER_CYCLE = 5
+MAX_NEW_PER_CYCLE = 8
 MIN_BET = 5.0
 COOLDOWN_DAYS = 7
 
@@ -103,7 +103,7 @@ W_TOTAL_MAX = 0.70             # le prix du marché garde toujours >= 30% du poi
 EVAL_KEEP = 500
 
 # Gemini
-GEMINI_MODE = os.environ.get("GEMINI_MODE", "shadow")
+GEMINI_MODE = os.environ.get("GEMINI_MODE", "blend")
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "auto")
 GEMINI_N, GEMINI_EXPLORE, GEMINI_TTL_DAYS = 12, 4, 3
 GEMINI_AUDIT = os.environ.get("GEMINI_AUDIT", "1") == "1"   # Gemini peut OPPOSER SON VETO à un pari (jamais en ajouter)
@@ -265,15 +265,22 @@ def fetch_open_markets(n=SCAN_MAX):
 def fetch_markets_by_ids(ids):
     out = {}
     ids = list(ids)
-    for i in range(0, len(ids), 40):
+    if not ids:
+        return out
+
+    def _one(mid):
         try:
-            for m in http_get(f"{GAMMA}/markets", {"id": ids[i:i + 40], "limit": 100}) or []:
-                mk = parse_market(m)
-                if mk:
-                    out[mk["id"]] = mk
-        except Exception as e:
-            print(f"[WARN] Lecture marchés par id échouée ({e})")
-        time.sleep(0.2)
+            m = http_get(f"{GAMMA}/markets/{mid}", retries=1, timeout=10)
+            if isinstance(m, list):
+                m = m[0] if m else None
+            return parse_market(m) if m else None
+        except Exception:
+            return None
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for mk in ex.map(_one, ids):
+            if mk:
+                out[mk["id"]] = mk
     return out
 
 
@@ -487,9 +494,10 @@ def gemini_probs(state, mks, today):
             out[mk["id"]] = p
         except Exception as e:
             print(f"[GEMINI] {mk['id']} ignoré ({e})")
-        time.sleep(1.0)
+        time.sleep(4.0)
     state["gemini_cache"] = {k: v for k, v in cache.items() if (t - datetime.fromisoformat(v["date"])).days < 30}
     return out
+
 
 
 # ==========================================
@@ -645,12 +653,12 @@ def exposure(state, key=None, val=None):
     return sum(p["cost"] for p in state["positions"].values() if key is None or p.get(key) == val)
 
 
-MIN_SIDE_PROB = 0.18           # pas de pari si notre modèle estime < 25% de chance de gagner
+MIN_SIDE_PROB = 0.12           # pas de pari si notre modèle estime < 12% de chance de gagner
 
 def stake_for(state, mk, side_info, equity):
     side, cost, q, edge = side_info
-    # Anti-loterie : évite les cotes extrêmes (< 12 centimes)
-    if q < MIN_SIDE_PROB or cost < 0.12:
+    # Anti-loterie : évite les cotes extrêmes (< 8 centimes)
+    if q < MIN_SIDE_PROB or cost < 0.08:
         return 0.0
 
     f = kelly_fraction(q, cost) * KELLY_FRAC
