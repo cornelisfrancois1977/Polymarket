@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-05 13:16 UTC
+## Polymarket paper — 2026-12-05 13:40 UTC
 
-Equity $911.08 (départ $1,000, -8.9%) | cash $884.76 | 5 paris ouverts | exposition $31.64
+Equity $911.59 (départ $1,000, -8.8%) | cash $884.76 | 5 paris ouverts | exposition $31.64
 Paris clos: 32 | taux de réussite 31% | ROI sur mises -23.1%
 
 **Poids appris:** stat 0%, ml 0%, gemini 10% (le prix garde 90%)
@@ -10,8 +10,8 @@ Paris clos: 32 | taux de réussite 31% | ROI sur mises -23.1%
 
 | Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
 |---|---|---|---|---|---|---|
-| Will the highest temperature in Busan be 14°C or below on December 5? | NO | $8.59 | 0.87 | $7.40 | 12-05 | Pari cohérent. Données météo claires pour RKPK, source officielle METAR sans ambiguïté, et edge modeste aligné avec la liquidité. |
+| Will the highest temperature in Busan be 14°C or below on December 5? | NO | $8.59 | 0.87 | $7.38 | 12-05 | Pari cohérent. Données météo claires pour RKPK, source officielle METAR sans ambiguïté, et edge modeste aligné avec la liquidité. |
 | Will the highest temperature in Ankara be 5°C on December 5? | NO | $6.53 | 0.56 | $11.75 | 12-05 | Pari cohérent. Données météo cohérentes, station LTAC correcte, échéance très proche (décembre 2026 est probablement une coquille dans l'énoncé mais la date cible 2026-12-05 concorde avec les règles). |
-| Will the highest temperature in Milan be 11°C on December 5? | NO | $6.00 | 0.76 | $6.44 | 12-05 | Donnees coherentes. Station LIMC, date 2026-12-05, temperature 11°C, ecart-type et previsions meteorologiques plausibles. Pas d'aberration detectee. |
-| Will the highest temperature in Munich be -1°C on December 5? | NO | $5.43 | 0.16 | $0.39 | 12-05 | Pari cohérent. Modèle aligné avec les données météo (station EDDM, prévision 0.3°C), risque et liquidité maîtrisés pour ce test en paper trading. |
+| Will the highest temperature in Milan be 11°C on December 5? | NO | $6.00 | 0.76 | $6.99 | 12-05 | Donnees coherentes. Station LIMC, date 2026-12-05, temperature 11°C, ecart-type et previsions meteorologiques plausibles. Pas d'aberration detectee. |
+| Will the highest temperature in Munich be -1°C on December 5? | NO | $5.43 | 0.16 | $0.35 | 12-05 | Pari cohérent. Modèle aligné avec les données météo (station EDDM, prévision 0.3°C), risque et liquidité maîtrisés pour ce test en paper trading. |
 | Will the highest temperature in London be 10°C on December 5? | NO | $5.09 | 0.15 | $0.35 | 12-05 | Pari cohérent. Les règles météo (EGLC, Celsius, METAR) sont respectées et l'écart avec le modèle reste plausible pour cette liquidité. |

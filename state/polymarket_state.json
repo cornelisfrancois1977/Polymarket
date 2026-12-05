@@ -51,7 +51,7 @@
    "opened": "2026-12-05",
    "p_final": 0.7168755521565827,
    "edge": 0.12812444784341726,
-   "mark": 0.01100000000000001,
+   "mark": 0.010000000000000009,
    "why": "Pari coh\u00e9rent. Mod\u00e8le align\u00e9 avec les donn\u00e9es m\u00e9t\u00e9o (station EDDM, pr\u00e9vision 0.3\u00b0C), risque et liquidit\u00e9 ma\u00eetris\u00e9s pour ce test en paper trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -70,7 +70,7 @@
    "opened": "2026-12-05",
    "p_final": 0.19148731140641362,
    "edge": 0.05351268859358638,
-   "mark": 0.81,
+   "mark": 0.88,
    "why": "Donnees coherentes. Station LIMC, date 2026-12-05, temperature 11\u00b0C, ecart-type et previsions meteorologiques plausibles. Pas d'aberration detectee.",
    "family": "weather",
    "audit": "APPROVE",
@@ -89,7 +89,7 @@
    "opened": "2026-12-05",
    "p_final": 0.060745887236965224,
    "edge": 0.06525411276303472,
-   "mark": 0.753,
+   "mark": 0.751,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires pour RKPK, source officielle METAR sans ambigu\u00eft\u00e9, et edge modeste align\u00e9 avec la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -317,7 +317,7 @@
    },
    "why": "Station KLGA, date et bande [56,57] \u00b0F coh\u00e9rentes avec la pr\u00e9vision (11,7 \u00b0C \u2248 53,1 \u00b0F). Edge cr\u00e9dible (12,8 %) et prix d'entr\u00e9e coh\u00e9rent, sans doublon.",
    "outcome": "YES",
-   "comment": null
+   "comment": "Erreur de mod\u00e8le : la pr\u00e9vision \u00e9tait trop basse face \u00e0 la variabilit\u00e9 thermique de fin novembre. Le\u00e7on : \u00e9largir les marges de s\u00e9curit\u00e9 sur les tranches de temp\u00e9rature \u00e9troites en p\u00e9riode de transition saisonni\u00e8re."
   },
   {
    "id": "7441813",
@@ -339,7 +339,7 @@
    },
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes avec la station EDDM, \u00e9ch\u00e9ance tr\u00e8s proche, edge et liquidit\u00e9 acceptables pour ce bot fictif.",
    "outcome": "YES",
-   "comment": null
+   "comment": "Erreur de calibration du mod\u00e8le m\u00e9t\u00e9o et impr\u00e9cision locale de la station EDDM. Le\u00e7on : affiner les pr\u00e9visions \u00e0 l'\u00e9chelle micro-climatique pour les seuils thermiques stricts."
   },
   {
    "id": "7387486",
@@ -361,7 +361,7 @@
    },
    "why": "(audit Gemini indisponible)",
    "outcome": "YES",
-   "comment": null
+   "comment": "Erreur de mod\u00e8le : mauvaise calibration m\u00e9t\u00e9o pour Kuala Lumpur. Le\u00e7on : int\u00e9grer des sources locales plus pr\u00e9cises et affiner les marges d'erreur thermique avant de parier contre les extr\u00eames."
   },
   {
    "id": "7387385",
@@ -383,7 +383,7 @@
    },
    "why": "Pari coh\u00e9rent : station ZBAA, date (29/11/2026) et unit\u00e9 (\u00b0C) conformes. Pr\u00e9vision de 6,5\u00b0C (\u00b11,2\u00b0C) rendant 9\u00b0C peu probable, edge cr\u00e9dible (13,6%) et mise adapt\u00e9e \u00e0 la liquidit\u00e9.",
    "outcome": "NO",
-   "comment": null
+   "comment": "Bon trade : calibration correcte et bonne anticipation de la m\u00e9t\u00e9o (6,5\u00b0C vs 9\u00b0C). Le\u00e7on : maintenir cette rigueur dans l'analyse des pr\u00e9visions et des intervalles de confiance."
   },
   {
    "id": "7412314",
@@ -405,7 +405,7 @@
    },
    "why": "(audit Gemini indisponible)",
    "outcome": "NO",
-   "comment": null
+   "comment": "Bon trade. La probabilit\u00e9 initiale \u00e9tait bien calibr\u00e9e et l'avantage statistique s'est mat\u00e9rialis\u00e9. Le\u00e7on : maintenir cette rigueur dans l'estimation des probabilit\u00e9s m\u00e9t\u00e9o."
   },
   {
    "id": "7441759",
@@ -427,7 +427,7 @@
    },
    "why": "Param\u00e8tres coh\u00e9rents (station LFPB, date 2026-12-01, unit\u00e9 Celsius). Mod\u00e8le et liquidit\u00e9 align\u00e9s. Pas d'aberration d\u00e9tect\u00e9e.",
    "outcome": "NO",
-   "comment": null
+   "comment": "Bon trade, pari gagnant. Bonne calibration du mod\u00e8le m\u00e9t\u00e9o et exploitation correcte de la sous-\u00e9valuation initiale. Le\u00e7on : maintenir la rigueur sur la v\u00e9rification des stations et des unit\u00e9s."
   },
   {
    "id": "7469352",
@@ -449,7 +449,7 @@
    },
    "why": "Param\u00e8tres coh\u00e9rents, source m\u00e9t\u00e9o LIMC claire, \u00e9ch\u00e9ance tr\u00e8s proche et edge plausible par rapport au spread et \u00e0 la liquidit\u00e9.",
    "outcome": "YES",
-   "comment": null
+   "comment": "Erreur de calibration du mod\u00e8le m\u00e9t\u00e9o face \u00e0 la hausse inattendue des temp\u00e9ratures \u00e0 Milan. Le\u00e7on : affiner la prise en compte de la variabilit\u00e9 locale \u00e0 court terme pour \u00e9viter de sous-estimer le risque YES."
   },
   {
    "id": "7469269",
@@ -471,7 +471,7 @@
    },
    "why": "Pari coh\u00e9rent. La station VILK, la date et l'unit\u00e9 Celsius correspondent aux r\u00e8gles. L'edge et la liquidit\u00e9 sont cr\u00e9dibles pour ce mod\u00e8le m\u00e9t\u00e9o.",
    "outcome": "YES",
-   "comment": null
+   "comment": "Erreur de mod\u00e8le : la calibration de la temp\u00e9rature maximale \u00e9tait trop optimiste. Le\u00e7on : affiner les seuils de tol\u00e9rance pour les pr\u00e9visions m\u00e9t\u00e9o hivernales."
   },
   {
    "id": "7469038",
@@ -493,7 +493,7 @@
    },
    "why": "Param\u00e8tres coh\u00e9rents (station EPWA, unit\u00e9 \u00b0C, date et mod\u00e8le align\u00e9s). Pas d'aberration d\u00e9tect\u00e9e malgr\u00e9 la faible liquidit\u00e9.",
    "outcome": "YES",
-   "comment": null
+   "comment": "Erreur de mod\u00e8le : la probabilit\u00e9 sous-estimait le risque de gel autour du seuil critique. Le\u00e7on : affiner la calibration des pr\u00e9visions m\u00e9t\u00e9o proches de z\u00e9ro degr\u00e9."
   },
   {
    "id": "7469414",
@@ -515,7 +515,7 @@
    },
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes, r\u00e8gles claires sur station ZHHH et pas d'aberration d\u00e9tect\u00e9e malgr\u00e9 une liquidit\u00e9 faible.",
    "outcome": "YES",
-   "comment": null
+   "comment": "Erreur de calibration du mod\u00e8le m\u00e9t\u00e9o ou micro-variation locale non captur\u00e9e. Le\u00e7on : affiner la marge de s\u00e9curit\u00e9 autour des seuils thermiques stricts sur les stations asiatiques en hiver."
   },
   {
    "id": "7495206",
@@ -7042,6 +7042,12 @@
    "equity": 911.08,
    "cash": 884.76,
    "open": 5
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 911.59,
+   "cash": 884.76,
+   "open": 5
   }
  ],
  "eval": {
@@ -11860,7 +11866,7 @@
    }
   },
   "2026-12-05": {
-   "equity": 911.08,
+   "equity": 911.59,
    "skill": {
     "stat": null,
     "ml": null,
