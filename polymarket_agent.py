@@ -70,7 +70,7 @@ REPORT_FILE = "data/report.md"
 # Univers (filtres de liquidité et d'horizon)
 GENERIC_ENABLED = os.environ.get("GENERIC", "1") == "1"
 SCAN_MAX = 300                 # marchés lus par cycle (triés par volume 24h)
-HIST_MAX = 80                  # marchés avec historique de prix (coûte 1 appel chacun)
+HIST_MAX = 25                  # marchés avec historique de prix (coûte 1 appel chacun)
 MIN_LIQ, MIN_VOL = 5_000.0, 20_000.0
 DAYS_MIN, DAYS_MAX = 1.0, 45.0 # résolution rapide = apprentissage rapide, capital qui tourne
 PRICE_MIN, PRICE_MAX = 0.05, 0.95
@@ -606,7 +606,7 @@ def source_weights(state, models):
     if GEMINI_MODE == "blend":
         sk, n = live_skill(state, "gemini")
         if n < LIVE_MIN_N:
-            w["gemini"] = 0.10
+            w["gemini"] = 0.25
         elif sk is not None and sk > 0:
             w["gemini"] = W_GEM_MAX * min(1.0, sk / SKILL_FULL)
     tot = sum(w.values())
@@ -941,7 +941,7 @@ def run_cycle():
     ex = ThreadPoolExecutor(max_workers=8)
     try:
         futs = {ex.submit(score_market, mk, models, now_ts): mid for mid, mk in gen_items}
-        for fut in as_completed(futs, timeout=45):
+        for fut in as_completed(futs, timeout=60):
             mid = futs[fut]
             try:
                 s = fut.result(timeout=1)
