@@ -621,7 +621,7 @@
    "opened": "2026-12-05",
    "p_final": 0.769661094235813,
    "edge": 0.08533890576418701,
-   "mark": 0.14500000000000002,
+   "mark": 0.08999999999999997,
    "why": "Pari coh\u00e9rent. Les r\u00e8gles m\u00e9t\u00e9o (EGLC, Celsius, METAR) sont respect\u00e9es et l'\u00e9cart avec le mod\u00e8le reste plausible pour cette liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -47941,6 +47941,44 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7527893": {
+   "ts": 1796444146.40233,
+   "p_mkt": 0.93,
+   "weather": 0.35456647690309295,
+   "gemini": null,
+   "final": 0.8363031096191486,
+   "x": null,
+   "wspec": {
+    "city": "atlanta",
+    "icao": "KATL",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 66,
+    "hi": 67,
+    "mu_c": 19.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552516": {
+   "ts": 1796444146.40233,
+   "p_mkt": 0.505,
+   "weather": 0.3226077164877138,
+   "gemini": null,
+   "final": 0.4480522397231842,
+   "x": null,
+   "wspec": {
+    "city": "seoul (incheon)",
+    "icao": "RKSI",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 10,
+    "hi": 10,
+    "mu_c": 9.933333333333334,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -47948,7 +47986,8 @@
   "7441836": "2026-12-02",
   "7469315": "2026-12-03",
   "7469316": "2026-12-03",
-  "7471127": "2026-12-03"
+  "7471127": "2026-12-03",
+  "7552503": "2026-12-06"
  },
  "equity_log": [
   {
@@ -48526,6 +48565,12 @@
    "equity": 878.32,
    "cash": 632.3,
    "open": 33
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 876.39,
+   "cash": 632.3,
+   "open": 33
   }
  ],
  "eval": {
@@ -49068,6 +49113,18 @@
    "edge": 0.0853,
    "comment": "Pari coh\u00e9rent. Les r\u00e8gles m\u00e9t\u00e9o (EGLC, Celsius, METAR) sont respect\u00e9es et l'\u00e9cart avec le mod\u00e8le reste plausible pour cette liquidit\u00e9.",
    "family": "weather"
+  },
+  {
+   "ts": 1796444228.334686,
+   "kind": "veto",
+   "id": "7552503",
+   "q": "Will the highest temperature in Paris be 6\u00b0C on December 5?",
+   "side": "NO",
+   "stake": 5.43,
+   "price": 0.155,
+   "edge": 0.1115,
+   "comment": "Date incoh\u00e9rente : la cible est au 5 d\u00e9cembre 2026, ce qui contredit les '0.3 jours restants'. Erreur manifeste dans les m\u00e9tadonn\u00e9es.",
+   "family": "weather"
   }
  ],
  "vetoes_open": {
@@ -49100,6 +49157,12 @@
    "cost": 0.46499999999999997,
    "q": "Will the highest temperature in Chicago be between 54-55\u00b0F on December 2?",
    "date": "2026-12-02"
+  },
+  "7552503": {
+   "side": "NO",
+   "cost": 0.15500000000000003,
+   "q": "Will the highest temperature in Paris be 6\u00b0C on December 5?",
+   "date": "2026-12-05"
   }
  },
  "veto_results": [],
@@ -49266,7 +49329,7 @@
    }
   },
   "2026-12-05": {
-   "equity": 878.32,
+   "equity": 876.39,
    "skill": {
     "stat": null,
     "ml": null,
