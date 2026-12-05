@@ -1,5 +1,5 @@
 {
- "cash": 632.3000000000001,
+ "cash": 625.7700000000001,
  "bankroll0": 1000.0,
  "positions": {
   "7387385": {
@@ -621,12 +621,31 @@
    "opened": "2026-12-05",
    "p_final": 0.769661094235813,
    "edge": 0.08533890576418701,
-   "mark": 0.09999999999999998,
+   "mark": 0.10999999999999999,
    "why": "Pari coh\u00e9rent. Les r\u00e8gles m\u00e9t\u00e9o (EGLC, Celsius, METAR) sont respect\u00e9es et l'\u00e9cart avec le mod\u00e8le reste plausible pour cette liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
    "srcs": {
     "weather": 0.323
+   }
+  },
+  "7552527": {
+   "side": "NO",
+   "shares": 11.765765765765765,
+   "cost": 6.53,
+   "entry_price": 0.555,
+   "q": "Will the highest temperature in Ankara be 5\u00b0C on December 5?",
+   "event": "1498973",
+   "end_ts": 1796472000.0,
+   "opened": "2026-12-05",
+   "p_final": 0.36535039699202476,
+   "edge": 0.07964960300797519,
+   "mark": 0.555,
+   "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes, station LTAC correcte, \u00e9ch\u00e9ance tr\u00e8s proche (d\u00e9cembre 2026 est probablement une coquille dans l'\u00e9nonc\u00e9 mais la date cible 2026-12-05 concorde avec les r\u00e8gles).",
+   "family": "weather",
+   "audit": "APPROVE",
+   "srcs": {
+    "weather": 0.1804
    }
   }
  },
@@ -47979,6 +47998,424 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7552521": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": null,
+    "hi": -1,
+    "mu_c": 3.6666666666666665,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552522": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.001,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 0,
+    "hi": 0,
+    "mu_c": 3.6666666666666665,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552523": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.001,
+   "weather": 0.03133498323429701,
+   "gemini": null,
+   "final": 0.0028315838586963687,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 1,
+    "hi": 1,
+    "mu_c": 3.6666666666666665,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552524": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.005,
+   "weather": 0.12997610864810866,
+   "gemini": null,
+   "final": 0.013712171166534696,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 2,
+    "hi": 2,
+    "mu_c": 3.6666666666666665,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552525": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.055,
+   "weather": 0.2792989718466784,
+   "gemini": null,
+   "final": 0.0932080712363729,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 3,
+    "hi": 3,
+    "mu_c": 3.6666666666666665,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552526": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.365,
+   "weather": 0.3115292595374731,
+   "gemini": null,
+   "final": 0.34853086736771743,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 4,
+    "hi": 4,
+    "mu_c": 3.6666666666666665,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552527": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.465,
+   "weather": 0.1804179041011592,
+   "gemini": null,
+   "final": 0.36535039699202476,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 5,
+    "hi": 5,
+    "mu_c": 3.6666666666666665,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552528": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.0985,
+   "weather": 0.05417372542642129,
+   "gemini": null,
+   "final": 0.0825827690226461,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 6,
+    "hi": 6,
+    "mu_c": 3.6666666666666665,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552529": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.005,
+   "weather": 0.008409634073572647,
+   "gemini": null,
+   "final": 0.005845078570023149,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 7,
+    "hi": 7,
+    "mu_c": 3.6666666666666665,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552530": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 8,
+    "hi": 8,
+    "mu_c": 3.6666666666666665,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552531": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "ankara",
+    "icao": "LTAC",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 9,
+    "hi": null,
+    "mu_c": 3.6666666666666665,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552532": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": null,
+    "hi": 14,
+    "mu_c": 18.53333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552533": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.0005,
+   "weather": 0.005351201085709634,
+   "gemini": null,
+   "final": 0.0016550808846201542,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 15,
+    "hi": 15,
+    "mu_c": 18.53333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552534": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.0005,
+   "weather": 0.039351081014025735,
+   "gemini": null,
+   "final": 0.0030387852660896057,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 16,
+    "hi": 16,
+    "mu_c": 18.53333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552535": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.0005,
+   "weather": 0.14949799503835165,
+   "gemini": null,
+   "final": 0.0046962133905057634,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 17,
+    "hi": 17,
+    "mu_c": 18.53333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552536": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.0005,
+   "weather": 0.29433126985631497,
+   "gemini": null,
+   "final": 0.006077532993242442,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 18,
+    "hi": 18,
+    "mu_c": 18.53333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552537": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.0005,
+   "weather": 0.3008307245908392,
+   "gemini": null,
+   "final": 0.0061341428557869304,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 19,
+    "hi": 19,
+    "mu_c": 18.53333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552538": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.997,
+   "weather": 0.1596313793786729,
+   "gemini": null,
+   "final": 0.9725085797173094,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 20,
+    "hi": 20,
+    "mu_c": 18.53333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552539": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.0055,
+   "weather": 0.04390440009669194,
+   "gemini": null,
+   "final": 0.010328178961201227,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 21,
+    "hi": 21,
+    "mu_c": 18.53333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552540": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.0005,
+   "weather": 0.006239859436996675,
+   "gemini": null,
+   "final": 0.0017334791982944384,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 22,
+    "hi": 22,
+    "mu_c": 18.53333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552541": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.001,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 23,
+    "hi": 23,
+    "mu_c": 18.53333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552542": {
+   "ts": 1796450445.569734,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "wellington",
+    "icao": "NZWN",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 24,
+    "hi": null,
+    "mu_c": 18.53333333333333,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -48577,6 +49014,12 @@
    "equity": 876.74,
    "cash": 632.3,
    "open": 33
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 877.09,
+   "cash": 625.77,
+   "open": 34
   }
  ],
  "eval": {
@@ -49131,6 +49574,20 @@
    "edge": 0.1115,
    "comment": "Date incoh\u00e9rente : la cible est au 5 d\u00e9cembre 2026, ce qui contredit les '0.3 jours restants'. Erreur manifeste dans les m\u00e9tadonn\u00e9es.",
    "family": "weather"
+  },
+  {
+   "ts": 1796450524.397882,
+   "kind": "open",
+   "id": "7552527",
+   "q": "Will the highest temperature in Ankara be 5\u00b0C on December 5?",
+   "side": "NO",
+   "stake": 6.53,
+   "price": 0.555,
+   "p_side": 0.6346,
+   "p_mkt_side": 0.535,
+   "edge": 0.0796,
+   "comment": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes, station LTAC correcte, \u00e9ch\u00e9ance tr\u00e8s proche (d\u00e9cembre 2026 est probablement une coquille dans l'\u00e9nonc\u00e9 mais la date cible 2026-12-05 concorde avec les r\u00e8gles).",
+   "family": "weather"
   }
  ],
  "vetoes_open": {
@@ -49335,7 +49792,7 @@
    }
   },
   "2026-12-05": {
-   "equity": 876.74,
+   "equity": 877.09,
    "skill": {
     "stat": null,
     "ml": null,
