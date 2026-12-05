@@ -70,7 +70,7 @@
    "opened": "2026-12-05",
    "p_final": 0.19148731140641362,
    "edge": 0.05351268859358638,
-   "mark": 0.64,
+   "mark": 0.8200000000000001,
    "why": "Donnees coherentes. Station LIMC, date 2026-12-05, temperature 11\u00b0C, ecart-type et previsions meteorologiques plausibles. Pas d'aberration detectee.",
    "family": "weather",
    "audit": "APPROVE",
@@ -89,7 +89,7 @@
    "opened": "2026-12-05",
    "p_final": 0.060745887236965224,
    "edge": 0.06525411276303472,
-   "mark": 0.86,
+   "mark": 0.622,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires pour RKPK, source officielle METAR sans ambigu\u00eft\u00e9, et edge modeste align\u00e9 avec la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -647,7 +647,7 @@
    },
    "why": "Parametres coherents, station LLBG correcte, echeance 2026-12-01 (attention a l'annee lointaine, mais donnees valides). Liquidite faible mais mise minime.",
    "outcome": "YES",
-   "comment": null
+   "comment": "Erreur de mod\u00e8le : mauvaise calibration sur les pr\u00e9visions m\u00e9t\u00e9o \u00e0 tr\u00e8s long \u00e9ch\u00e9ance. Le\u00e7on : \u00e9viter les contrats m\u00e9t\u00e9o au-del\u00e0 de quelques jours en raison de l'incertitude atmosph\u00e9rique."
   },
   {
    "id": "7389850",
@@ -757,7 +757,7 @@
    },
    "why": "(audit Gemini indisponible)",
    "outcome": "NO",
-   "comment": null
+   "comment": "Bon trade gagnant. Le mod\u00e8le a bien \u00e9valu\u00e9 la probabilit\u00e9 en exploitant l'edge m\u00e9t\u00e9o. Le\u00e7on : maintenir la rigueur sur l'analyse des pr\u00e9visions thermiques pour identifier les inefficiences de prix."
   },
   {
    "id": "7495216",
@@ -779,7 +779,7 @@
    },
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o (EDDM) align\u00e9es, probabilit\u00e9 et edge plausibles, liquidit\u00e9 faible mais mise modeste adapt\u00e9e au paper trading.",
    "outcome": "YES",
-   "comment": null
+   "comment": "Erreur de mod\u00e8le : mauvaise calibration thermique hivernale. Le\u00e7on : affiner la sensibilit\u00e9 des pr\u00e9visions aux micro-variations de temp\u00e9rature sous z\u00e9ro."
   },
   {
    "id": "7469282",
@@ -801,7 +801,7 @@
    },
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires pour EDDM, mod\u00e8le probabiliste solide et edge cr\u00e9dible sans ambigu\u00eft\u00e9 sur les r\u00e8gles ou les unit\u00e9s.",
    "outcome": "NO",
-   "comment": null
+   "comment": "Bon trade. Mod\u00e8le bien calibr\u00e9 avec un edge solide sur les pr\u00e9visions m\u00e9t\u00e9o d'EDDM. Le\u00e7on : maintenir la confiance dans les mod\u00e8les probabilistes face \u00e0 des donn\u00e9es claires."
   }
  ],
  "pending_eval": {
@@ -6390,6 +6390,25 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7552767": {
+   "ts": 1796479250.785556,
+   "p_mkt": 0.02,
+   "weather": 0.00819883606133448,
+   "gemini": null,
+   "final": 0.020000000000000004,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 16,
+    "hi": 16,
+    "mu_c": 18.866666666666667,
+    "lead": 0,
+    "sigma_c": 1.107637245431946
+   }
   }
  },
  "cooldown": {
@@ -7052,6 +7071,12 @@
   {
    "date": "2026-12-05",
    "equity": 910.68,
+   "cash": 884.76,
+   "open": 5
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 909.77,
    "cash": 884.76,
    "open": 5
   }
@@ -11872,7 +11897,7 @@
    }
   },
   "2026-12-05": {
-   "equity": 910.68,
+   "equity": 909.77,
    "skill": {
     "stat": null,
     "ml": null,
