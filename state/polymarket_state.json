@@ -621,7 +621,7 @@
    "opened": "2026-12-05",
    "p_final": 0.769661094235813,
    "edge": 0.08533890576418701,
-   "mark": 0.050000000000000044,
+   "mark": 0.010000000000000009,
    "why": "Pari coh\u00e9rent. Les r\u00e8gles m\u00e9t\u00e9o (EGLC, Celsius, METAR) sont respect\u00e9es et l'\u00e9cart avec le mod\u00e8le reste plausible pour cette liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -659,7 +659,7 @@
    "opened": "2026-12-05",
    "p_final": 0.7168755521565827,
    "edge": 0.12812444784341726,
-   "mark": 0.020000000000000018,
+   "mark": 0.01100000000000001,
    "why": "Pari coh\u00e9rent. Mod\u00e8le align\u00e9 avec les donn\u00e9es m\u00e9t\u00e9o (station EDDM, pr\u00e9vision 0.3\u00b0C), risque et liquidit\u00e9 ma\u00eetris\u00e9s pour ce test en paper trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -678,7 +678,7 @@
    "opened": "2026-12-05",
    "p_final": 0.19148731140641362,
    "edge": 0.05351268859358638,
-   "mark": 0.83,
+   "mark": 0.54,
    "why": "Donnees coherentes. Station LIMC, date 2026-12-05, temperature 11\u00b0C, ecart-type et previsions meteorologiques plausibles. Pas d'aberration detectee.",
    "family": "weather",
    "audit": "APPROVE",
@@ -697,7 +697,7 @@
    "opened": "2026-12-05",
    "p_final": 0.060745887236965224,
    "edge": 0.06525411276303472,
-   "mark": 0.785,
+   "mark": 0.602,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires pour RKPK, source officielle METAR sans ambigu\u00eft\u00e9, et edge modeste align\u00e9 avec la liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -52748,6 +52748,63 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7552769": {
+   "ts": 1796475655.123847,
+   "p_mkt": 0.09,
+   "weather": 0.23786736970904143,
+   "gemini": null,
+   "final": 0.12251067136671942,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 18,
+    "hi": 18,
+    "mu_c": 18.966666666666665,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552782": {
+   "ts": 1796475655.123847,
+   "p_mkt": 0.95,
+   "weather": 0.27516091345763927,
+   "gemini": null,
+   "final": 0.8545234700460389,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 7,
+    "hi": 7,
+    "mu_c": 7.7,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552783": {
+   "ts": 1796475655.123847,
+   "p_mkt": 0.045,
+   "weather": 0.3136912950639808,
+   "gemini": null,
+   "final": 0.0852229472471122,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 8,
+    "hi": 8,
+    "mu_c": 7.7,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -53386,6 +53443,12 @@
   {
    "date": "2026-12-05",
    "equity": 875.2,
+   "cash": 605.75,
+   "open": 37
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 869.38,
    "cash": 605.75,
    "open": 37
   }
@@ -54202,7 +54265,7 @@
    }
   },
   "2026-12-05": {
-   "equity": 875.2,
+   "equity": 869.38,
    "skill": {
     "stat": null,
     "ml": null,
