@@ -1,5 +1,5 @@
 {
- "cash": 614.3400000000001,
+ "cash": 605.7500000000001,
  "bankroll0": 1000.0,
  "positions": {
   "7387385": {
@@ -621,7 +621,7 @@
    "opened": "2026-12-05",
    "p_final": 0.769661094235813,
    "edge": 0.08533890576418701,
-   "mark": 0.16000000000000003,
+   "mark": 0.13,
    "why": "Pari coh\u00e9rent. Les r\u00e8gles m\u00e9t\u00e9o (EGLC, Celsius, METAR) sont respect\u00e9es et l'\u00e9cart avec le mod\u00e8le reste plausible pour cette liquidit\u00e9.",
    "family": "weather",
    "audit": "APPROVE",
@@ -640,7 +640,7 @@
    "opened": "2026-12-05",
    "p_final": 0.36535039699202476,
    "edge": 0.07964960300797519,
-   "mark": 0.15000000000000002,
+   "mark": 0.999,
    "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes, station LTAC correcte, \u00e9ch\u00e9ance tr\u00e8s proche (d\u00e9cembre 2026 est probablement une coquille dans l'\u00e9nonc\u00e9 mais la date cible 2026-12-05 concorde avec les r\u00e8gles).",
    "family": "weather",
    "audit": "APPROVE",
@@ -659,7 +659,7 @@
    "opened": "2026-12-05",
    "p_final": 0.7168755521565827,
    "edge": 0.12812444784341726,
-   "mark": 0.07999999999999996,
+   "mark": 0.020000000000000018,
    "why": "Pari coh\u00e9rent. Mod\u00e8le align\u00e9 avec les donn\u00e9es m\u00e9t\u00e9o (station EDDM, pr\u00e9vision 0.3\u00b0C), risque et liquidit\u00e9 ma\u00eetris\u00e9s pour ce test en paper trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -678,12 +678,31 @@
    "opened": "2026-12-05",
    "p_final": 0.19148731140641362,
    "edge": 0.05351268859358638,
-   "mark": 0.62,
+   "mark": 0.55,
    "why": "Donnees coherentes. Station LIMC, date 2026-12-05, temperature 11\u00b0C, ecart-type et previsions meteorologiques plausibles. Pas d'aberration detectee.",
    "family": "weather",
    "audit": "APPROVE",
    "srcs": {
     "weather": 0.0693
+   }
+  },
+  "7552765": {
+   "side": "NO",
+   "shares": 9.82837528604119,
+   "cost": 8.59,
+   "entry_price": 0.874,
+   "q": "Will the highest temperature in Busan be 14\u00b0C or below on December 5?",
+   "event": "1499025",
+   "end_ts": 1796472000.0,
+   "opened": "2026-12-05",
+   "p_final": 0.060745887236965224,
+   "edge": 0.06525411276303472,
+   "mark": 0.874,
+   "why": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires pour RKPK, source officielle METAR sans ambigu\u00eft\u00e9, et edge modeste align\u00e9 avec la liquidit\u00e9.",
+   "family": "weather",
+   "audit": "APPROVE",
+   "srcs": {
+    "weather": 0.005
    }
   }
  },
@@ -51969,6 +51988,557 @@
     "lead": 0,
     "sigma_c": 1.2
    }
+  },
+  "7552765": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.162,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.060745887236965224,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": null,
+    "hi": 14,
+    "mu_c": 19.099999999999998,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552766": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0825,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.03646733546727361,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 15,
+    "hi": 15,
+    "mu_c": 19.099999999999998,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552768": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.19,
+   "weather": 0.07608107971563227,
+   "gemini": null,
+   "final": 0.14628326473465011,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 17,
+    "hi": 17,
+    "mu_c": 19.099999999999998,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552770": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.115,
+   "weather": 0.32202112109224945,
+   "gemini": null,
+   "final": 0.160864667151442,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 19,
+    "hi": 19,
+    "mu_c": 19.099999999999998,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552771": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0495,
+   "weather": 0.24776883560738205,
+   "gemini": null,
+   "final": 0.08304505178368743,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 20,
+    "hi": 20,
+    "mu_c": 19.099999999999998,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552772": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0095,
+   "weather": 0.09892237262620185,
+   "gemini": null,
+   "final": 0.01953882679594927,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 21,
+    "hi": 21,
+    "mu_c": 19.099999999999998,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552773": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.02044686581648325,
+   "gemini": null,
+   "final": 0.0024837265070872176,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 22,
+    "hi": 22,
+    "mu_c": 19.099999999999998,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552774": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 23,
+    "hi": 23,
+    "mu_c": 19.099999999999998,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552775": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "busan",
+    "icao": "RKPK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 24,
+    "hi": null,
+    "mu_c": 19.099999999999998,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552776": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": null,
+    "hi": 1,
+    "mu_c": 7.900000000000001,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552777": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 2,
+    "hi": 2,
+    "mu_c": 7.900000000000001,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552778": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 3,
+    "hi": 3,
+    "mu_c": 7.900000000000001,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552779": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 4,
+    "hi": 4,
+    "mu_c": 7.900000000000001,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552780": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.02044686581648325,
+   "gemini": null,
+   "final": 0.0024837265070872176,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 5,
+    "hi": 5,
+    "mu_c": 7.900000000000001,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552781": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0315,
+   "weather": 0.0989223726262019,
+   "gemini": null,
+   "final": 0.04475308607119099,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 6,
+    "hi": 6,
+    "mu_c": 7.900000000000001,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552784": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.003,
+   "weather": 0.21732631900011912,
+   "gemini": null,
+   "final": 0.011558690448901695,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 9,
+    "hi": 9,
+    "mu_c": 7.900000000000001,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552785": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.001,
+   "weather": 0.07608107971563227,
+   "gemini": null,
+   "final": 0.0037442757910046164,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 10,
+    "hi": 10,
+    "mu_c": 7.900000000000001,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552786": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.015130140010235826,
+   "gemini": null,
+   "final": 0.002265990914391338,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 11,
+    "hi": null,
+    "mu_c": 7.900000000000001,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552787": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "helsinki",
+    "icao": "EFHK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": null,
+    "hi": 0,
+    "mu_c": 4.3999999999999995,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552788": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.007254651779058041,
+   "gemini": null,
+   "final": 0.001814049878509676,
+   "x": null,
+   "wspec": {
+    "city": "helsinki",
+    "icao": "EFHK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 1,
+    "hi": 1,
+    "mu_c": 4.3999999999999995,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552789": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.04884107778831415,
+   "gemini": null,
+   "final": 0.0032512435724631776,
+   "x": null,
+   "wspec": {
+    "city": "helsinki",
+    "icao": "EFHK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 2,
+    "hi": 2,
+    "mu_c": 4.3999999999999995,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552790": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.16995459776710536,
+   "gemini": null,
+   "final": 0.004915114156450969,
+   "x": null,
+   "wspec": {
+    "city": "helsinki",
+    "icao": "EFHK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 3,
+    "hi": 3,
+    "mu_c": 4.3999999999999995,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552791": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.51,
+   "weather": 0.30657939947575413,
+   "gemini": null,
+   "final": 0.4460003653057981,
+   "x": null,
+   "wspec": {
+    "city": "helsinki",
+    "icao": "EFHK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 4,
+    "hi": 4,
+    "mu_c": 4.3999999999999995,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552792": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.465,
+   "weather": 0.2871345789825923,
+   "gemini": null,
+   "final": 0.4083083405753049,
+   "x": null,
+   "wspec": {
+    "city": "helsinki",
+    "icao": "EFHK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 5,
+    "hi": 5,
+    "mu_c": 4.3999999999999995,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552793": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0065,
+   "weather": 0.13959951230096812,
+   "gemini": null,
+   "final": 0.016853688767852905,
+   "x": null,
+   "wspec": {
+    "city": "helsinki",
+    "icao": "EFHK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 6,
+    "hi": 6,
+    "mu_c": 4.3999999999999995,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552794": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0015,
+   "weather": 0.03516662026158213,
+   "gemini": null,
+   "final": 0.0038951910458389976,
+   "x": null,
+   "wspec": {
+    "city": "helsinki",
+    "icao": "EFHK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 7,
+    "hi": 7,
+    "mu_c": 4.3999999999999995,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552795": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "helsinki",
+    "icao": "EFHK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 8,
+    "hi": 8,
+    "mu_c": 4.3999999999999995,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552796": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "helsinki",
+    "icao": "EFHK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 9,
+    "hi": 9,
+    "mu_c": 4.3999999999999995,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
+  },
+  "7552797": {
+   "ts": 1796468461.585404,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "helsinki",
+    "icao": "EFHK",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 10,
+    "hi": null,
+    "mu_c": 4.3999999999999995,
+    "lead": 0,
+    "sigma_c": 1.2
+   }
   }
  },
  "cooldown": {
@@ -52597,6 +53167,12 @@
    "equity": 870.38,
    "cash": 614.34,
    "open": 36
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 876.66,
+   "cash": 605.75,
+   "open": 37
   }
  ],
  "eval": {
@@ -53193,6 +53769,20 @@
    "edge": 0.0535,
    "comment": "Donnees coherentes. Station LIMC, date 2026-12-05, temperature 11\u00b0C, ecart-type et previsions meteorologiques plausibles. Pas d'aberration detectee.",
    "family": "weather"
+  },
+  {
+   "ts": 1796468539.816143,
+   "kind": "open",
+   "id": "7552765",
+   "q": "Will the highest temperature in Busan be 14\u00b0C or below on December 5?",
+   "side": "NO",
+   "stake": 8.59,
+   "price": 0.874,
+   "p_side": 0.9393,
+   "p_mkt_side": 0.838,
+   "edge": 0.0653,
+   "comment": "Pari coh\u00e9rent. Donn\u00e9es m\u00e9t\u00e9o claires pour RKPK, source officielle METAR sans ambigu\u00eft\u00e9, et edge modeste align\u00e9 avec la liquidit\u00e9.",
+   "family": "weather"
   }
  ],
  "vetoes_open": {
@@ -53397,7 +53987,7 @@
    }
   },
   "2026-12-05": {
-   "equity": 870.38,
+   "equity": 876.66,
    "skill": {
     "stat": null,
     "ml": null,

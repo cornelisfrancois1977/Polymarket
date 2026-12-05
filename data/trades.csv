@@ -35,3 +35,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-05T06:02:04+00:00,open,7552527,Will the highest temperature in Ankara be 5°C on December 5?,NO,11.7658,0.555,,0.3654,0.0796
 2026-12-05T07:02:18+00:00,open,7552558,Will the highest temperature in Munich be -1°C on December 5?,NO,35.0323,0.155,,0.7169,0.1281
 2026-12-05T08:02:08+00:00,open,7552631,Will the highest temperature in Milan be 11°C on December 5?,NO,7.947,0.755,,0.1915,0.0535
+2026-12-05T11:02:19+00:00,open,7552765,Will the highest temperature in Busan be 14°C or below on December 5?,NO,9.8284,0.874,,0.0607,0.0653
